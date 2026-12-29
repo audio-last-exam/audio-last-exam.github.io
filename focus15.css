@@ -1,0 +1,182 @@
+/* Cover */
+body.focus15 #home.hero{height:clamp(530px,89svh,1020px);min-height:0}
+.focus15 #home .cover{margin-top:clamp(23px,4.8svh,58px)}
+.focus15 #home h1{font-size:clamp(88px,min(11.7vw,18.5svh),192px)}
+.focus15 #home .subtitle{font:400 clamp(29px,min(3.13vw,5.4svh),49px)/1.18 var(--title);letter-spacing:.001em;word-spacing:.025em;margin-top:clamp(11px,2svh,25px)}
+.focus15 #home .actions{margin-top:clamp(22px,4svh,44px)}
+.focus15 #home .actions .btn{min-width:148px;justify-content:center}
+/* Listening comparisons */
+.focus15 #findings{position:relative;padding-block:clamp(24px,4.5svh,70px) clamp(40px,5.8svh,80px);border-top:1px solid var(--line)}
+.alias15{position:absolute;top:0;left:0}
+.skillTop,.key15,.key15>*,.skillName a,.viewTask15,.toggleRanks,.resultActions,.resultActions a{display:flex;align-items:center}
+.skillTop{justify-content:space-between;gap:15px 22px;flex-wrap:wrap;align-items:baseline}
+.focus15 #findings #findingsTitle{font-size:clamp(47px,min(5.55vw,9.3svh),94px);letter-spacing:-.007em;line-height:1}
+.focus15 .key15{font-size:clamp(15px,1.22vw,21px);gap:clamp(18px,2.2vw,39px);letter-spacing:-.018em;font-weight:510}
+.key15>*{gap:7px;white-space:nowrap}
+.positive15{color:var(--right14)}
+.negative15{color:var(--wrong14)}
+.key15 a:hover{text-decoration:underline;text-underline-offset:4px}
+.focus15 .positive15 svg,.focus15 .negative15 svg{width:1.18em;height:1.18em;display:block;flex-shrink:0}
+.skills15{margin-top:clamp(18px,3.7svh,55px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.7vw,54px);align-items:start}
+.skill15{min-width:0}
+.skillName{border-top:1px solid var(--line);padding-top:clamp(11px,1.8svh,21px);padding-bottom:clamp(13px,2.3svh,32px)}
+.skillName h3{font:400 clamp(36px,min(3.65vw,6.1svh),60px)/1.08 var(--title);letter-spacing:-.003em}
+.skillName a{width:fit-content;gap:11px;color:var(--ink);transition:color .2s}
+.skillName svg{width:.47em;height:.47em;color:var(--blue);opacity:.65}
+.skillName a:is(:hover,:focus-visible){color:var(--blue)}
+.skillName p{font-size:clamp(15px,1.25vw,21px);line-height:1.38;margin-top:3px;letter-spacing:-.02em;color:var(--secondary)}
+.skills15 .case15{min-width:0;display:flex;flex-direction:column}
+.skills15 .case15+.case15{margin-top:clamp(14px,2.6svh,38px)}
+.focus15 .case15 .casePlate{border:0;border-radius:12px;color:#15417a;background:linear-gradient(125deg,#e4f4fb,#edf5ff 57%,#d7f3f0);box-shadow:inset 0 0 0 1px #19416a12}
+.focus15 .case15.failCase .casePlate{color:#983e24;background:linear-gradient(114deg,#fcf3ed,#fcf3ed 49%,#f8dfd4);box-shadow:inset 0 0 0 1px #93320c14}
+.focus15 .case15 .casePlate:before{opacity:.74}
+.viewArt15{width:100%;display:block;padding:0;background:none;cursor:pointer}
+.case15 .testPlate{width:100%;display:block;height:clamp(76px,min(10.15vw,14svh),186px);padding-top:4px;transition:transform .35s var(--ease)}
+.case15:has(.viewTask15:hover) .testPlate,.viewArt15:hover .testPlate{transform:scale(1.038)}
+.focus15 .case15 .clip14{padding:6px 14px;gap:13px;border:none;background:#ffffff81;backdrop-filter:none}
+.case15 time{display:none}
+.case15 .listen14{width:clamp(31px,2.42vw,43px);height:auto;color:white;background:#0e497f}
+.case15.failCase .listen14{background:#a4452a}
+.case15 .listen14 svg{width:46%;height:46%}
+.case15 .miniWave{height:clamp(26px,2.25vw,39px)}
+.case15 .miniWave svg{opacity:.67}
+.case15 .miniWave svg.played{opacity:1}
+.case15 .miniWave::after{width:1px}
+.viewTask15{width:100%;text-align:left;letter-spacing:-.019em;gap:8px;justify-content:flex-start;font:530 clamp(15px,1.31vw,21px)/1.25 Inter,Arial,sans-serif;color:var(--ink);padding:clamp(9px,1.5svh,18px) 0 0;cursor:pointer}
+.viewTask15>span:first-child{flex:none}
+.viewTask15>svg{width:1em;height:1em;flex:none;color:var(--secondary);margin-left:auto;transition:transform .2s}
+.viewTask15:hover,.viewTask15:hover>svg{color:var(--blue)}
+.viewTask15:hover>svg{transform:translate(1px,-1px)}
+.viewArt15:focus-visible{outline-offset:-4px}
+.focus15 .challengeBody{padding-block:clamp(48px,5.55vw,89px);align-items:center}
+.focus15 .quizChoices{margin-top:clamp(18px,2vw,31px)}
+.focus15 .challengeBoard{padding-block:5px}
+.focus15 #challenge h2,.focus15 #performance[data-layout=progress] h2,.focus15 #benchmark h2,.focus15 #distribution h2,.focus15 #protocol h2{font-size:clamp(47px,5.6vw,92px);letter-spacing:-.005em;word-spacing:.012em}
+.focus15 #performance[data-layout=progress]>.wrap{padding-block:clamp(45px,5.25vw,82px);border-bottom:1px solid var(--line)}
+.focus15 #performance[data-layout=progress] .chapterHead{border:0;padding:0}
+.focus15 #performance[data-layout=progress] .scoreModes{padding-block:clamp(19px,2.65vw,39px) clamp(22px,3vw,46px)}
+.focus15 #performance[data-layout=progress] .scoreScope strong{font-size:clamp(15px,1.32vw,22px);font-weight:480;color:var(--secondary)}
+.focus15 #performance[data-layout=progress] .evoSteps{grid-template-columns:repeat(var(--steps,3),minmax(0,1fr));gap:4vw;padding:0 0 clamp(25px,3.2vw,51px)}
+.focus15 .evoSteps a{gap:clamp(10px,1vw,17px)}
+.focus15 .evoSteps a small{font-size:clamp(17px,1.65vw,26px);font-weight:510}
+.focus15 .evoSteps a span b{font-size:clamp(64px,7.3vw,122px)}
+.focus15 .evoSteps a span{font:400 clamp(24px,2.4vw,42px)/1 var(--title);letter-spacing:.01em}
+.focus15 .evoSteps a i{height:7px}
+.focus15 #performance[data-layout=progress] .scoreStage[hidden]{display:none!important}
+.resultActions{justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
+.resultActions a,.toggleRanks{font-size:clamp(15px,1.3vw,19px);font-weight:540;color:var(--blue);letter-spacing:-.01em;gap:9px}
+.toggleRanks::after{width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);content:''}
+.toggleRanks[aria-expanded='true']::after{transform:translateY(3px) rotate(225deg)}
+.resultActions a::after{content:'↗'}
+.resultActions :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+.focus15 #performance[data-layout=progress] #ranks15:not([hidden]){margin-top:26px}
+.focus15 #overview #benchmark{padding-block:clamp(45px,5.25vw,82px)}
+.focus15 .movieLinks strong{display:block;margin-top:14px}
+.focus15 #distribution .chapterHead{margin-bottom:28px}
+.focus15 #protocol .chapterHead{margin-bottom:12px}
+.focus15 #protocol .sectionLead{margin-bottom:24px;font-size:clamp(16px,1.37vw,21px)}
+.focus15 #protocol #methods{margin-top:20px}
+.focus15 #citation #bib[hidden]{display:none!important}
+.focus15 #citation .imprint{min-height:clamp(342px,46vw,620px)}
+.focus15 #citation .endMain{padding-block:clamp(54px,7.5vw,132px);justify-content:center}
+.focus15 #citation .citeBody{width:fit-content;max-width:100%;margin-top:28px}
+.focus15 #citation .citeHead{gap:22px;min-height:44px;border:0}
+.focus15 #citation .showBib{font:520 15px Inter,Arial,sans-serif;color:#fff;padding:8px 6px}
+.focus15 #citation .showBib:hover{text-decoration:underline;text-underline-offset:4px}
+.focus15 #citation .citeBody:has(#bib:not([hidden])){width:min(94%,720px)}
+@media(max-width:1080px){
+ .focus15 #findings{width:92%}
+ .skills15{gap:20px}
+ .focus15 .key15{font-size:14px;gap:18px}
+ .skillName p{font-size:14px}
+ .viewTask15{font-size:14px;gap:6px}
+ .focus15 .case15 .clip14{gap:10px;padding:6px 10px}
+ .focus15 .challengeBody{gap:22px}
+ .focus15 #challenge h2 em{display:inline}
+ .focus15 #home h1{font-size:min(12.2vw,17.5svh)}
+}
+@media(max-width:920px){
+ .focus15 .skills15{gap:16px}
+ .focus15 #findings #findingsTitle{font-size:5.45vw}
+ .skillName h3{font-size:clamp(32px,4.3vw,40px)}
+ .skillName p{font-size:clamp(13px,1.72vw,15px)}
+ .case15 .testPlate{height:12.4vw}
+ .focus15 .key15{gap:14px}
+ .viewTask15>svg{display:none}
+ .viewTask15{font-size:clamp(13px,1.72vw,16px)}
+ .focus15 #performance[data-layout=progress] .scoreModes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+ .focus15 #performance[data-layout=progress] .scoreScope{width:100%}
+ .focus15 #challenge .challengeBody{grid-template-columns:1fr 1fr;gap:5%}
+ .focus15 .challengeBoard{padding-left:4vw;border-left:1px solid #6783a45e}
+ .focus15 #challenge .quizChoices{gap:17px}
+ .focus15 #challenge h2 em{display:block}
+ .focus15 #challenge h2{font-size:6.9vw}
+ .focus15 .challengeBoard .quizForm{gap:10px}
+}
+@media(max-width:720px){
+ body.focus15 #home.hero{height:clamp(403px,min(70svh,105vw),590px)}
+ .focus15 #home h1{font-size:12.55vw}
+ .focus15 #home .subtitle{font-size:clamp(23px,5.35vw,30px);margin-top:12px;max-width:94%}
+ .focus15 #home .actions{gap:9px;margin-top:20px}
+ .focus15 #home .actions .btn{font-size:14px;min-width:0;padding-inline:16px}
+ .focus15 #findings{padding-block:35px 40px;width:90%}
+ .focus15 #findings #findingsTitle{font-size:clamp(40px,9.4vw,55px)}
+ .skillTop{align-items:start;flex-direction:column}
+ .focus15 .skills15{display:block;margin-top:24px}
+ .skill15{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%;align-items:start}
+ .skill15+.skill15{margin-top:25px}
+ .skillName{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:15px 0 13px}
+ .skillName a{gap:6px}
+ .skillName a svg{width:.41em;height:.41em}
+ .skillName h3{font-size:clamp(28px,7.6vw,36px)}
+ .skillName p{font-size:clamp(13px,3.55vw,16px);margin:0}
+ .focus15 .case15+.case15{margin:0}
+ .case15 .testPlate{height:clamp(62px,17vw,106px)}
+ .focus15 .case15 .clip14{padding:5px 8px;gap:7px}
+ .case15 .listen14{width:30px}
+ .case15 .miniWave{height:24px}
+ .viewTask15{font-size:clamp(14px,3.5vw,18px);align-items:start;gap:6px;padding-top:9px;text-wrap:pretty}
+ .viewTask15>span:first-child{margin-top:1px}
+ .viewTask15 .positive15 svg,.viewTask15 .negative15 svg{width:1.12em;height:1.12em}
+ .focus15 #challenge .challengeBody{grid-template-columns:1fr;gap:23px;padding-block:42px}
+ .focus15 #challenge h2 em{display:inline}
+ .focus15 .challengeBoard{border:0;padding:0}
+ .focus15 #challenge h2,.focus15 #performance[data-layout=progress] h2,.focus15 #benchmark h2,.focus15 #distribution h2,.focus15 #protocol h2{font-size:clamp(39px,9.6vw,55px)}
+ .focus15 #performance[data-layout=progress] .scoreModes{padding-block:18px 24px;display:grid;grid-template-columns:1fr 1fr}
+ .focus15 #performance[data-layout=progress] .scoreScope{grid-column:1/2}
+ .focus15 #performance[data-layout=progress] .scoreScope strong{font-size:14px}
+ .focus15 #performance[data-layout=progress] .scoreChoices{grid-column:1/-1;grid-row:2}
+ .focus15 #performance[data-layout=progress] .scoreSelect{grid-column:2;grid-row:1}
+ .focus15 .evoSteps a small{font-size:clamp(12px,2.95vw,17px)}
+ .focus15 .evoSteps a span b{font-size:clamp(42px,11vw,60px)}
+ .focus15 .evoSteps a span{font-size:21px;white-space:nowrap}
+ .focus15 .evoSteps a i{height:5px}
+ .focus15 #performance[data-layout=progress] .evoSteps{gap:3vw}
+ .focus15 #performance[data-layout=progress] .chapterHead{flex-direction:row;align-items:baseline;justify-content:space-between}
+ .focus15 #performance[data-layout=progress] .scoreLink,.focus15 #benchmark .resultsCue{font-size:14px}
+ .focus15 .movieLinks strong{grid-row:1/3;align-self:center;margin:0}
+ .focus15 #citation .citeHead{gap:9px}
+ .focus15 #citation .showBib{font-size:14px}
+}
+@media(max-width:375px){
+ .focus15 #home .actions .btn{padding-inline:10px;font-size:13px}
+ .skillName{gap:4px 8px}
+ .skillName p{font-size:12.5px}
+ .focus15 .key15{font-size:13px}
+ .viewTask15{font-size:13px}
+ .focus15 .evoSteps a small{font-size:11.5px}
+ .resultActions a,.toggleRanks{font-size:14px}
+}
+@media(max-width:520px){
+ .focus15 #findings{padding-block:21px 23px}
+ .skillTop{gap:10px}
+ .focus15 .skills15{margin-top:16px}
+ .skill15+.skill15{margin-top:15px}
+ .skillName{padding:11px 0 9px}
+ .case15 .testPlate{height:clamp(58px,16vw,76px)}
+ .viewTask15{padding-top:7px}
+}
+.viewTask15>svg,.skillName svg{opacity:0;transition:opacity .18s}
+.viewTask15:is(:hover,:focus-visible)>svg,.skillName a:is(:hover,:focus-visible) svg{opacity:.94}
+.focus15 #nav a{border-inline:none}
+.case15 .testPlate{overflow:visible}

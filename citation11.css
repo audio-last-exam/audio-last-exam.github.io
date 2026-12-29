@@ -1,0 +1,55 @@
+.referencePreview{padding:clamp(20px,3vw,50px)}
+.referencePreview pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font:clamp(14px,1.2vw,18px)/1.65 var(--mono);margin:25px 0;background:var(--paper2);padding:22px 24px}
+#citation{--ink:#fff;--secondary:#e2ecff;--accent:#83f1da;--rule:#bcd9ff56;--blue:#f0f8ff;--ref:#fff;--button-ink:#0d3080;--foot:#0e388b;background:var(--foot);color:var(--ink);padding:0;border:0;overflow:hidden;isolation:isolate;position:relative}
+#citation .imprint{display:flex;flex-direction:column;min-height:clamp(480px,calc(100svh - var(--nav)),950px);position:relative}
+#citation .endMain{display:grid;align-items:center;flex:1;position:relative;z-index:1}
+#citation h2{font:400 clamp(85px,10vw,162px)/.97 var(--title);letter-spacing:-.05em;text-wrap:balance}
+#citation h2 em{color:var(--accent)}
+#citation h3{font:400 clamp(34px,3.65vw,61px)/1.11 var(--title);letter-spacing:-.033em}
+#citation p{font-size:clamp(16px,1.42vw,23px);line-height:1.46;letter-spacing:-.02em;max-width:44ch;color:var(--secondary);margin-top:12px;text-wrap:pretty}
+#citation .artzone{pointer-events:none;z-index:0}
+#citation .etching{width:100%;height:100%}
+#citation .refButtons{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:clamp(22px,3.25svh,42px)}
+#citation .refButtons button{padding:0 clamp(18px,1.65vw,31px);display:inline-flex;align-items:center;justify-content:center;gap:10px;height:clamp(48px,4vw,61px);border-radius:60px;font-size:clamp(15px,1.2vw,19px);font-weight:520;letter-spacing:-.015em;line-height:1.2;white-space:nowrap}
+#citation #copy{background:var(--ref);color:var(--button-ink);border:1px solid transparent}
+#citation #copy svg{width:19px;height:19px}
+#citation .viewRef{color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 43%,transparent)}
+#citation .viewRef span{font-size:1.24em}
+#citation .refButtons button:hover{transform:translateY(-2px)}
+#citation .viewRef:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#citation .linkFoot{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding:clamp(23px,4.1svh,50px) 0;position:relative;z-index:1}
+#citation .linkFoot .resources{display:flex;gap:16px clamp(20px,3.2vw,55px);margin:0}
+#citation .linkFoot a{border:0;color:var(--ink);font-size:clamp(15px,1.25vw,19px);font-weight:470;letter-spacing:-.016em;line-height:1.4}
+#citation .resources a:after{content:" ↗";font-size:.9em;margin-left:3px;color:var(--accent)}
+#citation .linkFoot a:hover{color:var(--accent)}
+#citation .backLink{white-space:nowrap}
+footer#citation{--foot:#07162f;--accent:#77f0d6;--ref:#e7f6ff;--button-ink:#0c2450;background:radial-gradient(ellipse at 50% 54%,#102e57,#06132c 78%)}
+footer#citation .artzone{position:absolute;inset:0 auto 0 calc(50% - 50vw);width:100vw;bottom:clamp(70px,10.6svh,110px);mask-image:linear-gradient(90deg,#000 0%,#000 15%,transparent 36%,transparent 64%,#000 85%,#000)}
+footer#citation .endMain{display:flex;justify-content:center;flex-direction:column;text-align:center;gap:clamp(19px,3.5svh,40px);padding:9svh 0 6svh}
+footer#citation h2{font-size:clamp(84px,8.6vw,147px);line-height:1.09;letter-spacing:-.043em}
+footer#citation .refButtons{justify-content:center}
+footer#citation p{max-width:42ch;margin:0 auto;text-wrap:balance}
+@media(max-width:780px){
+ #citation .linkFoot .resources{gap:16px}
+ #citation .refButtons button{padding-inline:16px;font-size:14px}
+ #citation .refButtons{gap:9px}
+}
+@media(max-width:620px){
+ .referencePreview pre{padding:14px;font-size:13px}
+ #citation .imprint{min-height:clamp(555px,calc(100svh - var(--nav)),760px)}
+ #citation .linkFoot{align-items:flex-start;flex-direction:column;gap:22px;padding-block:23px}
+ #citation .linkFoot .resources{display:grid;grid-template-columns:1fr 1fr;gap:14px 9px;width:100%}
+ #citation .linkFoot a{font-size:14px}
+ #citation .backLink{align-self:flex-end}
+ #citation .refButtons button{height:45px;padding:0 14px;gap:7px;font-size:14px}
+ #citation .refButtons{margin-top:23px}
+ #citation p{font-size:16px;line-height:1.46}
+ footer#citation h2{font-size:clamp(52px,14.3vw,79px);line-height:1}
+ footer#citation .artzone{bottom:155px;mask-image:linear-gradient(#000 0%,#000 16%,transparent 29%,transparent 72%,#000 85%,#000)}
+ footer#citation .endMain{padding:110px 0}
+}
+@media(max-width:370px){
+ #citation .refButtons button{font-size:13px;padding:0 11px}
+ #citation .linkFoot a{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#citation *{transition:none!important}}

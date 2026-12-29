@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-type="software"><head><meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">
+<title>Tasks · Audio’s Last Exam</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="./ale-tab.svg"><link rel="preload" href="type/PlayfairDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="type/PlayfairDisplay-Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./chapters.css?v=f62518f8ae"><link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./edition.css"><link rel="stylesheet" href="./integration.css"><link rel="stylesheet" href="./performance.css"><link rel="stylesheet" href="./ink6.css?v=6ae5156af6"><link rel="stylesheet" href="./flow7.css?v=016b07257a"><link rel="preload" href="./domains7.css?v=d91525ef3f" as="style">
+<link rel="stylesheet" href="./editorial10.css">
+<link rel="stylesheet" href="./citation11.css">
+<link rel="stylesheet" href="./revision12.css">
+<link rel="stylesheet" href="./library13.css"><link rel="stylesheet" href="./navigation13.css?v=ff6954b34f"><link rel="stylesheet" href="./signal13.css"><link rel="stylesheet" href="./titles13.css"><script src="./signature13.js"></script><link rel="stylesheet" href="./reader14.css?v=e10893421e"><link rel="stylesheet" href="./tasks20.css?v=b6dfaf8f4d"><link rel="stylesheet" href="./menu28.css?v=410e88ea40">
+<link rel="stylesheet" href="./playfair.css?v=9d136c74c7">
+</head>
+<body class="subPage taskPage">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="top">
+<a class="brand" aria-label="Audio’s Last Exam home" href="edition13.html"><img src="mark6.svg" alt=""><span>Audio’s <em>Last</em> Exam</span></a>
+<nav id="nav" aria-label="Main"><a href="edition13.html">Benchmark</a><a href="leaderboard13.html">Leaderboard</a><a href="tasks.html" aria-current="page" class="active">Tasks</a><a href="protocol.html">Protocol</a></nav>
+<div class="controls"><div class="soundControls"><button id="sound" aria-label="Toggle audio" aria-pressed="false" title="Play a sample through the live visualizer"><span class="waveIcon" aria-hidden="true"></span><span id="soundText">Sound off</span></button></div><i></i>
+<button id="motion" class="circle" aria-label="Pause motion" title="Pause motion" data-icon="pause"></button>
+<button class="circle" id="theme" aria-label="Dark theme" aria-pressed="false" title="Change theme" data-icon="moon"></button>
+<button class="circle" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav" data-icon="menu"></button></div>
+</div><div id="progress"></div></header>
+<main id="content"><section id="library" aria-label="Task library" tabindex="-1">
+<div class="libWrap">
+ <div class="libHero">
+  <div class="title20"><h1>Tasks</h1><div class="libWave" aria-hidden="true"></div></div>
+  <button type="button" id="breakdown20" aria-controls="distribution" aria-expanded="false"><span>Task breakdown</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 5 6 6 6-6"/></svg></button>
+ </div>
+ <section id="distribution" aria-labelledby="breakdown20" hidden>
+  <div class="distGrid">
+   <div><div id="summary"></div><button type="button" class="textlink matchList" id="matchList">Browse tasks</button></div>
+   <div id="plot">
+    <div id="groups">
+     <label class="by20"><span class="picker20" aria-hidden="true">Core capabilities</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 5 6 6 6-6"/></svg><select id="group" aria-label="Group tasks by"><option>Core capabilities</option><option>Domain</option><option>Fine-grained capability</option><option>Task type</option></select></label>
+     <span id="count20">Tasks</span>
+    </div>
+    <div id="particles"></div><div id="tip" role="tooltip" hidden></div>
+   </div>
+  </div>
+ </section>
+ <div id="taskShelf20" hidden>
+ <div class="libTools"><div role="group" aria-label="Browse by" id="libMode"><button data-axis="capability">By capability</button><button data-axis="domain">By domain</button></div>
+ <div class="libFilters"><label id="libFind"><span data-icon="search"></span><input id="search" type="search" placeholder="Search all tasks" aria-label="Search all tasks"></label>
+ <select id="category" aria-label="Filter inputs and task types"><option value="">All inputs</option><option>Audio + video</option><option>Audio + image</option><option>Audio only</option><option>Standard</option><option>Exploratory</option></select>
+ <button class="exitLibrary" id="closeIndex" aria-label="Back to main page" title="Back to main page" data-icon="close"></button></div></div>
+ <div class="outcomeRow"><label>Model run <select id="runFilter" aria-label="Model run"></select></label><div id="outcomeFilter" role="group" aria-label="Task result"></div></div>
+ <div class="libSplit"><aside id="libSide" aria-label="Task groups"></aside><div class="libResults">
+ <div class="libHeading"><h2></h2><span id="hits" role="status"></span><a id="viewScores">View scores →</a></div>
+ <div id="libExtra"></div><div id="libCards"></div>
+ </div></div>
+</div></div></section>
+</main><dialog id="modal"  aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button class="circle" data-icon="close" aria-label="Close dialog" id="close"></button></div><div id="dialogBody"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="./data.js"></script><script src="./questions.js"></script><script src="./scores7.js?v=8cd00e0403"></script><script src="./outcomes.js?v=3ddf2b004b"></script><script src="./audio7.js?v=ec85095267"></script><script src="./common13.js?v=83b94bed2e"></script><script src="./evidence14.js?v=86463170a1"></script><script src="./posters12.js"></script><script src="./listen10.js?v=33b8ecc3af"></script><script src="./library13.js?v=e3b9f90d81"></script><script src="./breakdown20.js?v=6531add6e9"></script></body></html>

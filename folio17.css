@@ -1,0 +1,189 @@
+/* A full cover. The navigation is fixed over the top edge of this section. */
+body.home14.folio17 #home.hero{height:100vh;height:100dvh;min-height:410px;max-height:none}
+body.folio17 #home .cover{margin-top:var(--nav)}
+body.folio17 #findings{border:0;box-shadow:none;padding-top:clamp(25px,4.25svh,65px);padding-bottom:clamp(40px,5.5svh,84px)}
+.folio17{
+  --gutter17:clamp(30px,4vw,78px);
+  --section17:clamp(48px,min(5.55vw,9.1svh),92px);
+  --subject17:clamp(32px,min(3.3vw,5.45svh),54px);
+  --meta17:clamp(15px,1.19vw,19px);
+  --sub17:clamp(15px,1.34vw,21px);
+  --rule17:color-mix(in srgb,var(--blue) 21%,var(--paper));
+}
+.folio17 #findings #findingsTitle,.folio17 #performance[data-layout=progress] #performanceTitle{
+  font:400 var(--section17)/1.03 var(--title);letter-spacing:-.005em;word-spacing:.012em;
+}
+.folio17 #findings .skillTop,.folio17 #performance[data-layout=progress] .chapterHead{align-items:baseline;gap:15px 24px}
+.folio17 #findings .key15,.folio17 #performance[data-layout=progress] .scoreLink,.folio17 #performance[data-layout=progress] .resultActions :is(button,a){
+  font:500 var(--meta17)/1.4 Inter,Arial,sans-serif;letter-spacing:-.015em
+}
+.folio17 #findings .key15{gap:clamp(20px,2.3vw,44px)}
+.folio17 #findings .key15>*{gap:.45em}
+.folio17 #examples14,.folio17 #performance[data-layout=progress] .evoSteps{column-gap:var(--gutter17)}
+.folio17 #examples14{margin-top:clamp(19px,3.2svh,42px)}
+.folio17 #examples14 .skillName,.folio17 #performance[data-layout=progress] .evoSteps a{
+  border-top:1px solid var(--rule17);padding-top:clamp(11px,1.85svh,23px)
+}
+.folio17 #examples14 .skillName{padding-bottom:clamp(15px,2.3svh,33px)}
+.folio17 #examples14 .skillName h3,.folio17 #performance[data-layout=progress] .evoSteps a small{
+  font:400 var(--subject17)/1.09 var(--title);letter-spacing:.002em;word-spacing:.015em
+}
+.folio17 #examples14 .skillName p,.folio17 #performance[data-layout=progress] #scopeCount{
+  font:400 var(--sub17)/1.4 Inter,Arial,sans-serif;color:var(--secondary);letter-spacing:-.018em
+}
+.folio17 #examples14 .skillName p{margin-top:3px}
+.folio17 #examples14 .case15{position:relative;min-width:0;gap:0;color:var(--ink)}
+.folio17 #examples14 .case15+.case15{margin-top:clamp(22px,3.35svh,48px)}
+.folio17 #examples14 .case15 .casePlate{
+  display:contents;border:0;border-radius:0;box-shadow:none;background:none;color:var(--blue)
+}
+.folio17 #examples14 .casePlate:before,.folio17 #examples14 .casePlate:after{content:none}
+.folio17 #examples14 .viewArt15{
+  display:flex;align-items:center;justify-content:center;order:0;height:clamp(92px,min(13.6vw,15.8svh),182px);
+  padding:0;position:relative;isolation:isolate;background:transparent;overflow:visible
+}
+.folio17 .drawing17{display:block;aspect-ratio:9/4;max-width:99%;max-height:100%;height:100%;background-image:url(media/ale-skills.png);
+  background-size:200% 300%;background-repeat:no-repeat;background-position:var(--column) var(--row);
+  transition:transform .35s var(--ease);
+  mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent),linear-gradient(transparent,#000 6%,#000 95%,transparent);
+  mask-composite:intersect;
+}
+.folio17 #examples14 [data-evidence="36"] .drawing17{
+  mask-image:linear-gradient(to right,transparent 5.4%,black 15%,black 85%,transparent 95.5%),linear-gradient(transparent 4%,#000 18%,#000 85%,transparent 97.7%);mask-composite:intersect
+}
+.folio17 #examples14 [data-evidence="76"] .drawing17{
+  mask-image:linear-gradient(to right,transparent 2%,black 13%,black 85%,transparent 96%),linear-gradient(transparent 5%,#000 21%,#000 84%,transparent 96%);mask-composite:intersect
+}
+html[data-dark] .folio17 .drawing17{filter:invert(1) hue-rotate(180deg) saturate(.8) brightness(1.13);mix-blend-mode:screen}
+.folio17 .viewArt15:hover .drawing17,.folio17 .viewArt15:focus-visible .drawing17{transform:translateY(-2px) scale(1.035)}
+.folio17 .case15 .viewTask15,.folio17 .case15 .solvedLine16{order:1}
+.folio17 #examples14 .viewTask15,.folio17 #examples14 .showModels16{
+  font:500 clamp(15px,1.27vw,20px)/1.32 Inter,Arial,sans-serif;letter-spacing:-.02em
+}
+.folio17 #examples14 .viewTask15{padding:0;gap:.46em}
+.folio17 #examples14 .solvedLine16{gap:.46em;align-items:center}
+.folio17 #examples14 .solvedLine16 .viewTask15>span:first-child{flex:1 1 auto;min-width:0;white-space:normal;text-wrap:pretty}
+.folio17 #examples14 .viewTask15>svg{position:absolute;right:0;width:.9em;height:.9em}
+.folio17 #examples14 .showModels16{margin-top:0;height:1.32em;align-self:start}
+.folio17 #examples14 :is(.solvedLine16,.case15>.viewTask15){margin-top:clamp(9px,1.38svh,18px)}
+.folio17 #examples14 .clip14{order:2;background:transparent;padding:0;gap:13px;border:0;margin-top:clamp(7px,1.15svh,15px);color:var(--blue)}
+.folio17 #examples14 .listen14{width:clamp(31px,2.36vw,39px);color:var(--blue);background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--blue) 66%,var(--paper));transition:color .2s,background .2s,transform .2s}
+.folio17 #examples14 .listen14 svg{width:43%;height:43%}
+.folio17 #examples14 .listen14:is([data-live=true],:hover,:focus-visible){color:var(--paper);background:var(--blue)}
+.folio17 #examples14 .miniWave{height:clamp(26px,2.4vw,42px)}
+.folio17 #examples14 .miniWave svg:first-child{color:color-mix(in srgb,var(--blue) 67%,var(--paper));opacity:1}
+.folio17 #examples14 .miniWave svg.played{color:var(--blue)}
+.folio17 #examples14 .miniWave:after{opacity:.55}
+.folio17 .solvers16{border-radius:5px;border-color:var(--rule17);box-shadow:0 10px 27px -8px #08224733;z-index:360}
+.folio17 .solvers16 .solverHeading{border-color:var(--rule17);font-size:15px}
+.folio17 .solvers16 li{padding-block:4px}
+.folio17 .solvers16 li strong{font-weight:500}
+.folio17 .solvers16::after{height:15px}
+
+/* A result is set like a caption on the same grid as the listening examples. */
+.folio17 #performance[data-layout=progress] .scoreLink{position:static;align-self:baseline;margin:0;color:var(--blue)}
+.folio17 #performance[data-layout=progress] .scoreLink:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.folio17 #performance[data-layout=progress]>.wrap{padding-block:clamp(42px,4.6vw,83px);border-color:var(--rule17)}
+.folio17 #performance[data-layout=progress] .scoreModes{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(22px,2.75vw,49px);
+  padding:clamp(20px,3.8svh,49px) 0 clamp(23px,3.6svh,48px)}
+.folio17 #performance[data-layout=progress] .scoreModes .scoreScope{margin-right:auto;width:auto;display:flex}
+.folio17 #performance[data-layout=progress] .scoreChoices,.folio17 #performance[data-layout=progress] .scoreSelect,
+.folio17 #performance[data-layout=progress] .scoreChoices button,.folio17 #performance[data-layout=progress] .scoreChoices button:hover,
+.folio17 #performance[data-layout=progress] .scoreChoices button[aria-pressed=true],.folio17 #performance[data-layout=progress] .scoreSelect:has(.chosen){
+  background:transparent;border:0;border-radius:0;padding:0;color:var(--secondary);
+  font:480 var(--meta17)/1.35 Inter,Arial,sans-serif;letter-spacing:-.015em
+}
+.folio17 #performance[data-layout=progress] .scoreChoices{display:flex;gap:clamp(18px,2.15vw,38px);justify-content:flex-start}
+.folio17 #performance[data-layout=progress] .scoreSelect{display:inline-grid;width:auto;min-height:0;max-width:100%;flex:0 1 auto}
+.folio17 #performance[data-layout=progress] .scoreSelect span,.folio17 #performance[data-layout=progress] .scoreChoices button{position:relative;padding:8px 0}
+.folio17 #performance[data-layout=progress] .scoreSelect span{gap:9px;justify-content:flex-start}
+.folio17 .domainLabel17{font:inherit}
+.folio17 #performance[data-layout=progress] .scoreChoices button[aria-pressed=true],.folio17 #performance[data-layout=progress] .scoreSelect:has(.chosen),
+.folio17 #performance[data-layout=progress] .scoreSelect:hover,.folio17 #performance[data-layout=progress] .scoreChoices button:hover{color:var(--blue)}
+.folio17 #performance[data-layout=progress] .scoreChoices button:after,.folio17 #performance[data-layout=progress] .scoreSelect span:after{
+  position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .21s;content:''
+}
+.folio17 #performance[data-layout=progress] .scoreChoices button[aria-pressed=true]:after,
+.folio17 #performance[data-layout=progress] .scoreSelect:has(.chosen) span:after{transform:scaleX(1)}
+.folio17 #performance[data-layout=progress] .scoreDomain option{background:var(--paper);color:var(--ink)}
+.folio17 #performance[data-layout=progress] .evoSteps{padding-bottom:clamp(29px,4.9svh,64px);row-gap:40px}
+.folio17 #performance[data-layout=progress] .evoSteps a{gap:clamp(12px,1.85svh,21px);align-content:start;transition:border-color .2s}
+.folio17 #performance[data-layout=progress] .evoSteps a small{font-size:calc(.92 * var(--subject17))}
+.folio17 #performance[data-layout=progress] .evoSteps a span{font:400 clamp(28px,2.75vw,46px)/1 var(--title);color:var(--secondary);word-spacing:.055em}
+.folio17 #performance[data-layout=progress] .evoSteps a span b{font:400 clamp(76px,7.7vw,128px)/1 var(--title);color:var(--blue);letter-spacing:0;margin-right:.065em}
+.folio17 .ticks17{width:100%;height:clamp(34px,3.85vw,72px);display:block}
+.folio17 .ticks17 .win17{stroke:var(--blue)}.folio17 .ticks17 .rest17{stroke:color-mix(in srgb,var(--blue) 22%,var(--paper))}
+.folio17 #performance[data-layout=progress] .evoSteps a:is(:hover,:focus-visible){border-color:var(--right14)}
+.folio17 #performance[data-layout=progress] .evoSteps a:is(:hover,:focus-visible) :is(small,span b){color:var(--right14)}
+.folio17 #performance[data-layout=progress] .evoSteps a:is(:hover,:focus-visible) .win17{stroke:var(--right14)}
+.folio17 #performance[data-layout=progress] .resultActions{border-color:var(--rule17);padding-top:clamp(18px,2vw,28px)}
+.folio17 #performance[data-layout=progress] .resultActions .toggleRanks{gap:12px}
+@media(max-width:1100px){
+ .folio17{--section17:5.65vw;--subject17:clamp(31px,3.9vw,40px);--gutter17:3.3vw;--meta17:14px;--sub17:clamp(14px,1.62vw,17px)}
+ .folio17 #examples14 .viewTask15,.folio17 #examples14 .showModels16{font-size:clamp(13px,1.62vw,16px)}
+ .folio17 #examples14 .viewTask15>svg{display:none}
+ .folio17 #examples14 .clip14{gap:9px}
+ .folio17 #examples14 .viewArt15{height:min(12.1vw,16.5svh)}
+ .folio17 #performance[data-layout=progress]>.wrap,.folio17 #findings{width:92%}
+ .folio17 #performance[data-layout=progress] .scoreModes{column-gap:2.5vw}
+ .folio17 #performance[data-layout=progress] .scoreChoices{gap:2vw}
+ .folio17 #performance[data-layout=progress] .scoreSelect span{gap:4px}
+}
+@media(min-width:721px) and (max-width:900px){
+ .folio17 #performance[data-layout=progress] .scoreScope{flex-basis:100%}
+ .folio17 #performance[data-layout=progress] .scoreChoices{gap:3.15vw}
+ .folio17 #performance[data-layout=progress] .scoreSelect{margin-left:auto}
+ .folio17 #examples14 .skillName p{font-size:clamp(12.5px,1.69vw,15px)}
+ .folio17 #examples14 [data-evidence="76"] .drawing17{width:auto}
+ .folio17 #examples14 .skill15{min-width:0}
+ .folio17 #examples14 .viewTask15{font-size:clamp(12.3px,1.61vw,15px)}
+ .folio17 #examples14 .case15+.case15{margin-top:26px}
+ .folio17 #performance[data-layout=progress] .evoSteps a span b{font-size:clamp(54px,8.5vw,76px)}
+}
+@media(max-width:720px){
+ body.folio17 #home.hero{min-height:460px}
+ body.folio17 #home .cover{margin-top:calc(var(--nav) * .85)}
+ .folio17{--section17:clamp(38px,9.35vw,59px);--subject17:clamp(30px,7.7vw,44px);--sub17:clamp(13px,3.55vw,16px);--meta17:clamp(13px,3.45vw,16px)}
+ .folio17 #findings,.folio17 #performance[data-layout=progress]>.wrap{width:90%}
+ .folio17 #findings .skillTop{gap:14px}
+ .folio17 #findings .key15{gap:18px}
+ .folio17 #findings .key15>*{gap:5px}
+ .folio17 #examples14{margin-top:20px}
+ .folio17 #examples14 .skillName{padding-block:14px;align-items:baseline}
+ .folio17 #examples14 .skillName p{margin:0}
+ .folio17 #examples14 .case15+.case15{margin:0}
+ .folio17 #examples14 .viewArt15{height:18.3vw}
+ .folio17 #examples14 .viewTask15,.folio17 #examples14 .showModels16{font-size:clamp(13px,3.47vw,16px)}
+ .folio17 #examples14 .viewTask15,.folio17 #examples14 .solvedLine16{align-items:flex-start;gap:5px}
+ .folio17 #examples14 .skill15{grid-template-rows:auto 1fr;align-items:stretch}
+ .folio17 #examples14 .case15 .viewTask15>span:last-of-type{min-width:0;white-space:normal}
+ .folio17 #examples14 .case15 .clip14{margin-top:auto;padding-top:6px}
+ .folio17 #examples14 .solvedLine16,.folio17 #examples14 .case15>.viewTask15{margin-top:9px;min-height:2.65em;font-size:clamp(13px,3.47vw,16px)}
+ .folio17 #examples14 .case15 .listen14{width:30px}
+ .folio17 #examples14 .clip14{gap:8px}
+ .folio17 #examples14 .clip14 .miniWave{height:24px}
+ .folio17 #examples14 .skill15+.skill15{margin-top:25px}
+ .folio17 #performance[data-layout=progress] .chapterHead{gap:10px}
+ .folio17 #performance[data-layout=progress] .scoreModes{display:grid;grid-template-columns:1fr auto;padding-block:14px 21px;column-gap:14px;row-gap:7px}
+ .folio17 #performance[data-layout=progress] .scoreModes .scoreScope{align-self:center}
+ .folio17 #performance[data-layout=progress] #scopeCount{font-size:var(--meta17)}
+ .folio17 #performance[data-layout=progress] .scoreChoices{justify-content:space-between;gap:0}
+ .folio17 #performance[data-layout=progress] .scoreChoices button{flex:none}
+ .folio17 #performance[data-layout=progress] .scoreSelect{justify-self:end}
+ .folio17 #performance[data-layout=progress] .scoreSelect:has(.chosen){grid-column:1/-1;grid-row:3;justify-self:start}
+ .folio17 #performance[data-layout=progress] .scoreModes:has(.chosen) .scoreScope{grid-column:1/-1}
+ .folio17 #performance[data-layout=progress] .evoSteps a{gap:9px;text-align:left}
+ .folio17 #performance[data-layout=progress] .evoSteps a small{font:400 clamp(18px,4.85vw,31px)/1.13 var(--title);letter-spacing:-.005em;word-spacing:0}
+ .folio17 #performance[data-layout=progress] .evoSteps a span{font-size:clamp(17px,4.05vw,24px);white-space:nowrap}
+ .folio17 #performance[data-layout=progress] .evoSteps a span b{font-size:clamp(44px,11vw,72px)}
+ .folio17 .ticks17{height:28px}
+ .folio17 #performance[data-layout=progress] .resultActions :is(button,a){gap:6px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body.folio17 #home.hero{min-height:365px}
+ body.folio17 #home h1{font-size:min(12vw,17.2svh)}
+ body.folio17 #home .subtitle{font-size:clamp(19px,4.8svh,30px);margin-top:10px}
+ body.folio17 #home .actions{margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){.folio17 .drawing17,.folio17 .listen14,.folio17 .scoreChoices button::after{transition:none}}

@@ -1,0 +1,147 @@
+/* Show the writing task first. The sprite keeps its original skill indices. */
+body.folio17 #findings #examples14 .skill15[data-skill24] .drawing17{background-position-y:var(--row)}
+body.folio17 #findings #examples14 .skill15[data-skill24="0"] .passCase .drawing17{background-position-y:3.4%}
+body.folio17 #findings #examples14 .skill15[data-skill24="0"] .failCase .drawing17{background-position-y:1.2%}
+body.folio17 #findings #examples14 .skill15[data-skill24="2"] .drawing17{background-position-y:98.6%}
+body.folio17 #findings #examples14 [data-evidence="76"] .listen14{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+body.folio17 #findings #examples14 [data-evidence="76"] .viewTask15{color:var(--blue);font-weight:600}
+body.folio17 #findings #examples14 .passCase .viewTask15>svg{transform:rotate(90deg)}
+body.folio17 #findings #examples14 [data-evidence="76"] .viewTask15>svg{opacity:1;color:currentColor}
+body.folio17 #findings #examples14 .passCase .viewTask15:hover>svg{transform:translate(2px,2px) rotate(90deg)}
+/* Show the starting line and the listening cat without diagramming the answer. */
+body.folio17 #findings #examples14 [data-evidence="66"] .drawing17{
+ clip-path:polygon(0 0,40.4% 0,40.4% 41%,60% 41%,100% 37%,100% 59.6%,60% 64%,41% 66%,36% 72%,35% 100%,0 100%)}
+body.folio17 #findings #examples14 [data-evidence="69"] .viewArt15{overflow:clip}
+body.folio17 #findings #examples14 [data-evidence="69"] .drawing17{clip-path:inset(0 55.8% 0 0);translate:19% 0;position:relative}
+body.folio17 #findings #examples14 [data-evidence="69"] .viewArt15:after{
+ content:"?";position:absolute;top:29%;left:67%;font:italic 400 clamp(26px,2.8vw,48px)/1 var(--title);color:var(--blue)}
+#challenge #try14 .form24[hidden]{display:none!important}
+body.folio17 #challenge .challengeBody{
+ grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);column-gap:5%;
+ padding-block:clamp(60px,6vw,100px)}
+body.folio17 #challenge #quizHeading{font-size:clamp(47px,min(5.85vw,9.45svh),96px);line-height:1.02;word-spacing:.01em}
+body.folio17 #challenge .quizChoices{margin-top:clamp(22px,2.6vw,42px);gap:clamp(23px,2.75vw,48px)}
+body.folio17 #challenge .quizChoices button{font:500 clamp(15px,1.2vw,20px)/1.4 Inter,Arial,sans-serif;padding:10px 0}
+body.folio17 #challenge #try14{padding-left:clamp(27px,4.5vw,85px)}
+body.folio17 #challenge #try14 h3{font-size:clamp(31px,2.8vw,48px);line-height:1.16;text-wrap:balance;letter-spacing:.001em;word-spacing:.005em;max-width:27ch}
+#challenge #try14 .clip14{margin:clamp(21px,2vw,32px) 0 clamp(25px,2.45vw,44px);gap:clamp(13px,1.35vw,23px)}
+#challenge #try14 .miniWave{height:clamp(56px,5.35vw,85px)}
+#challenge #try14 .clip14 time{font:400 clamp(14px,1.12vw,18px)/1.2 Inter,Arial,sans-serif;white-space:nowrap;color:#b8f1e9}
+#challenge #try14 .listen14{flex:none;width:clamp(45px,3.95vw,60px);background:#96ebd9;transition:transform .2s,background .2s}
+#challenge #try14 .listen14:hover{background:white;transform:scale(1.05)}
+#challenge #try14 .form24{display:flex;align-items:center;gap:clamp(13px,1.4vw,24px);flex-wrap:nowrap}
+#challenge #try14 .form24 label,#challenge #try14 .layers24{
+ height:46px;flex:1;min-width:0;padding:0;background:none;border:none;border-radius:0}
+#challenge #try14 .word24{position:relative;cursor:text}
+#challenge #try14 .word24 input{width:100%;height:100%;padding:0;position:absolute;inset:0;z-index:1;
+ background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;border:none;box-shadow:none;letter-spacing:1.2em;cursor:text}
+#challenge #try14 .word24 input::selection{background:#9cffe823}
+#challenge #try14 .slots24{pointer-events:none;display:flex;position:absolute;inset:0 0 2px;gap:clamp(6px,.75vw,13px)}
+#challenge #try14 .slots24 b{flex:1 1 0;display:grid;place-items:center;min-width:0;border-bottom:1.6px solid #bbd3e3;
+ font:400 clamp(29px,2.45vw,39px)/1 var(--title);color:white;transition:color .17s,border-color .17s}
+#challenge #try14 .slots24 b:not(:empty){border-color:#87e7d2}
+#challenge #try14 .word24:focus-within .next24{border-bottom:3px solid #91efd9;background:linear-gradient(transparent 40%,#8de6d018)}
+#challenge #try14 .word24:focus-within .slots24 b:not(:empty){color:#a9f0dc}
+#challenge #try14 .number24{border-bottom:1.6px solid #bbd3e3}
+#challenge #try14 .number24 input{border:0;padding:0;font:400 16px/1.3 Inter,Arial,sans-serif}
+#challenge #try14 .number24:focus-within{border-color:#8ce3cf}
+#challenge #try14 .layers24{display:flex;align-items:center;gap:clamp(14px,1.6vw,27px)}
+#challenge #try14 .layers24 button{font:480 clamp(14px,1.12vw,18px)/1.3 Inter,Arial,sans-serif;white-space:nowrap;color:#dae9fa;border-bottom:1.5px solid #64819d;padding:11px 0}
+#challenge #try14 .layers24 button:is(:hover,[aria-pressed=true]){color:#96eed6;border-color:currentColor}
+#challenge #try14 .layers24 button[aria-pressed=true]{box-shadow:0 1px #96eed6}
+#challenge #try14 .check24{border-radius:40px;min-height:44px;padding:10px clamp(18px,1.7vw,29px);font-size:clamp(14px,1.12vw,18px);font-weight:570;transition:color .2s,background-color .2s}
+#challenge #try14 .reveal14,#challenge #try14 .quizFooter button{font-size:clamp(14px,1.1vw,18px);padding:9px 0;border-bottom:1px solid transparent}
+#challenge #try14 .form24 button:disabled{cursor:default;opacity:.8}
+#challenge #try14 .form24 .check24:disabled{background:#d2e2f127;color:#bdcfe6}
+#challenge #try14 .form24 .reveal14:disabled{color:#9aafc9}
+#challenge #try14 .form24 .reveal14:enabled{color:#a5eadc}
+#challenge #try14 .form24 .reveal14:enabled:hover{border-color:currentColor;color:white}
+#challenge #try14 .outcome24 .correct24{font:400 clamp(26px,2.12vw,36px)/1.21 var(--title);color:#f6faff}
+#challenge #try14 .outcome24 b{font-weight:400;color:#91efdb;font-style:italic}
+#challenge #try14 .outcome24 p{color:#c4d8eb;font:400 clamp(15px,1.12vw,19px)/1.52 Inter,Arial,sans-serif;margin:12px 0 0;text-wrap:pretty}
+#challenge #try14 .outcome24 .quizFooter{margin:12px 0 0}
+#challenge #try14 .guess24{color:#fff;font-weight:550}
+#challenge #try14 .decode24>div{display:flex;width:100%;align-items:center;justify-content:space-around;gap:5px}
+#challenge #try14 .decode24>div>span{display:grid;justify-items:center;gap:9px}
+#challenge #try14 .decode24 .dots24{display:grid;grid-auto-flow:column;grid-template:repeat(3,1fr)/repeat(2,1fr);gap:.5em;font-size:clamp(7px,.56vw,10px)}
+#challenge #try14 .decode24 .dots24 i{display:block;width:1em;height:1em;border-radius:50%;background:#7bafc240}
+#challenge #try14 .decode24 .dots24 .up24{background:#90efdb}
+#challenge #try14 .decode24 b{color:white;font:400 clamp(28px,2.5vw,44px)/1 var(--title)}
+#challenge #try14 .outcome24:has(.decode24) p{margin-top:22px;text-wrap:pretty}
+#challenge #try14:has(.decode24) .clip14{margin-bottom:24px}
+#challenge :is(.quizChoices button,.listen14,.form24 button,.quizFooter button):focus-visible{outline:2px solid #92ead4;outline-offset:5px}
+/* Reuse the skill check marks when comparing the same task across releases. */
+body.folio17 #performance[data-layout=progress] #evoSteps{
+ --topic24:32%;--gap24:clamp(22px,3.2vw,58px);
+ display:block;padding:0}
+body.folio17 #performance[data-layout=progress] #evoSteps .head24,
+body.folio17 #performance[data-layout=progress] #evoSteps .storyRow24{
+ display:grid;grid-template-columns:minmax(0,var(--topic24)) repeat(var(--steps),minmax(0,1fr));
+ align-items:center;gap:var(--gap24);width:100%}
+body.folio17 #performance[data-layout=progress] #evoSteps .head24{border-top:1px solid var(--rule17);padding:clamp(20px,2.1vw,37px) 0 clamp(18px,2.1vw,36px)}
+body.folio17 #performance[data-layout=progress] #evoSteps .head24 a{border-top:0;padding:0;min-width:0;justify-items:center;align-items:baseline;text-align:center;gap:clamp(7px,.85vw,16px)}
+body.folio17 #performance[data-layout=progress] #evoSteps .head24 small{white-space:nowrap;font-size:clamp(22px,2.15vw,38px)}
+body.folio17 #performance[data-layout=progress] #evoSteps .head24 span{font-size:clamp(22px,2.12vw,39px);white-space:nowrap;word-spacing:.01em}
+body.folio17 #performance[data-layout=progress] #evoSteps .head24 span b{font-size:clamp(57px,5.9vw,101px)}
+body.folio17 #performance[data-layout=progress] #evoSteps .ticks17{width:100%;height:clamp(27px,2.5vw,41px)}
+body.folio17 #performance[data-layout=progress] #evoSteps .total24{font:400 clamp(34px,3.25vw,58px)/1.13 var(--title);text-align:left;color:var(--ink)}
+body.folio17 #performance[data-layout=progress] #evoSteps .total24 em{color:var(--blue)}
+body.folio17 #performance[data-layout=progress] #evoSteps .storyRow24{color:var(--ink);text-align:left;border-top:1px solid var(--rule17);padding:clamp(14px,1.26vw,24px) 0;font:480 clamp(15px,1.26vw,21px)/1.38 Inter,Arial,sans-serif;letter-spacing:-.015em}
+body.folio17 #performance[data-layout=progress] #evoSteps .storyRow24 .topic24{display:flex;align-items:center;gap:.6em;min-width:0;text-wrap:pretty}
+body.folio17 #performance[data-layout=progress] #evoSteps .topic24 svg{width:.88em;height:.88em;flex:none;color:var(--blue);opacity:.66;transition:transform .2s}
+body.folio17 #performance[data-layout=progress] #evoSteps .storyRow24:is(:focus-visible,:hover) .topic24{color:var(--blue)}
+body.folio17 #performance[data-layout=progress] #evoSteps .storyRow24:is(:focus-visible,:hover) .topic24 svg{opacity:1;transform:translate(2px,-2px)}
+body.folio17 #performance[data-layout=progress] #evoSteps .status24{display:grid;place-items:center;justify-self:center;transition:transform .2s}
+body.folio17 #performance[data-layout=progress] #evoSteps .status24 svg{width:clamp(20px,1.63vw,29px);height:auto}
+body.folio17 #performance[data-layout=progress] #evoSteps .storyRow24:is(:focus-visible,:hover) .status24{transform:scale(1.14)}
+body.folio17 #performance[data-layout=progress] #evoSteps .yes24{color:var(--right14)}
+body.folio17 #performance[data-layout=progress] #evoSteps .no24{color:var(--wrong14,#ba4a2c)}
+body.folio17 #performance[data-layout=progress] #evoSteps .missing24{color:var(--secondary)}
+body.folio17 #performance[data-layout=progress] #evoSteps .short24,.mobileBreak24{display:none}
+body.folio17 #performance[data-layout=progress] .resultActions{margin:0}
+@media(min-width:721px) and (max-width:1100px){
+ body.folio17 #challenge #quizHeading{font-size:6.2vw}
+ body.folio17 #challenge #try14 h3{font-size:clamp(26px,3.4vw,34px)}
+ body.folio17 #challenge #try14{padding-left:3.2vw}
+ body.folio17 #challenge .quizChoices{gap:2.4vw}
+ body.folio17 #challenge #try14 .form24{gap:1.3vw}
+ body.folio17 #challenge #try14 .layers24{gap:1.3vw}
+ body.folio17 #challenge #try14 .check24{min-height:39px;padding-inline:1.62vw}
+ body.folio17 #performance[data-layout=progress] #evoSteps{--topic24:30%;--gap24:2.4vw}
+ body.folio17 #performance[data-layout=progress] #evoSteps .head24 small{font-size:2.57vw}
+ body.folio17 #performance[data-layout=progress] #evoSteps .head24 span b{font-size:6.6vw}
+ body.folio17 #performance[data-layout=progress] #evoSteps .head24 span{font-size:2.4vw}
+}
+@media(max-width:720px){
+ body.folio17 #findings #examples14 [data-evidence="69"] .viewArt15:after{left:68%;top:28%;font-size:7.8vw}
+ body.folio17 #challenge .challengeBody{grid-template-columns:1fr;gap:32px;padding-block:50px}
+ body.folio17 #challenge #quizHeading{font-size:clamp(47px,11.65vw,65px)}
+ body.folio17 #challenge .quizChoices{width:100%;gap:7vw;justify-content:start;margin-top:24px}
+ body.folio17 #challenge #try14{padding:0;border:0}
+ body.folio17 #challenge #try14 h3{font-size:clamp(27px,6.7vw,36px)}
+ body.folio17 #challenge #try14 .form24{gap:3.2vw}
+ body.folio17 #challenge #try14 .check24{padding-inline:4.2vw;min-height:41px}
+ body.folio17 #challenge #try14 .layers24{gap:4vw}
+ body.folio17 #challenge #try14 .listen14{width:43px}
+ body.folio17 #challenge #try14 .miniWave{height:60px}
+ body.folio17 #performance[data-layout=progress] #evoSteps{--gap24:2.1vw;--topic24:29%}
+ body.folio17 #performance[data-layout=progress] #evoSteps .head24 small{font-size:clamp(16px,4.4vw,24px);line-height:1.12}
+ body.folio17 #performance[data-layout=progress] #evoSteps .head24 span b{font-size:clamp(29px,7.8vw,54px);margin:0}
+ body.folio17 #performance[data-layout=progress] #evoSteps .head24 span{font-size:clamp(13px,3.6vw,22px)}
+ body.folio17 #performance[data-layout=progress] #evoSteps .head24 a{gap:7px}
+ body.folio17 #performance[data-layout=progress] #evoSteps .total24{font-size:clamp(24px,6.7vw,34px)}
+ body.folio17 #performance[data-layout=progress] #evoSteps .total24 em{display:block}
+ body.folio17 #performance[data-layout=progress] #evoSteps .topic24 .long24,body.folio17 #performance[data-layout=progress] #evoSteps .topic24 svg{display:none}
+ body.folio17 #performance[data-layout=progress] #evoSteps .topic24 .short24{display:inline;overflow-wrap:anywhere}
+ body.folio17 #performance[data-layout=progress] #evoSteps .storyRow24{font-size:clamp(13px,3.25vw,16px);padding-block:13px}
+ body.folio17 #performance[data-layout=progress] #evoSteps .ticks17{height:20px}
+ body.folio17 #performance[data-layout=progress] #evoSteps .status24 svg{width:19px}
+ .mobileBreak24{display:block}
+}
+@media(max-width:365px){
+ body.folio17 #challenge #try14 .form24{gap:10px}
+ body.folio17 #challenge #try14 .layers24{gap:10px}
+ body.folio17 #challenge #try14 .check24{padding:9px 12px}
+ body.folio17 #challenge #try14 .layers24 button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){body.folio17 :is(#try14,#evoSteps) *{transition:none!important}}

@@ -1,0 +1,45 @@
+/* Keep the page links centered independently of the side controls. */
+html{scrollbar-gutter:stable}
+body:is(.home14,.leaderPage,.subPage) > header .top{
+  width:93%; margin-inline:auto;display:grid;
+  grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);
+  align-items:center;column-gap:14px;
+}
+body > header .top > .brand{grid-column:1;grid-row:1;justify-self:start}
+body > header .top > .controls{grid-column:3;grid-row:1;justify-self:end;white-space:nowrap}
+body > header .top > #nav{grid-column:2;grid-row:1;margin:0;gap:clamp(18px,2vw,32px)}
+body > header .top > #nav a{
+  position:relative;white-space:nowrap;font:500 14px/1.55 Inter,Arial,sans-serif;
+  letter-spacing:-.02em;text-decoration:none;border:0;padding-block:16px;
+}
+body > header .top > #nav a[aria-current=page]{color:var(--blue);box-shadow:inset 0 -2px currentColor}
+body > header .top > #nav a[aria-current=page]::after{display:none}
+body > header .top > #nav a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(min-width:921px) and (max-width:1150px){
+ body:is(.home14,.leaderPage,.subPage) > header .top{width:94%;column-gap:10px}
+ body > header .top > #nav{gap:clamp(14px,1.7vw,19px)}
+ body > header .top > #nav a{font-size:13px}
+ body > header .top > .brand{font-size:clamp(21px,2.25vw,24px);gap:7px}
+ body > header .top > .brand img{width:34px}
+ body > header .top > .controls{gap:8px}
+ body > header .top #soundText{display:none}
+}
+@media(max-width:920px){
+ body:is(.home14,.leaderPage,.subPage) > header .top{width:92%;display:flex;justify-content:space-between;column-gap:6px}
+ body > header .top > #nav{display:none}
+ body > header .top > #nav.open{display:grid;grid-template-columns:1fr;gap:0;padding:6px 4% 18px;max-height:calc(100svh - var(--nav));overflow-y:auto}
+ body > header .top > #nav a{display:block;width:fit-content;max-width:100%;font-size:16px;padding-block:12px}
+ body > header .top > .controls #menu{display:flex}
+}
+@media(max-width:530px){
+ body.leaderPage > header .top > .controls .returnChart{display:none}
+}
+@media(max-width:405px){
+ body > header .top .controls > i{display:none}
+ body > header .top .brand{font-size:19px;gap:5px}
+ body > header .top .brand img{width:27px}
+ body > header .top .controls{gap:2px}
+}
+@media(max-width:345px){
+ body > header .top .brand span{display:none}
+}

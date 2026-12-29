@@ -1,0 +1,83 @@
+body{--accent:#8cc5ff;--ink:#f4f8ff;--blue:var(--accent);--edge:#29405a;--muted:#aec3e0;--paper:#060f21;--title:Instrument,serif;background:radial-gradient(ellipse at 29% 39%,#0a2444,#050e1f 62%);color-scheme:dark;min-height:100svh;color:var(--ink)}
+body[data-mode="1"]{--accent:#64e5c7}body[data-mode="2"]{--accent:#ffa078}
+.bound{width:min(91%,1360px);margin:auto}
+.strip{border-bottom:1px solid var(--edge);background:#060e20}
+.strip .bound,.heading,.variants,.word,footer,.plotTop,.evidenceHead,.transportLab,#dimensions button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.strip .bound{min-height:66px}
+.word{font:28px Instrument;letter-spacing:-.03em;gap:4px}
+.word img{width:43px;margin-right:6px;filter:brightness(0) invert(.97)}
+.variants{border-radius:10px;background:#112239;gap:2px;padding:4px}
+.variants a{border-radius:7px;padding:7px 14px;font-size:14px;color:var(--muted)}
+.variants a[aria-pressed=true]{color:#fff;background:#254469}
+.heading{padding:clamp(26px,4.5vh,55px) 0;align-items:baseline}
+h1{margin:0;font:400 clamp(50px,5.4vw,88px)/1.08 Instrument,serif;letter-spacing:-.037em}
+h1 em{color:var(--accent)}
+#context,footer,.evidenceHead span{font-size:14px;color:var(--muted)}
+.gridLab{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(290px,1fr);gap:clamp(32px,5vw,80px)}
+section,aside{min-width:0}
+.plotTop{font-size:18px;letter-spacing:-.025em;font-weight:550;color:#fff}
+#plotTime{font:13px Plex,monospace;color:var(--accent);text-align:right}
+#plotLab{margin:14px 0 10px}
+canvas{width:100%;height:clamp(242px,31vh,360px)}
+#scale{display:flex;justify-content:space-between;font:12px Plex,monospace;color:var(--muted)}
+.transportLab{gap:15px;padding:12px 0;border-bottom:1px solid var(--edge)}
+.transportLab #play{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#061128;flex:none}
+#replay{font-size:25px}
+time{width:63px;font:13px Plex,monospace;flex:none}
+input{width:100%;flex:1;accent-color:var(--accent);height:4px}
+.transportLab select{font-size:14px;background:#12233d;appearance:auto;min-height:34px;padding:0 6px;border-color:var(--edge)}
+#labSound{font-size:14px;color:var(--accent);white-space:nowrap}
+.evidenceHead{padding:19px 0 14px}
+.evidenceHead strong{font:560 17px Inter}
+#proof{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),1fr)}
+#proof button{text-align:left;position:relative;border-bottom:2px solid transparent;padding-bottom:7px}
+#proof button:hover,#proof button[aria-current=true]{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+#proof button img{border-radius:7px;width:100%;aspect-ratio:1.74;object-fit:cover}
+#proof span{background:#041128de;position:absolute;top:5px;left:5px;border-radius:4px;padding:2px 6px;color:white;font:12px Plex,monospace}
+#proof b{font-size:14px;font-weight:510;display:block;margin-top:8px}
+#dimensions{border-top:1px solid var(--edge)}
+#dimensions button{width:100%;padding:13px 0;font:400 clamp(29px,2.48vw,40px) Instrument,serif;letter-spacing:-.02em;color:var(--muted);border-bottom:1px solid var(--edge)}
+#dimensions button[aria-pressed=true],#dimensions button:hover{color:var(--accent);border-bottom-color:currentColor}
+#dimensions small{font:14px Plex,monospace}
+h2{font:400 clamp(35px,3.3vw,54px)/1.06 Instrument,serif;letter-spacing:-.023em;margin:29px 0 18px}
+#story p{color:#d7e4f7;font-size:clamp(15px,1.18vw,19px);line-height:1.55;margin:0}
+#story .sourceNote{color:var(--muted);font-size:14px;border-left:2px solid var(--accent);padding-left:14px;margin:20px 0 0}
+footer{margin-top:clamp(24px,4vh,55px);padding:19px 0 28px;border-top:1px solid var(--edge)}
+footer a{white-space:nowrap;color:var(--accent)}
+dialog{background:#0a1930;border:1px solid var(--edge);border-radius:14px;color:white;padding:10px;width:min(88vw,1100px);position:fixed}
+dialog::backdrop{background:#010816d9}
+dialog img{width:100%;max-height:75vh;object-fit:contain}
+dialog p{margin:12px}
+dialog button{position:absolute;right:15px;top:15px;background:#051329;border-radius:50%;line-height:1;font-size:30px;width:39px;height:39px}
+@media(max-width:990px){
+ .gridLab{display:flex;flex-direction:column;gap:22px}
+ aside{display:contents}#dimensions{order:-1;display:flex;gap:15px}#dimensions button{padding:12px 0;font-size:26px}
+ h2{margin:0 0 12px}#story .sourceNote{margin-top:12px}
+ #context{display:none}.heading{padding:25px 0}
+}
+@media(max-width:620px){
+ .strip .bound{flex-wrap:wrap;padding:14px 0}
+ .variants{width:100%}.variants a{font-size:13px;text-align:center;flex:1;padding:6px 2px}
+ h1{font-size:clamp(39px,10.9vw,56px)}
+ #dimensions{gap:10px}#dimensions button{font-size:22px;gap:2px}#dimensions small{font-size:11px}
+ .plotTop{font-size:16px}#plotTime{font-size:11px;max-width:47%}
+ .transportLab{gap:9px}#replay{display:none}
+ .transportLab select{font-size:12px;padding:1px}#labSound{font-size:12px}
+ #scale{font-size:10px}time{font-size:12px;width:49px}
+ #proof{grid-template-columns:repeat(2,1fr)}#proof b{font-size:13px}
+ .evidenceHead span{font-size:12px;text-align:right}
+ footer{font-size:12px}
+}
+
+#proof .crop{display:block;border-radius:7px;overflow:hidden;background:#0b172b}
+#proof .crop img{border-radius:0}
+[data-clip="66"][data-mode="0"] #proof img{transform:scale(1.86);transform-origin:98% 67%}
+[data-clip="47"] #proof img{transform:scale(3.4);transform-origin:52% 40%}
+[data-clip="84"] #proof img{transform:scale(1.72);transform-origin:35% 60%}
+[data-clip="30"] #proof button:last-child img{transform:scale(1.6);transform-origin:56% 52%}
+#proof button[aria-current=true] .crop{outline:2px solid var(--accent);outline-offset:1px}
+#dimensions small::after{content:' tasks';font-size:12px}
+.transportLab input{min-width:24px}
+@media(max-width:620px){#dimensions small::after{display:none}.transportLab select{width:62px}}
+@media(max-width:370px){#dimensions small{display:none}#dimensions button{justify-content:center}.transportLab{gap:6px}}
+@media(prefers-reduced-motion:reduce){#proof button[aria-current=true]{transform:none}}

@@ -1,0 +1,136 @@
+/* Catalog → domains → examples → capabilities → results */
+#overview{padding-block:clamp(64px,7vw,112px) clamp(46px,5.1vw,86px)}
+#domains{margin:0;padding:0}
+#research{margin-top:clamp(45px,6vw,82px);padding-block:clamp(55px,6vw,92px) clamp(42px,5vw,74px)}
+#performance{--score-line:#aac8ef2c;--low:#aec3e0;background:radial-gradient(ellipse at 8% 83%,#103358 0,transparent 44%),radial-gradient(ellipse at 92% 3%,#102c54,transparent 58%),#08162b}
+#performance>.wrap{padding-block:clamp(40px,6.2vh,88px) clamp(38px,6vh,76px)}
+#performance .chapterHead{display:flex;align-items:center;margin-bottom:0;padding-bottom:clamp(20px,3.2vh,36px);border-bottom:1px solid var(--score-line)}
+#performance .kicker{margin:0 0 10px}
+#performance h2{font-size:clamp(58px,5.7vw,90px)}
+.scoreLink{align-self:flex-end;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:550;color:var(--blue);margin-bottom:6px}
+.scoreLink svg{box-sizing:content-box;background:#8bbdff21;padding:9px;border-radius:50%;transition:transform .26s}
+.scoreLink:hover svg{transform:translateX(4px);background:#8bbdff40}
+.scoreLink:hover{color:white}
+#board{font-size:clamp(13px,1.08vw,16px);font-variant-numeric:tabular-nums}
+.scoreModes,.scoreChoices,.scoreScope,.scoreNote{display:flex;align-items:center}
+.scoreModes{gap:14px;padding:clamp(19px,3.15vh,38px) 0 clamp(25px,3.7vh,44px)}
+.scoreScope{margin-right:auto;min-width:0;flex-wrap:wrap;gap:3px 14px}
+.scoreScope strong{font-weight:560;line-height:1.35}
+.scoreScope span{color:var(--low);line-height:1.4}
+.scoreChoices,.scoreSelect{flex:none;border:1px solid var(--score-line);border-radius:40px;background-color:#07132769;color:#d7e5f7}
+.scoreChoices{padding:4px}
+.scoreChoices button,.scoreSelect{font-size:inherit;font-weight:530}
+.scoreChoices button{border-radius:30px;line-height:1.4;padding:9px clamp(13px,1.24vw,23px)}
+.scoreChoices button:hover{background-color:#8bbdff20;color:white}
+.scoreChoices button[aria-pressed=true],.scoreSelect:has(.chosen){color:white;background-color:#355986}
+.scoreSelect{display:grid;position:relative;min-height:46px;width:clamp(136px,11.75vw,168px)}
+.scoreSelect span{display:flex;align-items:center;justify-content:space-between;padding-inline:17px;gap:5px}
+.scoreSelect:hover{border-color:var(--blue)}
+.scoreSelect:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+.scoreDomain{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:inherit}
+.scoreDomain option{background:#10223f;color:#fff}
+.scoreStage{display:grid;grid-template-columns:29.5% 1fr;gap:5%;align-items:center}
+.scoreFocus{align-self:center}
+.scoreTotal{display:flex;align-items:baseline;gap:.1em;font:400 clamp(98px,9.4vw,150px)/.9 var(--title);letter-spacing:-.055em;font-variant-numeric:normal}
+.scoreTotal b{font-weight:400}
+.scoreTotal span{color:var(--low);font-size:.48em;letter-spacing:-.045em}
+.scoreFocus p{margin:14px 0 8px;color:#c2d1e7}
+.scoreFocus strong{color:var(--tone);font-weight:600;transition:color .28s}
+.scoreWave{width:100%;height:auto;max-height:165px;overflow:visible}
+.scoreWave path{stroke:#56749b;transition:stroke .3s ease}
+.scoreWave path.lit,.scoreWave g.lit path{stroke:var(--tone)}
+.scoreWave g path{stroke-width:2.25px}
+.scoreWave g{animation:waveEnter .37s var(--ease)}
+@keyframes waveEnter{from{opacity:.25}}
+.scoreChart{min-width:0;--model:clamp(126px,11.6vw,184px);--harness:clamp(72px,6.5vw,102px);--rank:clamp(37px,3.1vw,50px);--end:clamp(61px,5.5vw,95px);--rate:clamp(67px,5vw,83px)}
+.scoreCols,.scoreRow{width:100%;display:grid;grid-template-columns:var(--model) var(--harness) var(--rank) minmax(0,1fr) var(--end);align-items:center;text-align:right}
+.scoreHarness{text-align:left}
+.scoreRow .scoreHarness{color:#c5d6eb;font-weight:450;font-size:.95em}
+#performance .scoreChart .scoreRow{--base:#6381a5;--tone:#b1c8e6}
+#performance .scoreStage .scoreFocus,#performance .scoreChart .scoreRow[aria-pressed=true]{--base:#45867f;--tone:#9ddccf}
+.scoreCols{font-size:.9em;line-height:1.3;color:var(--low);font-weight:530;padding-bottom:14px;border-bottom:1px solid var(--score-line)}
+.scoreCols>span:first-child{text-align:left;padding-left:2.35rem}
+.scoreTicks{position:relative;height:1.3em;margin-right:var(--rate)}
+.scoreTicks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scoreRow{height:clamp(52px,7.8vh,80px);line-height:1.15;color:#f2f7ff;border-bottom:1px solid var(--score-line);font-weight:560;position:relative}
+.scoreRow::before{content:"";position:absolute;inset:4px -8px;border-radius:5px;z-index:0;pointer-events:none}
+.scoreRow[aria-pressed=true]::before{background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 9%,transparent),transparent 80%)}
+.scoreRow[aria-pressed=true] .scoreRank,.scoreRow[aria-pressed=true] .scoreName,.scoreRow:hover{color:var(--tone)}
+.scoreName{display:flex;align-items:center;gap:12px;white-space:nowrap;letter-spacing:-.015em;transition:color .24s}
+.scoreRank{width:1.6rem;text-align:center;color:var(--low);font:normal 0.95em var(--mono)}
+.scorePlot{position:relative;display:flex;align-items:center;height:100%;min-height:0;margin-right:var(--rate);border-right:1px solid #abcfff22;background-image:linear-gradient(90deg,#abcfff22 1px,transparent 1px);background-size:25% 100%}
+.scoreFill{height:32%;max-height:24px;width:100%;border-radius:0 4px 4px 0;background:linear-gradient(90deg,var(--base),var(--tone));transform-origin:0 50%;transform:scaleX(0);transition:transform .64s cubic-bezier(.16,.68,.22,1)}
+#board.ready .scoreFill{transform:scaleX(var(--ratio))}
+.scorePlot b{position:absolute;left:var(--percent);margin-left:10px;font-size:.95em;letter-spacing:-.015em;font-weight:640;transition:left .64s cubic-bezier(.16,.68,.22,1);color:#fff}
+.scoreFraction{color:#d5e1f1;font-weight:510}
+.scoreNote{flex-wrap:wrap;justify-content:space-between;gap:6px 20px;color:var(--low);font-size:clamp(12px,.96vw,14px);margin-top:clamp(24px,4vh,48px);line-height:1.5}
+.scoreSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:1480px){.scoreRow{height:clamp(65px,7.75vh,80px)}}
+@media(max-width:1040px){
+ .scoreStage{grid-template-columns:26% 1fr;gap:4%}
+ .scoreChart{--model:123px;--harness:66px;--rank:32px;--end:55px;--rate:62px}
+ .scoreTotal{font-size:94px}
+ .scoreName{gap:6px}
+ .scoreCols>span:first-child{padding-left:31px}
+ .scoreChoices button{padding-inline:12px}
+ .scoreScope{display:grid}
+ .scoreFocus p{margin-block:11px 14px}
+ .scoreFocus strong{display:block}
+}
+@media(max-width:840px){
+ .scoreModes{display:grid;grid-template-columns:minmax(0,1fr) minmax(135px,31%);gap:14px}
+ .scoreScope{grid-column:1/-1;display:flex}
+ .scoreChoices{justify-content:space-between}
+ .scoreChoices button{padding:8px;flex:auto}
+ .scoreSelect{width:100%;min-height:43px}
+ .scoreStage{display:flex;flex-direction:column;gap:26px}
+ .scoreFocus{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}
+ .scoreFocus p{margin:9px 0 0}
+ .scoreFocus strong{display:inline}
+ .scoreTotal{font-size:86px}
+ .scoreWave{width:47%;max-height:115px}
+ .scoreChart{width:100%}
+ #performance h2{font-size:clamp(48px,6.8vw,58px)}
+ .scoreLink{font-size:13px;gap:8px;margin-bottom:0}
+ .scoreLink svg{width:16px;height:16px;padding:6px}
+}
+@media(max-width:640px){
+ #performance .chapterHead{align-items:baseline;position:relative;gap:0}
+ #performance .kicker{margin-bottom:15px}
+ #performance h2{font-size:clamp(42px,10vw,55px)}
+ .scoreLink{position:absolute;right:0;top:-5px;font-size:12px}
+ .scoreLink svg{width:14px;height:14px}
+ .scoreModes{grid-template-columns:1fr 44%;gap:15px 8px;padding:17px 0 22px}
+ .scoreScope{display:block;grid-column:1;line-height:1.3}
+ .scoreScope span{display:block;font-size:12px;margin-top:4px}
+ .scoreChoices{grid-column:1/-1;grid-row:2;font-size:12px}
+ .scoreChoices button{padding-inline:4px}
+ .scoreSelect{grid-column:2;grid-row:1;min-height:39px;font-size:13px}
+ .scoreTotal{font-size:72px}
+ .scoreFocus p{font-size:12px}
+ .scoreFocus strong{display:block}
+ .scoreWave{width:54%}
+ .scoreChart{--model:clamp(103px,29vw,123px);--harness:clamp(58px,16vw,72px);--rank:24px;--end:48px;--rate:0px}
+ #performance #board .scoreCols>span:first-child,#performance #board .scoreName{padding-right:4px}
+ #performance #board .scoreName small{font-size:10.5px}
+ .scoreCols{font-size:11px}
+ .scorePlot{height:13px;align-self:end;margin:0 0 11px;background:none;border:0}
+ .scorePlot b{left:0;top:-19px;margin:0;font-size:12px}
+ .scoreFill{height:9px}
+ .scoreRow{height:56px;font-size:12px}
+ .scoreRank{width:1.2em;font-size:11px}
+ .scoreCols{padding-bottom:10px}
+ .scoreCols>span:first-child{padding-left:20px}
+ .scoreWave g path{stroke-width:2.38px}
+ .scoreTicks span{display:none}
+ .scoreTicks::before{content:"Pass rate";display:block;text-align:left}
+ .scoreNote{font-size:11.8px;gap:4px;margin-top:22px}
+ #research{padding-bottom:34px}
+}
+@media(max-width:370px){
+ .scoreChart{--model:98px;--harness:54px;--rank:20px;--end:44px}
+ .scoreCols{font-size:10.5px}
+ .scoreRow{font-size:11.5px}
+ .scoreChoices{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.scoreRow,.scoreFill,.scorePlot b{transition:none}}

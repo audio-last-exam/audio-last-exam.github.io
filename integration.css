@@ -1,0 +1,17 @@
+/* A full-height scene bounded by normal document scroll on both sides. */
+#domainTrack{--step:clamp(118px,19svh,194px);position:relative;height:calc(100svh - var(--nav) + var(--step)*13);isolation:isolate;overflow-anchor:none}
+#domainScene{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));width:100%;display:block;overflow:clip;isolation:isolate;background:#070f24}
+#domains{padding-top:0;--scroller:var(--paper)}
+#catalog{scroll-margin-top:0}
+header{transition:background-color .36s,color .36s,border-color .36s}
+html.domainNight header{--paper:#070f24;--blue:#96caff;--line:#30415d;--ink:#f4f8ff;--secondary:#bacbea;--low:#a2b6d6;--paper2:#0d203e;--tint:#172949;background:#070f24;color:#f4f8ff;border-bottom-color:#24416b}
+html.domainNight header .brand img{filter:brightness(0) invert(1)}
+html.domainNight header #progress{background:#6bafff}
+html.domainNight header .soundControls{color:#e7f3ff}
+html.domainNight header #soundLibrary{color:var(--ink);background:var(--paper)}
+html.domainNight header #nav.open{background:#070f24}
+#domainTrack.unavailable{height:auto}
+#domainTrack.unavailable #domainScene{height:auto;position:relative;top:auto}
+@media(max-width:690px){#domainTrack{--step:clamp(120px,18svh,170px)}}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+

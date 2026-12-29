@@ -1,0 +1,84 @@
+/* Shared identity. The SVG embeds the supplied mark and keeps its aspect ratio. */
+html:not([data-dark]){--ink:#081a36;--secondary:#364d69;--low:#46607d;--line:#d1dcea;--blue:#0a307e;--signal:#0b317c;--tint:#e9f0fa;--c0:#0b357f;--teal:#006e68;--gold:#915618}
+html[data-dark],.night{--paper:#050e20;--paper2:#0b1a32;--ink:#f4f8ff;--line:#324565;--secondary:#c7d7ee;--low:#a7bbd9}
+header .top .brand{gap:10px;font:400 clamp(25px,2.1vw,36px)/1 Instrument,serif;white-space:nowrap;letter-spacing:-.036em;color:var(--ink)}
+header .top .brand img{width:clamp(38px,3.65vw,56px);height:auto;flex:none}
+header .brand em{color:inherit}
+html[data-dark] header .brand img,html[data-dark] header.ink .brand img,html.domainNight header .top .brand img{filter:brightness(0) invert(.98)}
+header .top #nav{margin-left:0}
+@media(min-width:921px) and (max-width:1150px){
+ header .top #nav{gap:1.45vw}
+ header .top #nav a{font-size:13px}
+ header .top .controls{gap:9px}
+}
+@media(max-width:600px){
+ header .top .brand{gap:7px;font-size:clamp(20px,5.6vw,27px)}
+ header .top .brand img{width:32px}
+ header .top .controls{gap:6px}
+ header .top #soundText{display:none}
+ header .top #sound .waveIcon{display:flex}
+ header .top .controls .circle,header .top #sound{width:30px;min-width:0;justify-content:center}
+}
+@media(max-width:360px){header .top .brand img{width:26px}header .top .controls{gap:2px}}
+/* No sticky scroll track. Selection belongs to the three buttons. */
+#hearing{height:auto;min-height:0;view-timeline-name:none;overflow-anchor:none}
+#hearing .lab{position:relative;top:0}
+#hearing .capOption>button{cursor:pointer;transition:color .2s}
+#hearing .capOption>button:hover,#hearing .capOption li button:hover{color:var(--blue)}
+#hearing .capOption.current>button{color:#fff}
+@media(min-width:691px){
+ #hearing .capOption>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 3px 0 8px;transition:transform .25s}
+ #hearing .capOption.current>button::after{transform:rotate(-135deg);margin-top:4px;color:var(--blue)}
+ #hearing .capOption>button small{font-size:14px;color:inherit}
+}
+@media(min-width:921px){
+ #hearing .lab{min-height:660px}
+ #hearing .labBody{min-height:400px}
+ #hearing #capNav{width:clamp(250px,23vw,336px)}
+}
+@media(max-width:690px){
+ #hearing .capOption.current>button{color:var(--blue)}
+ #hearing #capNav{gap:6px}
+ #hearing .capOption>button{font-size:clamp(12px,3.5vw,15px)}
+ #hearing #capNav small{font-size:11px}
+}
+@media(max-width:370px){#hearing #capNav small{display:none}}
+#performance .scoreName small{display:block;text-align:left;font:12px/1.3 Plex,monospace;margin-top:3px;color:#b9cdec}
+#performance .scoreRow{height:clamp(56px,6.7vh,67px)}
+#performance .scoreChart .scoreName,#performance .scoreCols>span:first-child{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:4px;padding:0 clamp(10px,1.35vw,23px) 0 0}
+#performance .scoreRank{width:1.2em;text-align:center;flex:none}
+#performance .scoreStage{align-items:center}
+.leaderPage #rankView{overflow:auto;isolation:isolate}
+.leaderPage #rankView table{display:table!important;min-width:680px;border-collapse:separate;border-spacing:0}
+.leaderPage #rankView table thead{display:table-header-group}
+.leaderPage #rankView table tbody{display:table-row-group}
+.leaderPage #rankView table tr{display:table-row}
+.leaderPage #rankView table tr>:is(th,td){display:table-cell!important;vertical-align:middle;padding:14px 16px;min-width:76px;text-align:right;border-top:1px solid var(--edge);font-size:14px}
+.leaderPage #rankView table tr>.model{position:sticky;left:0;z-index:2;text-align:left;background:var(--paper);box-shadow:1px 0 0 var(--line);width:230px;min-width:225px}
+.leaderPage #rankView table thead .model{background:var(--paper2)}
+.leaderPage #rankView table .picked .model{background:var(--tint)}
+.leaderPage #rankView table tr>td::before{display:none}
+.leaderPage #rankView .rankMatrix thead button{white-space:normal;max-width:164px;min-width:126px;line-height:1.4;text-align:right;justify-content:end}
+.leaderPage #rankView .rankMatrix thead th.model button{text-align:left;justify-content:start}
+.leaderPage .rankTools{flex-wrap:wrap}
+@media(max-width:760px){
+ .leaderPage #rankView table tr>:is(th,td){padding:14px 11px;font-size:13px}
+ .leaderPage #rankView table tr>.model{white-space:normal;width:145px;min-width:145px;max-width:145px}
+ .leaderPage #rankView table .modelDot{display:none}
+ .leaderPage .rankArt{display:none}
+}
+/* Repository citation */
+footer#citation .endMain{padding:clamp(54px,8vh,100px) 0;gap:clamp(26px,5vh,58px);min-width:0}
+footer#citation .citeBody{width:min(782px,100%);min-width:0;text-align:left;border-radius:16px;border:1px solid #6383ac83;background:#07172ef0;overflow:hidden;box-shadow:0 20px 50px -25px #0007}
+footer#citation .citeHead{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;border-bottom:1px solid #7fa6d63d;color:#dee9fb;font-size:15px;font-weight:540}
+footer#citation #copy{display:flex;align-items:center;justify-content:center;font:560 14px Inter,sans-serif;color:#081f48;background:#e5f2ff;border-radius:8px;min-width:140px;height:38px;gap:9px}
+footer#citation #copy:hover{transform:translateY(-2px);background:#bdf2e8}
+footer#citation #bib{display:block;position:static;visibility:visible;user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;color:#e5f1ff;letter-spacing:0;font:400 clamp(13px,1.03vw,15px)/1.8 Plex,monospace;margin:0;padding:23px 26px 28px;border:0;background:none;max-width:100%;text-align:left}
+footer#citation #bib::first-line{color:#7ee6d6}
+footer#citation .linkFoot{flex-wrap:wrap}
+@media(max-width:700px){
+ footer#citation .endMain{padding:84px 0 68px}
+ footer#citation #bib{padding:16px;font-size:12px;line-height:1.7}
+ footer#citation .citeHead{padding:12px 14px;gap:6px;font-size:13px}
+ footer#citation #copy{font-size:12px;min-width:112px}
+}

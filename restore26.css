@@ -1,0 +1,31 @@
+/* Share the dark canvas between the listening task and the original chart. */
+body.folio17 #performance{position:relative;isolation:isolate;background:#081b39;color:#f4f8ff;--blue:#90adda;--low:#aec3e0;scroll-margin-top:var(--nav)}
+body.folio17 #performance::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 83%,#103358 0,transparent 44%),radial-gradient(ellipse at 92% 3%,#102c54,transparent 58%),#08162b;mask-image:linear-gradient(transparent,#000 10%,#000 87%,transparent)}
+body.folio17 #performance .chapterHead{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+body.folio17 #performance #performanceTitle{font:400 clamp(52px,5.7vw,90px)/1.05 var(--title);letter-spacing:-.018em;color:var(--ink)}
+body.folio17 #performance #performanceTitle em{color:var(--blue);font-weight:400}
+body.folio17 #performance #scoreDetails{position:static;white-space:nowrap;align-self:flex-end}
+body.folio17 #performance .scoreRow{height:clamp(52px,7.8vh,76px)}
+body.folio17 #performance .scoreFocus{margin:0}
+body.folio17 #performance .scoreName small{font:400 .77em/1.3 Plex,monospace}
+body.folio17 #performance .scoreName>span{min-width:0}
+body.folio17 #performance .scoreScope{line-height:1.2}
+body.folio17 #challenge #quizHeading em{display:block}
+body.folio17 #findings #findingsTitle,body.folio17 #benchmark #overviewTitle{text-wrap:balance}
+body.folio17 #findings #findingsTitle{font-size:clamp(44px,min(5.05vw,8.35svh),81px)}
+body.folio17 #benchmark #overviewTitle{font-size:clamp(44px,min(5.05vw,8.35svh),81px);line-height:1.04}
+body.folio17 #benchmark .chapterHead{flex-wrap:wrap}
+@media (max-width:1020px){
+ body.folio17 #performance .scoreRow{height:60px}
+ body.folio17 #findings #findingsTitle,body.folio17 #benchmark #overviewTitle{font-size:clamp(42px,5.4vw,56px)}
+}
+@media(max-width:720px){
+ body.folio17 #performance .chapterHead{align-items:flex-start;flex-direction:column;gap:8px}
+ body.folio17 #performance #scoreDetails{align-self:flex-start;margin-bottom:0}
+ body.folio17 #performance #performanceTitle{font-size:clamp(39px,10.4vw,60px)}
+ body.folio17 #performance .scoreRow{height:56px}
+ body.folio17 #performance .scoreName small{font-size:10.5px}
+ body.folio17 #findings #findingsTitle,body.folio17 #benchmark #overviewTitle{font-size:clamp(39px,10.1vw,56px)}
+ body.folio17 #findings #findingsTitle em,body.folio17 #benchmark #overviewTitle em{white-space:nowrap}
+ body.folio17 #challenge #quizHeading{font-size:clamp(40px,11vw,65px)}
+}

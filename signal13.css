@@ -1,0 +1,89 @@
+#hearing{--accent:#91c9ff;--edge:#304560;--muted:#afc3dc;color-scheme:dark}
+#hearing[data-mode="1"]{--accent:#62e6c7}#hearing[data-mode="2"]{--accent:#ffa06f}
+#hearing .lab{height:auto;min-height:0;padding:clamp(39px,4vw,74px) 0 30px;background:radial-gradient(ellipse at 37% 40%,#0c203f,#050e20 66%)}
+#hearing .labIn{height:auto;margin:auto;display:block;width:min(90%,1340px)}
+#hearing .labBody{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(276px,1fr);gap:clamp(35px,5vw,86px);align-items:start;margin:clamp(32px,3.3vw,52px) 0 34px}
+#hearing .labHead{align-items:center;display:flex;justify-content:space-between;margin:0;gap:14px}
+#hearing .labHead em,#hearing .capOption.current>button,#hearing .capOption.current>button::after{color:var(--accent)}
+#hearing #capText{display:none}
+#hearing #capNav{width:100%}
+#hearing .capOption>button{font-size:clamp(24px,2.12vw,35px);padding:9px 0}
+#hearing .capOption ul{margin-bottom:12px}
+#hearing .capOption li{font-size:13px;margin:3px 0}
+#hearing #story h2{font-size:clamp(28px,2.58vw,44px);margin:20px 0 12px;letter-spacing:-.025em;line-height:1.1}
+#hearing #story p{font-size:clamp(14px,1.08vw,17px)}
+#hearing .variants,#hearing .plotTop,#hearing .transportLab,#hearing .evidenceHead{display:flex;align-items:center;justify-content:space-between}
+#hearing .variants{background:#122542;border-radius:9px;padding:4px}
+#hearing .variants button{padding:9px 14px;text-align:center;color:#c3d5ec;border-radius:6px;font-size:14px}
+#hearing .variants button[aria-pressed=true]{background:#284767;color:#fff}
+#hearing .soundLab{width:100%;min-width:0}
+#hearing .soundLab canvas{display:block;width:100%;height:clamp(222px,29vh,342px)}
+#hearing .signalLeft{min-width:0}
+#hearing #source{margin-left:auto;color:var(--accent);font-size:14px}
+#hearing .labFoot{margin-top:0}
+#hearing .labFoot #capTry{color:var(--accent);border-color:var(--accent)}
+#hearing .labFoot #capTry:hover{color:#04132b;background:var(--accent)}
+#hearing #capCaption strong{color:var(--accent)}
+#hearing #proofBox{margin:auto}
+
+#hearing .plotTop{font-size:18px;letter-spacing:-.025em;font-weight:550;color:#fff}
+#hearing #plotTime{font:13px Plex,monospace;color:var(--accent);text-align:right}
+#hearing #plotLab{margin:14px 0 10px}
+#hearing #scale{display:flex;justify-content:space-between;font:12px Plex,monospace;color:var(--muted)}
+#hearing .transportLab{gap:15px;padding:12px 0;border-bottom:1px solid var(--edge)}
+#hearing .transportLab #play{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#061128;flex:none}
+#hearing #replay{font-size:25px}
+#hearing .soundLab time{width:63px;font:13px Plex,monospace;flex:none}
+#hearing .soundLab input{width:100%;flex:1;accent-color:var(--accent);height:4px}
+#hearing .transportLab select{font-size:14px;background:#12233d;appearance:auto;min-height:34px;padding:0 6px;border-color:var(--edge)}
+#hearing #labSound{font-size:14px;color:var(--accent);white-space:nowrap}
+#hearing .evidenceHead{padding:19px 0 14px}
+#hearing .evidenceHead strong{font:560 17px Inter}
+#hearing #proof{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),1fr)}
+#hearing #proof button{text-align:left;position:relative;border-bottom:2px solid transparent;padding-bottom:7px}
+#hearing #proof button:hover,#hearing #proof button[aria-current=true]{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+#hearing #proof button img{border-radius:7px;width:100%;aspect-ratio:1.74;object-fit:cover}
+#hearing #proof span{background:#041128de;position:absolute;top:5px;left:5px;border-radius:4px;padding:2px 6px;color:white;font:12px Plex,monospace}
+#hearing #proof b{font-size:14px;font-weight:510;display:block;margin-top:8px}
+#hearing #story p{color:#d7e4f7;font-size:clamp(15px,1.18vw,19px);line-height:1.55;margin:0}
+#hearing #story .sourceNote{color:var(--muted);font-size:14px;border-left:2px solid var(--accent);padding-left:14px;margin:20px 0 0}
+#hearing dialog{background:#0a1930;border:1px solid var(--edge);border-radius:14px;color:white;padding:10px;width:min(88vw,1100px);position:fixed}
+#hearing dialog::backdrop{background:#010816d9}
+#hearing dialog img{width:100%;max-height:75vh;object-fit:contain}
+#hearing dialog p{margin:12px}
+#hearing dialog button{position:absolute;right:15px;top:15px;background:#051329;border-radius:50%;line-height:1;font-size:30px;width:39px;height:39px}
+#proof .crop{display:block;border-radius:7px;overflow:hidden;background:#0b172b}
+#proof .crop img{border-radius:0}
+#hearing[data-clip="66"][data-mode="0"] #proof img{transform:scale(1.86);transform-origin:98% 67%}
+#hearing[data-clip="47"] #proof img{transform:scale(3.4);transform-origin:52% 40%}
+#hearing[data-clip="84"] #proof img{transform:scale(1.72);transform-origin:35% 60%}
+#hearing[data-clip="30"] #proof button:last-child img{transform:scale(1.6);transform-origin:56% 52%}
+#proof button[aria-current=true] .crop{outline:2px solid var(--accent);outline-offset:1px}
+
+#hearing .transportLab input{min-width:18px}
+#hearing #proofBox button{z-index:2}
+#hearing .transportLab #play{flex-shrink:0}
+@media(max-width:950px){
+ #hearing .labHead{flex-wrap:wrap}
+ #hearing .labBody{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+ #hearing .signalRight{display:contents}
+ #hearing #capNav{order:-1;display:flex;justify-content:space-between;gap:16px}
+ #hearing #capNav .capOption{flex:1}
+ #hearing #capNav ul{display:none}
+ #hearing #capNav button{font-size:clamp(16px,3.5vw,23px);white-space:nowrap}
+ #hearing #story h2{margin-top:0}
+}
+@media(max-width:650px){
+ #hearing .variants{width:100%}#hearing .variants button{font-size:13px;flex:1;padding:8px 1px}
+ #hearing .labHead h2{font-size:clamp(36px,10vw,55px)}
+ #hearing #capNav{gap:7px}#hearing #capNav button{font:500 clamp(12px,3.3vw,15px) Inter;padding:12px 0}
+ #hearing .capOption small{margin-left:3px;font-size:10px}
+ #hearing .transportLab{gap:8px}#hearing #replay{display:none}#hearing .transportLab select{padding:1px;font-size:12px}
+ #hearing #scale{font-size:10px}#hearing .soundLab time{font-size:12px;width:51px}
+ #hearing #labSound{font-size:12px}#hearing #plotTime{font-size:11px;max-width:45%}
+ #hearing .plotTop{font-size:15px}
+ #hearing #proof{grid-template-columns:repeat(2,1fr)}
+ #hearing .evidenceHead span{font-size:12px}
+ #hearing .labFoot #source{margin-left:0}
+ #hearing #proof b{font-size:12px}
+}

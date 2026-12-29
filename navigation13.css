@@ -1,0 +1,32 @@
+#nav a[aria-current=page]{color:var(--blue);box-shadow:inset 0 -2px currentColor}
+#nav a[aria-current=page]::after{display:none}
+header .top #nav{gap:clamp(14px,2vw,32px)}
+@media(min-width:920px) and (max-width:1140px){header .top #nav{gap:14px}header .top .brand{font-size:23px}header .top .controls{gap:7px}#soundText{display:none}}
+.subPage #content{padding-top:var(--nav)}
+.subPage .soundControls,.subPage .controls>i,.subPage #motion,.subPage #progress{display:none}
+.taskPage #library{position:static;overflow:visible;min-height:calc(100svh - var(--nav))}
+.taskPage #libSide{top:calc(var(--nav) + 14px)}
+.taskPage .exitLibrary{display:none}
+.taskPage .libHero h1{position:static;transform:none;width:auto;padding:0}
+.taskPage #library .libThumb img{display:block}
+.sourcePrompt>div,.questionPanel p{white-space:pre-line;overflow-wrap:anywhere}
+.sourcePrompt>div{font:14px/1.65 Plex,monospace;padding:16px;background:var(--paper2);white-space:pre-wrap}
+.actions .btn:disabled,.actions .btn:disabled:hover{opacity:1;color:var(--secondary);border:1px solid var(--line);background:color-mix(in srgb,var(--paper2) 90%,transparent);box-shadow:none;transform:none;cursor:default}
+.actions .btn .soon,.soonContact .soon{font-weight:400;opacity:.92}
+.soonContact{color:#aec0db;font-size:13px;display:inline-flex;gap:.35em;align-items:center}
+#verification{scroll-margin-top:calc(var(--nav) + 20px)}
+@media(max-width:1020px){
+ #citation .resources .soonContact{flex-direction:column;align-items:flex-start;gap:2px}
+ #citation .resources .soon{font-size:12px}
+}
+@media(max-width:800px){
+ .actions:has(#github:disabled){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(92vw,430px);gap:9px;margin-inline:auto}
+ .actions:has(#github:disabled) .btn{padding-inline:6px;min-width:0}
+}
+@media(max-width:430px){
+ .actions .btn .soon{display:block;font-size:11px;line-height:1.2}
+ .actions .btn{gap:6px;font-size:13px}
+}
+body:not(.taskPage){overflow-x:clip}
+
+html:has(#home){overflow-x:clip}

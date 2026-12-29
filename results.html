@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaderboard · Audio’s Last Exam</title>
+<script>
+ const board=new URL('leaderboard13.html',location.href);
+ board.search=location.search;
+ if(location.hash==='#A'&&!board.search)board.searchParams.set('view','skill');
+ location.replace(board.href);
+</script><link rel="icon" type="image/svg+xml" sizes="any" href="./ale-tab.svg"></head><body><a href="leaderboard13.html">Open leaderboard</a></body></html>
