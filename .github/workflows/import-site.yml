@@ -1,0 +1,40 @@
+name: Import the approved Audio’s Last Exam site
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/import-site.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'audio-last-exam/audio-last-exam.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Import only the published docs tree into the Pages root
+        shell: bash
+        env:
+          SOURCE: 6262c8fed7dcfa28bb75495de8e360f7f9b4433f
+        run: |
+          set -euo pipefail
+          test ! -e index.html
+          test ! -e media
+          test ! -e type
+          git fetch --no-tags --depth=1 https://github.com/WentingZou/audio-last-exam.git "$SOURCE"
+          test "$(git rev-parse FETCH_HEAD)" = "$SOURCE"
+          git ls-tree -r "$SOURCE:docs" | awk '$1 != "100644" && $1 != "100755" {exit 1}'
+          git ls-tree --name-only "$SOURCE:docs" | grep -Ev '^(media|type|[a-zA-Z0-9_-]+\.(js|html|css|svg|bib)|\.nojekyll)$' && exit 1
+          git archive "$SOURCE:docs" | tar -x
+          test -f .nojekyll
+          cmp index.html edition13.html
+          grep -Fq 'A Joint Audio-Visual Reasoning Benchmark for Superhuman Auditory Intelligence</title>' index.html
+          for asset in type/PlayfairDisplay-Regular.woff type/PlayfairDisplay-Italic.woff media/ale-{braille,cyclist,dice,dominoes,faint,overlap,stones}.mp4; do
+            test -s "$asset"
+          done
+          git add --all
+          git diff --cached --quiet -- README.md .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish Audio’s Last Exam at the organization root" -m "Source: WentingZou/audio-last-exam@$SOURCE (docs only)"
+          git push origin HEAD:main
