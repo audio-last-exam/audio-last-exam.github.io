@@ -24,7 +24,7 @@ function menu(show){$('#nav').classList.toggle('open',show);$('#menu').setAttrib
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));document.addEventListener('click',e=>{if(!e.composedPath().includes($('#menu'))&&$('#nav').classList.contains('open'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}});
 const playCopies25={"36":"media/ale-listen-36.wav","37":"media/ale-listen-37.wav","76":"media/ale-listen-76.wav"};
-const path25=i=>playCopies25[db[i].n]||((db[i].extra?'./v6-':'./media/')+db[i].n+'.wav');
+const path25=i=>db[i].n>=108?file13(db[i].files[0]):playCopies25[db[i].n]||((db[i].extra?'./v6-':'./media/')+db[i].n+'.wav');
 const primaryAudio=new Audio();let audio=primaryAudio,channels;audio.preload='none';audio.volume=.85;let ac,ana,L,R,buf,tl,tr,sourceID=-1,desk=null;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!audio.paused)audio.pause()});
 const signal={lo:0,mid:0,hi:0,amp:0,pan:0,beat:0,pos:0,bins:new Float32Array(64)};

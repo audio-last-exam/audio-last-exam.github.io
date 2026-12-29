@@ -22,7 +22,32 @@ const domainIcons=[
  const sampleWave=t=>`<svg class="libTrace" viewBox="0 0 360 154" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.35" d="${t.p.map((v,i)=>'M'+i*2+' '+(77-v*.52)+'v'+Math.max(2,v*1.04)).join('')}"/></svg>`;
  // Neutral scene-setting frames only. Keep outcomes, readings and answers out of the task browser.
  const neutral=new Set([2,3,4,5,7,8,9,11,12,18,28,30,34,36,37,38,39,40,41,42,43,48,58,60,61,62,64,65,71,75,85,90,91,92,95,97,98,100,101,102,104,105,106]);
+ // Stream only the first frame for cards entering view, not every video in the library.
+ let previewObserver;
+ function observeThumbs(){
+  previewObserver?.disconnect();
+  const hydrate=el=>{if(el.dataset.preview){el.src=el.dataset.preview;delete el.dataset.preview}};
+  if(!('IntersectionObserver' in window))return;
+  previewObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(!e.isIntersecting)return;
+   previewObserver.unobserve(e.target);hydrate(e.target);
+  }),{rootMargin:'160px'});
+  $$('video[data-preview]',cards).forEach(el=>previewObserver.observe(el))
+ }
+ function newCatalogCard(t){
+  const ok=t.ok||recordings.has(t.i), image=t.poster||alePosters[t.n]||(!t.visual&&t.files[1]?file13(t.files[1]):'');
+  const type=t.visual?'video':t.hasVisual?'image':'audio';
+  const action=ok?'Play ':'Open task · ',label=mod(t)+' · '+dur(t);
+  const poster=image?'<img src="'+esc(image)+'" loading="lazy" decoding="async" alt="">':
+   t.visual&&t.files[1]?'<video muted playsinline aria-hidden="true" preload="metadata" data-preview="'+esc(file13(t.files[1]))+'"></video>':
+   t.p?.length?sampleWave(t):'<span class="clipKind">'+ico(type==='audio'?'waves':'layers',40)+label.split(' · ')[0]+'</span>';
+  return '<button class="libThumb '+type+' t-'+t.n+'" '+(ok?'data-play':'data-read')+'="'+t.i+'" aria-label="'+esc(action+t.title)+'" title="'+esc(label)+'">'+
+   poster+'<span class="libStamp">'+ico(t.visual?'play':type==='audio'?'waves':'layers',13)+
+   (t.dur<1?t.dur.toFixed(2)+'s':filmClock(Math.ceil(t.dur)))+'</span><span class="libPlay">'+ico(ok?'play':'paper',14)+'</span></button>';
+ }
+
  function thumb(t){
+   if(newCatalogEntry(t))return newCatalogCard(t);
    const label=mod(t);
    if(!t.files.length){
      const name='Read task · '+t.title;
@@ -89,6 +114,7 @@ const domainIcons=[
    if(run>=0)params.set("model",aleScores.models[run].id);score.href='leaderboard13.html'+(params.size?'?'+params:'');
    $('#libExtra').innerHTML=kind.value||term.value||sub||intersect.length||outcome||run>=0?'<button id="libReset">Clear filters ×</button>':'';
    cards.innerHTML=rows.map(t=>`<article class="libCard" style="--hue:${[211,173,23][t.caps[0]]}">${thumb(t)}<button class="libTitle" data-read="${t.i}"><span>${esc(t.title)}</span><small aria-hidden="true"></small></button><div class="libVerdict">${compactOutcome(t.i,run)}</div><div class="libTags">${t.caps.map(k=>`<button data-cap="${k}" title="Browse ${caps[k]}" class="label${k}">${ico(['detail','tracks','layers'][k],14)}${caps[k]}</button>`).join('')}</div></article>`).join('')||'<p class="libEmpty">No matching tasks. Try a different group or clear the filters.</p>';
+   observeThumbs();
    if(top)window.scrollTo({top:Math.min(scrollY,Math.max(0,$('.libTools').getBoundingClientRect().top+scrollY-navHeight()-14)),behavior:'instant'});
  }
  function saveView(){

@@ -43,3 +43,44 @@
  #library #plot[data-mode="4"] .ruler{height:46px}
  #library #plot[data-mode="4"] .band{min-height:78px}
 }
+
+/* Shared task deck for the expanded catalog. */
+#library .libThumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:scale .4s}
+#library .libThumb:hover video{scale:1.045}
+#library .clipKind{display:grid;justify-items:center;gap:4px;font:500 14px/1.4 Inter,Arial,sans-serif;color:#f4f9ff}
+#inside.expandedTask>h3{line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
+#inside.expandedTask .taskGrid:has(.visuals:not(:empty)) .listenPlot{height:clamp(76px,11svh,134px);margin:7px 0}
+#inside.expandedTask .taskGrid:has(.visuals:not(:empty)) .monitor{padding:11px 16px}
+#inside.expandedTask .deck .visuals{display:flex;gap:8px;align-items:center}
+#inside.expandedTask .deck .visuals:empty{display:none}
+#inside.expandedTask .context{max-height:clamp(180px,37svh,360px)}
+#inside.expandedTask .modeHint{overflow-wrap:anywhere}
+#inside.expandedTask .catalogBrief{margin:0;font-size:clamp(15px,1.16vw,17px);color:var(--secondary)}
+#inside.expandedTask .catalogBrief strong{font-weight:550;color:var(--ink)}
+#inside.expandedTask .catalogPrompt{white-space:pre-line;margin:0 0 1em}
+#inside.expandedTask .catalogBrief details{margin-bottom:14px}
+#inside.expandedTask .catalogBrief details>div{margin:1em 0}
+#inside.expandedTask .catalogPrompt code{overflow-wrap:anywhere}
+#inside.expandedTask .clipTable{display:block;max-width:100%}
+#inside.expandedTask .clipTable table{width:100%;font-size:inherit}
+#inside.expandedTask .clipTable th,#inside.expandedTask .clipTable td{white-space:normal;word-break:normal;overflow-wrap:normal;min-width:0}
+#inside.expandedTask .clipTable td:first-child{white-space:nowrap}
+#inside.expandedTask .questionPanel{scroll-margin:92px 0 0}
+#inside.expandedTask .questionPanel h4{margin-top:0}
+#inside.expandedTask .answerHead31{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:1em}
+#inside.expandedTask .answerHead31 h4{margin:0}
+#inside.expandedTask .answerHead31 button{font:500 15px/1.35 Inter,Arial,sans-serif;white-space:nowrap;padding:3px 0}
+#inside.expandedTask .credit31{margin-top:1em;overflow-wrap:anywhere}
+#inside.expandedTask .resultLine strong{max-width:100%;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#inside.expandedTask .resultLine span:empty{display:none}
+#inside.expandedTask .explanation p{white-space:pre-line;overflow-wrap:anywhere}
+@media(min-width:921px) and (min-height:700px){
+ #inside.expandedTask .deck{position:sticky;top:78px;align-self:start}
+}
+@media(max-width:690px){
+ #inside.expandedTask .monitorTop{gap:4px}
+ #inside.expandedTask .taskGrid:has(.visuals:not(:empty)) .monitor{padding:9px 10px}
+ #inside.expandedTask .modeHint:empty{display:none}
+ #inside.expandedTask .buttons{gap:10px;justify-content:space-between}
+ #inside.expandedTask .buttons .btn{padding-inline:15px;font-size:14px}
+}
