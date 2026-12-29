@@ -1,14 +1,14 @@
 'use strict';
 function mountPerformance(host){
   const {data,models,standings,pct,strokes}=aleScores;
-  const numberWord=n=>['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][n]||String(n);
-  const runTotal=models.length,modelTotal=new Set(models.map(m=>m.model)).size;
-  document.getElementById('resultLead').textContent='Across '+numberWord(runTotal)+(runTotal===1?' run of ':' runs of ')+numberWord(modelTotal)+(modelTotal===1?' model, ':' models, ')+data.agreement[0]+' of the '+data.overall.n+' tasks went unsolved.';
+  const tested=data.overall.n, pending=data.overall.total-tested;
+  document.getElementById('resultLead').textContent=`Of the ${tested} tasks tested, ${data.agreement[0]} remain unsolved.`+
+    (pending?` Another ${pending} tasks await evaluation.`:'');
   const primary=[data.overall,...data.capability];
   const el=s=>host.querySelector(s);
   host.innerHTML=`
     <div class="scoreModes">
-      <div class="scoreScope"><strong id="scopeCount"></strong><span>Matched runs · 27 Dec 2026</span></div>
+      <div class="scoreScope"><strong id="scopeCount"></strong><span>Matched runs · ${esc(data.date)}</span></div>
       <div class="scoreChoices" role="group" aria-label="Compare pass rates by capability">
         ${primary.map((r,i)=>`<button type="button" data-score="${i}">${esc(r.label)}</button>`).join('')}
       </div>
@@ -35,7 +35,7 @@ function mountPerformance(host){
       </div>
     </div>
     <div class="scoreNote"><span>Each line represents one task. Bright lines show passes.</span>
-      <span>Each row shows the model, reasoning effort and harness. Missing submissions score zero.</span></div>
+      <span>Pass rates exclude untested tasks. Missing answers on tested tasks score zero.</span></div>
     <div role="status" class="scoreSr"></div>`;
   const group=el('.scoreRows'),wave=el('.scoreWave'),figure=el('.scoreFocus'),domain=el('.scoreDomain');
   const buttons=Array.from(host.querySelectorAll('[data-score]')),detail=document.getElementById('scoreDetails');
@@ -107,7 +107,7 @@ function mountPerformance(host){
     domain.classList.toggle('chosen',chosen);
     el('.scoreDomainLabel').textContent=domain.selectedOptions[0].textContent;
     domain.title=chosen?r.label:'Select a domain';
-    el('#scopeCount').textContent=`${r.n}\u00a0of\u00a0${r.total}\u00a0tasks tested`;
+    el('#scopeCount').textContent=`${r.n}\u00a0of\u00a0${r.total} tasks tested`;
     el('.scoreTicks').innerHTML=Array.from({length:5},(_,i)=>`<span style="left:${i*25}%">${i*limit/4}%</span>`).join('');
     wave.innerHTML=strokes(r.n);
     el('.scoreNote span').textContent=r.n<26?'Each wave segment represents one task. Bright segments show passes.':'Each line represents one task. Bright lines show passes.';
@@ -118,7 +118,7 @@ function mountPerformance(host){
       row.querySelector('.scoreFraction').textContent=`${m.solved}/${r.n}`;
       row.style.setProperty('--percent',ratio*100+'%');
       row.style.setProperty('--ratio',ratio);
-      row.setAttribute('aria-label',`Rank ${m.rank}, ${m.name}, ${m.harness} harness, ${rate}, ${m.solved} of ${r.n} tasks passed`);
+      row.setAttribute('aria-label',`${r.label}. Rank ${m.rank}, ${m.name}, ${m.harness} harness, ${rate}, ${m.solved} of ${r.n} tested tasks passed`);
       group.append(row);
     }
     if(state.motion&&host.classList.contains('ready')){

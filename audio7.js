@@ -14,7 +14,8 @@ const ico=(name,w=20)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+w+'
 $$('[data-icon]').forEach(el=>el.innerHTML=ico(el.dataset.icon));
 function waveBars(el,a){el.innerHTML=a.map((n,i)=>'<i style="--h:'+n+'px;--delay:-'+((i*7)%11)/9+'s"></i>').join('')}
 waveBars($('.waveIcon'),[5,12,19,10,15,6]);$$('.sig').forEach(el=>waveBars(el,[2,4,6,3,10,16,6,12,22,30,17,34,21,9,16,23,13,5,9,6,3,2]));
-const state={preview:17,dark:false,motion:!matchMedia('(prefers-reduced-motion:reduce)').matches,rev:0,cap:0,capGoal:0,task:17,art:0};
+const defaultTask=db.findIndex(t=>t.id==='med-rppg-seated-001');
+const state={preview:defaultTask,dark:false,motion:!matchMedia('(prefers-reduced-motion:reduce)').matches,rev:0,cap:0,capGoal:0,task:defaultTask,art:0};
 let timer;function note(s){const o=$('#notice');o.textContent=s;o.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>o.classList.remove('show'),3200)}
 $('#theme').onclick=()=>{const dark=state.dark=!state.dark;document.documentElement.toggleAttribute('data-dark',dark);$('#theme').setAttribute('aria-pressed',dark);$('#theme').innerHTML=ico(dark?'sun':'moon');state.art++};
 function motion(m){state.motion=m;document.documentElement.classList.toggle('paused',!m);$('#motion').innerHTML=ico(m?'pause':'play');$('#motion').title=m?'Pause motion':'Resume motion';$('#motion').setAttribute('aria-label',$('#motion').title);state.art++}

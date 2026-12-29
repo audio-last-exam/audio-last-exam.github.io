@@ -20,9 +20,9 @@ function sample(u){
 const n=stops.length,m=(1+u%1)%1*n,i=m|0,t=m-i,a=stops[(i+n-1)%n],b=stops[i],c=stops[(i+1)%n],d=stops[(i+2)%n];
 return b.map((x,j)=>.5*(2*x+t*((-a[j]+c[j])+t*((2*a[j]-5*x+4*c[j]-d[j])+t*(-a[j]+3*x-3*c[j]+d[j])))))}
 function shape(n,ratio){
-const data=new Float32Array(n*12),pks=db[66].p;
+const data=new Float32Array(n*12),pks=db.find(t=>t.id==='game-domino-branches-001').p,grinder=db.find(t=>t.id==='daily-grinder-load-001').p;
 for(let i=0;i<n;i++){const u=i/(n-1),[x,y,z,w,tw,intensity]=sample(u),a=sample(u-.0005),b=sample(u+.0005),angle=Math.atan2(b[1]-a[1],(b[0]-a[0])*ratio),v=pks[Math.floor(u*720)%180]/99;
-data.set([x,y,z,w,tw,intensity,-Math.sin(angle),Math.cos(angle),u,v,(db[95].p[Math.floor(u*360)%180]||0)/99,Math.cos(u*6.283)],i*12)}
+data.set([x,y,z,w,tw,intensity,-Math.sin(angle),Math.cos(angle),u,v,(grinder[Math.floor(u*360)%180]||0)/99,Math.cos(u*6.283)],i*12)}
 return data}
 const vs=`#version 300 es
 precision highp float;

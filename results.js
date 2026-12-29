@@ -4,7 +4,6 @@
  const options=[['overall','Overall'],...panels], params=new URL(location.href).searchParams;
  const view=$('#view'),pick=$('#pick'),runs=$('#runs'),measure=$('#measure'),info=$('#explain'),modes=$('#modes');
  const fmt=(p,n)=>n?(p*100/n).toFixed(1)+'%':'—';
- const short={phys:'Physical science',med:'Clinical medicine',bio:'Biology & food',ind:'Manufacturing',geo:'Architecture & Earth',sport:'Sports',game:'Games & puzzles',music:'Music & acoustics',comm:'Language & HCI',forensics:'Safety & forensics',daily:'Everyday life'};
  let detail=params.get('page')!=='overview';
  let mode=options.find(([k])=>k===params.get('view'))?.[0]||'overall';
  let selected=params.get('model')||'',sort='',desc=true;
@@ -34,7 +33,7 @@
   if(!arr.some(m=>m.id===selected))selected='';
   const rank=m=>1+arr.filter(a=>all.pass[a.i]>all.pass[m.i]).length;
   $('h1').innerHTML=detail?'Leaderboard':'Model <em>performance</em>';
-  $('#intro').textContent=(runs.value==='high'?'High reasoning effort':'All reasoning settings')+' · '+all.n+' tasks';
+  $('#intro').textContent=(runs.value==='high'?'High reasoning effort':'All reasoning settings')+' · '+all.n+' of '+all.total+' tasks tested';
   document.querySelectorAll('#pageSwitch button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.page==='detail')===detail));
   pick.innerHTML='<option value="">All runs</option>'+arr.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
   pick.value=selected;
@@ -47,7 +46,8 @@
   const groups=detail&&mode!=='overall'?[...data[mode]]:[];
   if(row&&mode!=='modality')groups.sort((a,b)=>Number(b.key===row)-Number(a.key===row));
   const counts=detail&&measure.value==='count';
-  info.textContent=groups.length?'Select a score to see passed tasks. Zero opens the tasks that did not pass.':'Select a pass or failure count to see those tasks. Missing answers count as failures.';
+  const hint=groups.length?'Headers show tested / total tasks. Scores use only tested tasks.':'Select a pass or failure count to see those tasks. Missing answers count as failures.';
+  info.textContent=hint;
   const sortGroup=groups.find(g=>g.key===sort)||all;
   const ordered=[...arr].sort((a,b)=>{
    const cmp=sort==='model'?b.name.localeCompare(a.name):sort==='missing'?data.invalid[b.i]-data.invalid[a.i]:
@@ -73,15 +73,15 @@
    const shade=mode==='capability'?i%3:0;
    const tint=['#80a4d2','#90b2b6','#c1b4a7'][shade],tone=['#416fac','#50817e','#9a7757'][shade];
    const heat=3+74*Math.pow(Math.min(1,value/.65),1.35);
-   const tip=`${m.name} · ${g.label} · ${p}/${g.n} (${fmt(p,g.n)})`;
+   const tip=`${m.name} · ${g.label} · ${p}/${g.n} passed (${fmt(p,g.n)}) · ${g.n}/${g.total} tested`;
    return `<td class="metric ${lead?'best':''}" style="--tone:${tone};--washTone:${tint};--heat:${heat.toFixed(2)}%;--f:${(100*value).toFixed(3)}%"><button data-url="${tasksUrl(m,p?'pass':'fail',g)}" data-tip="${tip}"  title="${tip}" aria-label="${tip}">${counts?p+'/'+g.n:fmt(p,g.n)}</button></td>`
   };
   let head=th('model','Model · effort','identity')+'<th class="harness" scope="col">Harness</th>',cells;
   if(groups.length){
-   head+=groups.map(g=>th(g.key,`<span title="${g.label}">${mode==='domain'?short[g.key]:g.label} <small>(${g.n})</small></span>`,'groupHead'+(row===g.key?' marked':''))).join('');
+   head+=groups.map(g=>th(g.key,`<span title="${g.label} · ${g.n} of ${g.total} tasks tested">${g.label} <small>(${g.n}/${g.total})</small></span>`,'groupHead'+(row===g.key?' marked':''))).join('');
    cells=m=>groups.map((g,i)=>metric(g,m,i)).join('');
   }else{
-   head+=th('rank','Rank','rank')+'<th class="scale" scope="col">Share of '+all.n+' tasks</th>'+th('overall',counts?'Passed / tested':'Pass rate','rateHead');
+   head+=th('rank','Rank','rank')+'<th class="scale" scope="col">Share of '+all.n+' tested tasks</th>'+th('overall',counts?'Passed / tested':'Pass rate','rateHead');
    if(detail)head+=th('passed',counts?'Pass rate':'Passed')+th('failed','Failed')+th('missing','Missing');
    cells=m=>{
     const p=all.pass[m.i],pct=fmt(p,all.n);
@@ -93,7 +93,8 @@
   view.dataset.mode=detail?mode:'overall';
   view.innerHTML=`<table class="${groups.length?'matrix':'overall'} ${detail?'details':'overview'}"><thead><tr>${head}</tr></thead><tbody>${ordered.map(m=>`<tr class="${m.id===selected?'picked':''} ${rank(m)===1?'first':''}">${identity(m)}${cells(m)}</tr>`).join('')}</tbody></table>`;
   view.scrollLeft=old;
-  $('#legend').textContent=groups.length?'A small diamond marks the highest nonzero score in each column, including ties. '+(['skill','capability'].includes(mode)?'Tags can overlap. ':'')+'Column headings show task counts.':'Tied runs share the same rank. Select a model name to highlight its run.';
+  $('#legend').textContent=groups.length?'A diamond marks the highest nonzero score, including ties. '+(['skill','capability'].includes(mode)?'Tags can overlap. ':'')+'Select a score to see passed tasks. Zero opens failed tasks.':'Tied runs share the same rank. Select a model name to highlight its run.';
+  view.onmouseleave=view.onfocusout=()=>{info.textContent=hint};
   $('#nextPage').textContent=detail?'← View overview':'View leaderboard →';
   updateURL();
  }

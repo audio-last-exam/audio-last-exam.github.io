@@ -1,0 +1,45 @@
+/* Readable task descriptions for entries without a public media preview. */
+.out14.pending14{color:var(--secondary);font-weight:450}
+#library .libCard{container-type:inline-size}
+#library .libThumb.catalogOnly{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:6px;padding:0 0 18px;font:500 14px/1.3 Inter,Arial,sans-serif;
+ background:radial-gradient(ellipse at 62% 25%,hsl(var(--hue) 46% 33%),#071a35)
+}
+#library .catalogOnly>svg{width:clamp(28px,16cqw,48px);height:auto;opacity:.85}
+#library .catalogOnly .readLabel{
+ display:flex;align-items:center;gap:5px;position:absolute;inset:auto 9px 10px auto;
+ z-index:1;font:500 12px/1.4 Inter,Arial,sans-serif
+}
+#library .catalogOnly:hover .readLabel{text-decoration:underline;text-underline-offset:3px}
+#library #plot[data-mode="4"] .band{min-height:100px}
+#library #plot[data-mode="4"] .ruler{height:72px}
+#library .bandName{text-wrap:pretty;padding-block:5px}
+@container (width < 225px){
+ #library .libThumb.catalogOnly{font-size:12px;gap:3px;padding-bottom:20px}
+ #library .catalogOnly .libStamp{font-size:10px;left:6px;bottom:6px}
+ #library .catalogOnly .readLabel{right:6px;bottom:7px;font-size:11px}
+ #library .catalogOnly .readLabel svg{display:none}
+}
+#inside:has(.catalogBrief)>h3{text-wrap:balance;line-height:1.12}
+#inside .catalogBrief{max-width:82ch;margin:1.5em 0 0;font:400 clamp(15px,1.25vw,18px)/1.6 Inter,Arial,sans-serif;overflow-wrap:anywhere}
+#inside .clipTable{overflow-x:auto;white-space:normal;max-width:100%;font-size:.94em;font-variant-numeric:tabular-nums}
+#inside .clipTable table{border-collapse:collapse;width:100%;color:inherit}
+#inside .clipTable th,#inside .clipTable td{text-align:left;padding:.5em .75em .5em 0;border-bottom:1px solid var(--line);vertical-align:top;min-width:5em}
+#inside .clipTable th{font-weight:550;color:var(--blue)}
+#inside .catalogInputs{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;color:var(--secondary);font-size:.9em}
+#inside .catalogInputs strong{font-weight:560;color:var(--blue)}
+#inside .catalogPrompt,#inside .catalogBrief details>div{white-space:pre-wrap;margin:1.4em 0}
+#inside .catalogBrief code{font:400 .9em var(--mono)}
+#inside .catalogBrief details{color:var(--secondary);font-size:.93em}
+#inside .catalogBrief summary{color:var(--blue);font-weight:540;cursor:pointer}
+#inside .catalogFacts{font-size:.9em;color:var(--secondary);margin-top:1.75em;padding:.9em 0;border-top:1px solid var(--line)}
+#inside .catalogBrief .verdict14{margin-top:0;padding:0;border:none}
+@media(max-width:720px){
+ #modal .modalTop{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+ #modal #modalTitle{min-width:0;max-width:none;overflow-wrap:anywhere}
+ #modal .modalBrowse{margin:0;gap:5px}
+ #modal #close{grid-column:3;justify-self:end}
+ #library #plot[data-mode="4"] .ruler{height:46px}
+ #library #plot[data-mode="4"] .band{min-height:78px}
+}

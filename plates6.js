@@ -16,7 +16,7 @@ const prints=[
 ];
 function paintPlate(cv,slot,t=0,strength=0,motion=0,targetX=0){
  const index=slot>=5?slot+1:slot;
- const task=examples[slot],ampl=db[task].p,mat=spectral[task],c=cv.getContext('2d');
+ const task=examples[slot],ampl=db[task].p,mat=spectral[db[task].n],c=cv.getContext('2d');
  const [paper,ink,ivory,mid]=prints[index],tau=2*Math.PI,{sin,cos,pow,abs,sqrt}=Math;
  const energy=u=>ampl[Math.floor((u+5)%1*(ampl.length-1))]/99;
  const bin=(u,v)=>mat[Math.floor(clamp(v)* (mat.length-1))][Math.floor(clamp(u)*163)]/99;

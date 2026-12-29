@@ -23,35 +23,44 @@ const domainIcons=[
  // Neutral scene-setting frames only. Keep outcomes, readings and answers out of the task browser.
  const neutral=new Set([2,3,4,5,7,8,9,11,12,18,28,30,34,36,37,38,39,40,41,42,43,48,58,60,61,62,64,65,71,75,85,90,91,92,95,97,98,100,101,102,104,105,106]);
  function thumb(t){
-   const img=t.visual?alePosters[t.i]:t.files.length>1?file13(t.files[1]):neutral.has(t.i)&&t.ev.length?file13(t.n+'-ev1.jpg'):'';
-   const label=t.visual?'Video + audio':t.files.length>1?'Image + audio':'Audio';
+   const label=mod(t);
+   if(!t.files.length){
+     const name='Read task · '+t.title;
+     return '<button class="libThumb catalogOnly" data-read="'+t.i+'" aria-label="'+esc(name)+'" title="'+esc(name)+'">'+
+       ico('lib'+keys.indexOf(t.dom),46)+'<span>'+label+'</span>'+
+       '<span class="libStamp">'+dur(t)+'</span><span class="readLabel">'+ico('paper',14)+' Read task</span></button>';
+   }
+   // Poster and evidence filenames refer to the recording, not the catalog index.
+   const img=t.visual?alePosters[t.n]:t.files.length>1?file13(t.files[1]):neutral.has(t.n)&&t.ev.length?file13(t.n+'-ev1.jpg'):'';
    const type=t.visual?'video':t.files.length>1?'image':'audio';
-   return `<button class="libThumb ${type} t-${t.i}" data-play="${t.i}" aria-label="Play ${esc(t.title)}" title="${label} · ${dur(t)}${img&&type==='audio'?' · Preview photo only':''}">${img?`<img src="${img}" alt="" loading="lazy" decoding="async">`:sampleWave(t)}<span class="libStamp">${ico(t.visual?'play':type==='audio'?'waves':'layers',13)}${t.dur<1?t.dur.toFixed(2)+'s':filmClock(Math.ceil(t.dur))}</span><span class="libPlay">${ico('play',14)}</span></button>`
+   return `<button class="libThumb ${type} t-${t.n}" data-play="${t.i}" aria-label="Play ${esc(t.title)}" title="${label} · ${dur(t)}${img&&type==='audio'?' · Preview photo only':''}">${img?`<img src="${img}" alt="" loading="lazy" decoding="async">`:sampleWave(t)}<span class="libStamp">${ico(t.visual?'play':type==='audio'?'waves':'layers',13)}${t.dur<1?t.dur.toFixed(2)+'s':filmClock(Math.ceil(t.dur))}</span><span class="libPlay">${ico('play',14)}</span></button>`
  }
  const runFilter=$('#runFilter'),statusBar=$('#outcomeFilter');
  const modalities=aleScores.data.modality;
- const visionLabel=modalities.find(g=>g.key==='vision').label;
- kind.add(new Option(visionLabel,visionLabel),1);
- const choices=[['','All'],['pass','Passed'],['fail','Not passed'],['all','All runs passed'],['some','Mixed results'],['none','No runs passed'],['missing','Missing']];
+ const visionLabel='Audio + vision';
+ const choices=[['','All'],['pass','Passed'],['fail','Not passed'],['all','All runs passed'],['some','Mixed results'],['none','No runs passed'],['missing','Missing'],['untested','Not evaluated']];
  runFilter.innerHTML='<option value="">All runs</option>'+aleScores.models.map(m=>opt(m.id,m.name)).join('');
  let outcome='',run=-1;
  function matches(t,mode){
-  const a=outcomes[t.id],n=a.reduce((x,y)=>x+y,0);
-  return !mode||({pass:a[run]===1,fail:a[run]===0,none:n===0,all:n===a.length,some:n>0&&n<a.length,missing:!!omitted[t.id]?.[run]})[mode];
+  if(!mode)return true;
+  const a=outcomes[t.id];
+  if(!a)return mode==='untested';
+  const n=a.reduce((x,y)=>x+y,0);
+  return ({pass:a[run]===1,fail:a[run]===0,none:n===0,all:n===a.length,some:n>0&&n<a.length,missing:!!omitted[t.id]?.[run]})[mode];
  }
  statusBar.onclick=e=>{const b=e.target.closest('button');if(!b)return;outcome=b.dataset.result;paint(false);saveView()};
  runFilter.onchange=()=>{run=runFilter.selectedIndex-1;outcome='';paint(false);saveView()};
  function paint(top=false){
    const tokens=term.value.toLowerCase().trim().split(/\s+/);
    const basePool=dataset.filter(t=>(!kind.value||kind.value===cat(t)||kind.value===mod(t)||
-    (kind.value===visionLabel&&t.files.length>1))&&
-    tokens.every(x=>[t.id,t.title,t.prompt,domains[t.dom],...t.tags.map(k=>tags[k])].join(' ').toLowerCase().includes(x)));
+    (kind.value===visionLabel&&t.hasVisual))&&
+    tokens.every(x=>[t.id,t.title,t.prompt,domains[t.dom],cat(t),mod(t),t.mode,...t.tags.map(k=>tags[k]),...t.caps.map(k=>caps[k])].join(' ').toLowerCase().includes(x)));
    const match=(t,key)=>key===''||(group==='domain'?t.dom===key:t.caps.includes(+key));
    const subset=basePool.filter(t=>match(t,selected)&&(!sub||t.tags.includes(sub))&&intersect.every(k=>t.caps.includes(k)));
    statusBar.innerHTML=choices.map(([key,label])=>{
       const n=subset.filter(t=>matches(t,key)).length;
       if(run<0&&['missing','pass','fail'].includes(key))return '';
-      if(run>=0&&(['some','none','all'].includes(key)||key==='missing'&&!n))return '';
+      if(run>=0&&(['some','none','all'].includes(key)||key==='missing'&&!n&&outcome!=='missing'))return '';
       return '<button aria-pressed="'+(outcome===key)+'" data-result="'+key+'">'+label+' <strong>'+n+'</strong></button>';
    }).join('');
    const pool=basePool.filter(t=>matches(t,outcome));
@@ -70,14 +79,15 @@ const domainIcons=[
    if(state.dark)params.set('theme','dark');
    score.textContent=intersect.length||kind.value||term.value?'All scores':'View scores';
    if(intersect.length||kind.value||term.value)params=new URLSearchParams(state.dark?'theme=dark':'');
-   const modality=modalities.find(g=>g.label===kind.value);
-   if(modality&&!sub&&!intersect.length&&selected===''&&!term.value){
+   const modality=modalities.find(g=>g.label.toLowerCase()===kind.value.toLowerCase());
+   const type=aleScores.data.type.find(g=>g.key===kind.value.toLowerCase());
+   if((modality||type)&&!sub&&!intersect.length&&selected===''&&!term.value){
     score.textContent='View scores';
-    params.set('view','modality');
-    params.set('row',modality.key);
+    params.set('view',modality?'modality':'type');
+    params.set('row',(modality||type).key);
    }
    if(run>=0)params.set("model",aleScores.models[run].id);score.href='leaderboard13.html'+(params.size?'?'+params:'');
-   $('#libExtra').innerHTML=kind.value||term.value||sub||intersect.length||outcome?'<button id="libReset">Clear filters ×</button>':'';
+   $('#libExtra').innerHTML=kind.value||term.value||sub||intersect.length||outcome||run>=0?'<button id="libReset">Clear filters ×</button>':'';
    cards.innerHTML=rows.map(t=>`<article class="libCard" style="--hue:${[211,173,23][t.caps[0]]}">${thumb(t)}<button class="libTitle" data-read="${t.i}"><span>${esc(t.title)}</span><small aria-hidden="true"></small></button><div class="libVerdict">${compactOutcome(t.i,run)}</div><div class="libTags">${t.caps.map(k=>`<button data-cap="${k}" title="Browse ${caps[k]}" class="label${k}">${ico(['detail','tracks','layers'][k],14)}${caps[k]}</button>`).join('')}</div></article>`).join('')||'<p class="libEmpty">No matching tasks. Try a different group or clear the filters.</p>';
    if(top)window.scrollTo({top:Math.min(scrollY,Math.max(0,$('.libTools').getBoundingClientRect().top+scrollY-navHeight()-14)),behavior:'instant'});
  }
@@ -94,9 +104,8 @@ const domainIcons=[
  function choose(axis,k,top=true){group=axis;selected=k;intersect=[];sub='';paint(top);saveView()}
  $('#libMode').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.axis,'')};
  side.onclick=e=>{const b=e.target.closest('button');if(b)choose(group,b.dataset.filter)};
- term.oninput=()=>choose(group,'',false);
- kind.onchange=()=>choose(group,'',false);
- $('#libExtra').onclick=()=>{term.value=kind.value=outcome='';choose(group,'')};
+ term.oninput=kind.onchange=()=>{paint(false);saveView()};
+ $('#libExtra').onclick=()=>{term.value=kind.value=outcome='';run=-1;runFilter.selectedIndex=0;choose(group,'')};
  cards.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-cap')){choose('capability',b.dataset.cap);return}
@@ -117,7 +126,9 @@ const domainIcons=[
    if(p.has('ability')){const k=p.get('ability');if(tags[k]){sub=k;selected=String(+k[0]-1)}else selected=k}
    if(p.get('caps')){intersect=p.get('caps').split(',').filter(k=>/^[012]$/.test(k)).map(Number);selected=intersect.length===1?String(intersect.shift()):''}
    if(!labels().some(([k])=>k===selected))selected='';
-   term.value=p.get('q')||'';kind.value=p.get('kind')||'';
+   term.value=p.get('q')||'';
+   const request=(p.get('kind')||p.get('type')||'').toLowerCase();
+   kind.value=Array.from(kind.options).find(opt=>opt.value.toLowerCase()===request)?.value||'';
 
    paint(false);
    const target=dataset.find(t=>t.id===p.get('task'));

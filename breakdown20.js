@@ -1,8 +1,7 @@
 'use strict';
 (()=>{
 $('#particles').addEventListener('click',e=>{let b=e.target.closest('[data-task]');if(!b)return;let pool=dataset.filter(t=>[...activeSet].every(k=>t.caps.includes(k))).map(t=>t.i);openTask(+b.dataset.task,pool)});
-// Exact capability combinations partition the 108 tasks. A mark opens its
-// original task. Subskill views can repeat a task, counts always use IDs.
+// Combinations partition the catalog. Fine-grained skills can overlap.
 const plot=$('#plot'),tip=$('#tip'),dotsEl=$('#particles'),groupEl=$('#groups');
 const fits=t=>[...activeSet].every(k=>t.caps.includes(k));
 const groupElInput=$('#group');
@@ -28,24 +27,26 @@ function distribution(){
 }
 function barsFor(mode){
  let list=[];
- function add(name,test,ink,short=name){
+ function add(name,test,ink){
    const tasks=dataset.filter(test);
-   if(tasks.length)list.push({name,short,tasks,ink,count:tasks.filter(fits).length});
+   if(tasks.length)list.push({name,tasks,ink,count:tasks.filter(fits).length});
  }
  if(!mode){
-   const masks=[...new Set(dataset.map(t=>t.caps.join('')))];
+   const maskOf=t=>[...t.caps].sort().join('');
+   const masks=[...new Set(dataset.map(maskOf))];
    for(const mask of masks){
      const parts=[...mask].map(Number),n=parts.length;
      const name=n===3?'All three':n===1?caps[parts[0]]+' only':parts.map(k=>caps[k]).join(' + ');
      const ink=n===1?'var(--c'+parts[0]+')':'linear-gradient(to bottom,'+parts.map((k,j)=>'var(--c'+k+') '+(100*j/n)+'% '+(100*(j+1)/n)+'%').join(',')+')';
-     add(name,t=>t.caps.join('')===mask,ink)
+     add(name,t=>maskOf(t)===mask,ink)
    }
  }else if(mode===1){
-   const labels=['Physical sciences','Clinical medicine','Biology & food','Manufacturing','Architecture & Earth','Competitive sports','Games & puzzles','Music & acoustics','Language & HCI','Safety & forensics','Daily life'];
-   keys.forEach((key,i)=>add(domains[key],t=>t.dom===key,'var(--c0)',labels[i]))
+   keys.forEach(key=>add(domains[key],t=>t.dom===key,'var(--c0)'))
  }else if(mode===2){
-   const labels=['Brief transients','Spatial differences','Timing differences','Acoustic differences','Masked signals','Long-range links','Multiple sources','Dense events','Physical reasoning','Domain knowledge','Behavior','Spatial layout'];
-   Object.keys(tags).forEach((key,i)=>add(tags[key],t=>t.tags.includes(key),'var(--c'+(+key[0]-1)+')',labels[i]))
+   Object.keys(tags).forEach(key=>add(tags[key],t=>t.tags.includes(key),'var(--c'+(+key[0]-1)+')'))
+ }else if(mode===4){
+   add('Audio only',t=>!t.hasVisual,'var(--c0)');
+   add('Audio + vision',t=>t.hasVisual,'var(--c1)')
  }else{
    for(const exp of [false,true])add(exp?'Exploratory':'Standard',t=>t.exp===exp,exp?'var(--c1)':'var(--c0)')
  }
@@ -60,7 +61,7 @@ function arrange(){
  rememberView();
  dotsEl.innerHTML=series.map((row,ix)=>{
   const slots=row.tasks.slice().sort((a,b)=>Number(fits(b))-Number(fits(a)));
-  return '<div class="band'+(!row.count?' quiet':'')+'" style="--pigment:'+row.ink+'"><span class="bandName" title="'+esc(row.name)+'">'+esc(row.short)+'</span>'+
+  return '<div class="band'+(!row.count?' quiet':'')+'" style="--pigment:'+row.ink+'"><span class="bandName">'+esc(row.name)+'</span>'+
    '<div class="ruler" role="group" aria-label="'+esc(row.name)+'"><div style="width:'+(slots.length/limit*100)+'%">'+
    slots.map((t,i)=>'<button data-task="'+t.i+'" class="'+(fits(t)?'':'dim')+'" aria-label="'+esc(t.title)+'" '+(!fits(t)?'disabled':i?'tabindex="-1"':'')+'></button>').join('')+
    '</div></div><strong>'+row.count+'</strong></div>'

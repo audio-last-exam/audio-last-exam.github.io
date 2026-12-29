@@ -12,20 +12,20 @@ function compareFramesHTML(){
  '<div class="detailWave"><svg viewBox="0 0 960 100" preserveAspectRatio="none" aria-hidden="true">'+bars+'</svg><i></i><input type="range" min="3.34" max="4.34" step="0.001" aria-label="Scrub through the final impacts" value="3.34"></div>'+
  '<div class="zoomLabels"><span>3.34 s</span><span>3.59 s</span><span>3.84 s</span><span>4.09 s</span><span>4.34 s</span></div>'+
  '<div class="allFrameHead"><span>Recorded frames</span><button class="textlink fullReplay">Replay full recording</button></div>'+
- '<div class="photoStrip">'+db[66].ev.map((a,i)=>'<button data-still="'+i+'" aria-label="View evidence frame '+(i+1)+'" title="'+frameNotes[i]+'"><img src="media/66-ev'+(i+1)+'.jpg" alt=""><span>'+a.toFixed(2)+' s</span></button>').join('')+'</div></section>';
+ '<div class="photoStrip">'+db[dominoIDs[0]].ev.map((a,i)=>'<button data-still="'+i+'" aria-label="View evidence frame '+(i+1)+'" title="'+frameNotes[i]+'"><img src="media/66-ev'+(i+1)+'.jpg" alt=""><span>'+a.toFixed(2)+' s</span></button>').join('')+'</div></section>';
 }
 function makeFinish(lab,source,seekTo,doSlow,doFull){
  const $f=q=>$(q,lab),frame=$f('figure img'),ticker=$f('.modelTime'),scrub=$f('input'),pointer=$f('.detailWave i'),choices=$$('.photoStrip button',lab);
  const box=$f('.modelFrame canvas'),ctx=box.getContext('2d'),control=$f('.slowFinish');
  let prior=-2,action='';
  scrub.oninput=()=>seekTo(+scrub.value);
- choices.forEach((b,k)=>b.onclick=()=>seekTo(db[66].ev[k]));
+ choices.forEach((b,k)=>b.onclick=()=>seekTo(db[dominoIDs[0]].ev[k]));
  control.onclick=doSlow;$f('.fullReplay').onclick=doFull;
  return (pos,running,slow)=>{
-  const key=db[66].ev.findLastIndex(x=>x<=pos+.00008),idx=Math.max(key,0);
+  const key=db[dominoIDs[0]].ev.findLastIndex(x=>x<=pos+.00008),idx=Math.max(key,0);
   if(key!==prior){
    frame.src='media/66-ev'+(idx+1)+'.jpg';frame.alt=frameNotes[idx];
-   $f('.originalTime').textContent=db[66].ev[idx].toFixed(2)+' s';
+   $f('.originalTime').textContent=db[dominoIDs[0]].ev[idx].toFixed(2)+' s';
    $f('.finishCaption strong').textContent=key<0?'First recorded view at 0.97 s.':frameNotes[idx];
    choices.forEach((b,k)=>b.setAttribute('aria-pressed',k===idx));prior=key
   }
@@ -71,15 +71,15 @@ function renderGrid(el,t){
  el.prepend(model);sketch()
 }
 
-const dominoIDs=[66,69,68];
+const dominoIDs=['game-domino-branches-001','game-domino-row-count-001','game-domino-finish-003'].map(id=>db.findIndex(t=>t.id===id));
 const recordings=new Map(),attempts=new Map(),drafts=new Map();
 function rangeInfo(t){
- if(t.i===17)return 'Within 3 bpm per clip and 2 bpm mean absolute error.';
+ if(t.n===17)return 'Within 3 bpm per clip and 2 bpm mean absolute error.';
  if(t.strictAxes)return 'Each coordinate must be within 3 cm of the reference, excluding the endpoints.';
- if(t.i===13)return 'Use ±0.15 s per event and give an exact count.';
- if(t.i===16)return 'Each rate allows ±2 bpm.';
- if(t.i===54)return 'Use pixel coordinates, x then y.';
- if(t.tol)return 'Accepted tolerance ±'+t.tol+(t.i===8?' mL.':t.i===14?' bpm.':' s.');
+ if(t.n===13)return 'Use ±0.15 s per event and give an exact count.';
+ if(t.n===16)return 'Each rate allows ±2 bpm.';
+ if(t.n===54)return 'Use pixel coordinates, x then y.';
+ if(t.tol)return 'Accepted tolerance ±'+t.tol+(t.n===8?' mL.':t.n===14?' bpm.':' s.');
  return t.any?'Order is unrestricted.':'';
 }
 function timeLabel(v){return Math.floor(v/60)+':'+digits(Math.floor(v%60))+'.'+digits(Math.floor(v*100)%100)}
@@ -98,9 +98,9 @@ function compare(t,value){
   ok=n.length===a.length&&err.every((x,i)=>t.strictAxes?x<t.strictAxes[i]:x<=(t.axes?.[i]??t.tol??0)+1e-8);
   if(rule.max_mae_bpm)ok=ok&&err.reduce((x,y)=>x+y,0)/err.length<=rule.max_mae_bpm+1e-8
  }
- if(t.i===47)ok=/^\s*(yes|true)\b/i.test(value)&&nums.length===1&&Math.abs(nums[0]-ans[1])<=t.tol+1e-8;
+ if(t.n===47)ok=/^\s*(yes|true)\b/i.test(value)&&nums.length===1&&Math.abs(nums[0]-ans[1])<=t.tol+1e-8;
  if(rule.unordered&&ans.every(x=>typeof x==='string'))ok=value.split(/[,;]/).map(normalize).sort().join()===ans.map(normalize).sort().join();
- if(t.i===71){
+ if(t.n===71){
 
   const goal=t.answer.split(' ').map(row=>row.split('/')),flip=x=>[...x].reverse().join('');
   let given=value.match(/[01]{5}\/[01]{6}/g)||[];
@@ -110,7 +110,7 @@ function compare(t,value){
     return (horizontal?pieces.map(flip):pieces).join('/')===line}))ok=true;
   }
  }
- if(t.i===15)ok=ok||v.replace(/ /g,'')===ans.join('');
+ if(t.n===15)ok=ok||v.replace(/ /g,'')===ans.join('');
  return ok?'Matches the reference':'Compare with the reference'}
 function drawTiles(can,time,animate){
  const w=960,h=414;if(can.width!==w){can.width=w;can.height=h}
@@ -136,7 +136,7 @@ function drawTiles(can,time,animate){
  // The opening particle arrangement is illustrative. Branch finish times follow the verification frames.
  const solid=fade((r-1.01)/.53);
  if(solid<1){
-   const peaks=db[66].p;
+   const peaks=db[dominoIDs[0]].p;
    let slot=0;
    for(let [n,,z] of rows){
     for(let j=0;j<n;j++){
@@ -192,20 +192,45 @@ if(live&&state.motion){for(let k=0;k<64;k++){
  let e=signal.bins[k];c.fillStyle='#5dffe3bd';c.fillRect(w*k/64,h-3-e*h*.17,Math.max(1,w/64-3),e*h*.17)}}
 c.fillStyle='#ff7644';c.fillRect(clamp(f,0,1)*w,0,1.5,h)}
 function mediaUI(t){
-let visual=t.visual?'<div class="context"><video playsinline muted poster="'+(alePosters[t.i]||'')+'" preload="metadata"  aria-label="Silent visual context" src="'+(t.extra?'./v6-':'./media/')+t.files[1]+'"></video><small>Visual context ends at '+Number(t.visual.toFixed(3))+' s</small></div>':t.files.slice(1).map((f,i)=>'<figure class="still"><img alt="Input image '+(i+1)+'" src="'+(t.extra?'./v6-':'./media/')+f+'" loading="lazy"><figcaption>Image '+(i+1)+'</figcaption></figure>').join('');
+let visual=t.visual?'<div class="context"><video playsinline muted poster="'+(alePosters[t.n]||'')+'" preload="metadata"  aria-label="Silent visual context" src="'+(t.extra?'./v6-':'./media/')+t.files[1]+'"></video><small>Visual context ends at '+Number(t.visual.toFixed(3))+' s</small></div>':t.files.slice(1).map((f,i)=>'<figure class="still"><img alt="Input image '+(i+1)+'" src="'+(t.extra?'./v6-':'./media/')+f+'" loading="lazy"><figcaption>Image '+(i+1)+'</figcaption></figure>').join('');
 if(!t.ok&&!recordings.has(t.i))return '<div class="localClip"><h4>Original recording required</h4><p>This music excerpt is excluded from the preview. Choose the original input.wav for this task to listen locally. The file stays in your browser.</p><label class="btn">Choose recording<input type="file" accept="audio/wav,.wav" hidden></label><p class="checkFile" role="status"></p></div>';
-return '<div class="visuals">'+visual+'</div><div class="monitor"><div class="monitorTop"><span>'+mod(t)+'</span><span>48 kHz · 16-bit PCM</span></div><div class="listenPlot"><canvas class="wave" aria-hidden="true"></canvas><canvas hidden class="tiles" role="img" aria-label="Schematic of the recorded rows of falling dominoes"></canvas><input class="seek" aria-label="Seek through recording" type="range" min="0" max="'+t.dur+'" step=".001" value="0"></div><div class="timer"><span class="elapsed">0:00.00</span><span>'+timeLabel(t.dur)+'</span></div></div><div class="transport"><button class="circle listen" aria-label="Play recording">'+ico('play',19)+'</button><button class="back circle" title="Replay" aria-label="Replay recording">'+ico('replay',18)+'</button><div class="vol"><button aria-label="Mute recording" class="mute">'+ico('volume',19)+'</button><input type="range" min="0" max="1" step=".01" aria-label="Volume" value="'+audio.volume+'"></div><select class="speed" aria-label="Playback speed">'+([66,68,69].includes(t.i)?[.25,.5,.75,1,1.25,1.5,2]:[.5,.75,1,1.25,1.5,2]).map(x=>'<option '+(x===1?'selected':'')+' value="'+x+'">'+x+'×</option>').join('')+'</select></div><small class="modeHint">Practice playback · Original speed is 1×</small>'
+return '<div class="visuals">'+visual+'</div><div class="monitor"><div class="monitorTop"><span>'+mod(t)+'</span><span>48 kHz · 16-bit PCM</span></div><div class="listenPlot"><canvas class="wave" aria-hidden="true"></canvas><canvas hidden class="tiles" role="img" aria-label="Schematic of the recorded rows of falling dominoes"></canvas><input class="seek" aria-label="Seek through recording" type="range" min="0" max="'+t.dur+'" step=".001" value="0"></div><div class="timer"><span class="elapsed">0:00.00</span><span>'+timeLabel(t.dur)+'</span></div></div><div class="transport"><button class="circle listen" aria-label="Play recording">'+ico('play',19)+'</button><button class="back circle" title="Replay" aria-label="Replay recording">'+ico('replay',18)+'</button><div class="vol"><button aria-label="Mute recording" class="mute">'+ico('volume',19)+'</button><input type="range" min="0" max="1" step=".01" aria-label="Volume" value="'+audio.volume+'"></div><select class="speed" aria-label="Playback speed">'+(dominoIDs.includes(t.i)?[.25,.5,.75,1,1.25,1.5,2]:[.5,.75,1,1.25,1.5,2]).map(x=>'<option '+(x===1?'selected':'')+' value="'+x+'">'+x+'×</option>').join('')+'</select></div><small class="modeHint">Practice playback · Original speed is 1×</small>'
+}
+
+// Unreleased media has a public task description, but no public playback or answer.
+function catalogTaskHTML(t){
+ const parts=(t.full||t.prompt||'').trim().split(/^##\s+(?:One\s+)?Submission\s*$/im);
+ const instructions=parts.shift().replace(/^#\s+(.+)$/m,(line,title)=>
+   /^(?:Auditory|Audiovisual) reasoning$/i.test(title)||title===t.title?'':line).trim();
+ function prose(s){
+   return esc(s.trim()).replace(/^#{1,4}\s+(.+)$/gm,'<strong>$1</strong>')
+     .replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>')
+     .replace(/`([^`\n]+)`/g,'<code>$1</code>')
+     .replace(/^\|[^\n]+\|\r?\n\|[-: |]+\|(?:\r?\n\|[^\n]+\|)+/gm,block=>{
+       const rows=block.split(/\r?\n/).map(line=>line.slice(1,-1).split('|').map(cell=>cell.trim()));
+       const cells=(r,tag)=>'<tr>'+r.map(v=>'<'+tag+(tag==='th'?' scope="col"':'')+'>'+v+'</'+tag+'>').join('')+'</tr>';
+       return '<div class="clipTable"><table><thead>'+cells(rows[0],'th')+'</thead><tbody>'+rows.slice(2).map(r=>cells(r,'td')).join('')+'</tbody></table></div>';
+     });
+ }
+ const submitted=parts.length?'<details><summary>Submission</summary><div>'+prose(parts.join('\n\n'))+'</div></details>':'';
+ return '<div class="taskHead"><span class="micro">'+esc(domains[t.dom])+'</span><span class="typeName '+(t.exp?'exp':'')+'">'+cat(t)+'</span></div>'+
+   '<h3>'+esc(t.title)+'</h3><section class="catalogBrief">'+
+   '<div class="catalogInputs"><strong>'+esc(t.mode||mod(t))+' · '+dur(t)+'</strong><span>Media preview unavailable</span></div>'+
+   '<div class="catalogPrompt">'+prose(instructions)+'</div>'+submitted+
+   '<div class="catalogFacts">'+esc(t.tags.map(k=>tags[k]).join(' · '))+'</div>'+
+   displayOutcomes(t.i)+'</section>';
 }
 
 function listenAt(el,id,story=false){
 const ids=story?dominoIDs:[id],t=db[id],query=s=>$(s,el);
+if(!t.files.length){el.innerHTML=catalogTaskHTML(t);return}
 let index=0,reveal=false,begun=false,done=false,attempt=ids.map(k=>drafts.get(k)??attempts.get(k)??''),at=0,step='listen',frame=0;
 el.innerHTML='<div class="taskHead"><span class="micro">'+domains[t.dom]+'</span><span class="typeName '+(t.exp?'exp':'')+'">'+cat(t)+'</span></div><h3>'+(story?'One sound. <em>Three questions.</em>':esc(t.title))+'</h3><div class="taskGrid"><div class="deck">'+mediaUI(t)+'</div><div class="questionPanel"></div></div><div class="solution"></div><details class="taskMeta"><summary>Task details</summary><div>'+ids.map(j=>{let r=db[j];return '<section><strong>'+link(r.id,'tasks.html?task='+encodeURIComponent(r.id))+'</strong><p>'+r.tags.map(k=>tags[k]).join(' · ')+'</p><details class="sourcePrompt"><summary>Full task instructions</summary><div>'+esc(r.full)+'</div></details></section>'}).join('')+'<span>'+dur(t)+' &nbsp; · &nbsp; '+mod(t)+' &nbsp; · &nbsp; 48 kHz / 16-bit PCM &nbsp; · &nbsp; '+(t.original?'Author recording':'Repository input')+'</span></div></details>';
 const box=query('.questionPanel'),solution=query('.solution'),vid=query('video'),seek=query('.seek'),wave=query('.wave'),tiles=query('.tiles'),ss=query('.speed');
 const film=null;
 const media={el,sync,stop,resume:()=>start()};
 let selection=null,renderFinish=null;
-const parts=id===95?[[0,8,'A'],[8,16,'B']]:id===15?[0,5.95,11.90,17.85].map((s,k)=>[s,s+5.5,String(k+1)]):[];
+const parts=t.n===95?[[0,8,'A'],[8,16,'B']]:t.n===15?[0,5.95,11.90,17.85].map((s,k)=>[s,s+5.5,String(k+1)]):[];
 function finishRange(){
  if(!selection)return;
  const speed=selection.previous;
@@ -244,7 +269,7 @@ function putParts(){
  query('.transport').after(clips);
  $$('.segmentBar [data-seg]',el).forEach((b,i)=>b.onclick=()=>{let p=parts[i];rangePlay(p[0],p[1],i)});
  query('.entire').onclick=launchAll;
- if(id===15){
+ if(t.n===15){
   const marks=document.createElement('div');marks.className='listenMarks';
   marks.innerHTML=parts.map(([a,b,n])=>'<i style="left:'+((a+b)/2/t.dur*100)+'%">'+n+'</i>').join('');query('.listenPlot').append(marks)
  }
@@ -261,7 +286,7 @@ function partStatus(){
 function seekFrame(i){
  const point=t.ev[i];
  if(!seek||point===undefined)return;
- if(id===15&&parts[i]){localSeek(parts[i][0]+point-1);return}
+ if(t.n===15&&parts[i]){localSeek(parts[i][0]+point-1);return}
  if(t.windows.length>=1){
   let offset=0;for(const pair of t.windows){
    if(point>=pair[0]&&point<=pair[1]){localSeek(offset+point-pair[0]);return}
@@ -310,7 +335,7 @@ if(seek){
  putParts();
  query('.vol input').oninput=e=>{const value=+e.target.value;use();audio.muted=false;audio.volume=value;sync()};query('.mute').onclick=()=>{use();audio.muted=!audio.muted;sync()};
  ss.onchange=e=>{const v=Number(e.target.value);use();finishRange();audio.playbackRate=v;sync()};
- if(t.i===95){let division=document.createElement('div');division.className='division';division.innerHTML='<span>A</span><span>B</span>';query('.listenPlot').append(division)}
+ if(t.n===95){let division=document.createElement('div');division.className='division';division.innerHTML='<span>A</span><span>B</span>';query('.listenPlot').append(division)}
  const obs=new ResizeObserver(()=>{if(!wave.isConnected)obs.disconnect();else draw()});obs.observe(query('.listenPlot'));
  draw()
 }else{query('input').onchange=async e=>{
@@ -333,7 +358,7 @@ function questions(){
  if(done){box.innerHTML='<h4>Ready to check?</h4>'+ids.map((k,i)=>'<div class="resultLine"><span>'+db[k].title+'</span><strong>'+esc(attempt[i]||'Skipped')+'</strong></div>').join('')+'<div class="buttons"><button class="btn primary reveal">Reveal answer</button><button class="textlink revise">Edit answers</button></div>';
  query('.revise').onclick=()=>{done=false;index=0;questions()};query('.reveal').onclick=showAnswer;return}
  const hint=rangeInfo(item);
- box.innerHTML=info+'<h4>'+(story?'Question '+(index+1)+' of 3':'Try it yourself')+'</h4><p>'+esc(item.prompt.replace(/^Play the .*?input\.mp4.*?(?:Keep listening after the video ends\.|Continue listening after the video ends\.|then keep listening\.)\s*/,'').replace(/\*\*/g,''))+'</p>'+(hint?'<p class="quiet">'+hint+'</p>':'')+(t.i===95?'<div class="choicePair"><button data-choice="A">Clip A</button><button data-choice="B">Clip B</button></div>':'')+'<form class="try"><textarea aria-label="Your answer" rows="'+(item.i===80?5:2)+'" placeholder="Your answer">'+esc(attempt[index])+'</textarea><div class="buttons"><button type="submit" class="btn primary">'+(story?(index===2?'Submit answers':'Next question'):'Submit answer')+'</button>'+(story?(index?'<button type="button" class="textlink prevQ">Previous</button>':'')+'<button type="button" class="textlink skipQ">Skip</button>':'<button type="button" class="textlink reveal">Reveal answer</button>')+'</div><div class="quiet feedback" role="status"></div></form>';
+ box.innerHTML=info+'<h4>'+(story?'Question '+(index+1)+' of 3':'Try it yourself')+'</h4><p>'+esc(item.prompt.replace(/^Play the .*?input\.mp4.*?(?:Keep listening after the video ends\.|Continue listening after the video ends\.|then keep listening\.)\s*/,'').replace(/\*\*/g,''))+'</p>'+(hint?'<p class="quiet">'+hint+'</p>':'')+(t.n===95?'<div class="choicePair"><button data-choice="A">Clip A</button><button data-choice="B">Clip B</button></div>':'')+'<form class="try"><textarea aria-label="Your answer" rows="'+(item.n===80?5:2)+'" placeholder="Your answer">'+esc(attempt[index])+'</textarea><div class="buttons"><button type="submit" class="btn primary">'+(story?(index===2?'Submit answers':'Next question'):'Submit answer')+'</button>'+(story?(index?'<button type="button" class="textlink prevQ">Previous</button>':'')+'<button type="button" class="textlink skipQ">Skip</button>':'<button type="button" class="textlink reveal">Reveal answer</button>')+'</div><div class="quiet feedback" role="status"></div></form>';
  const input=query('textarea');
  $$('.choicePair button',box).forEach(b=>b.onclick=()=>{input.value=b.dataset.choice;input.oninput();$$('.choicePair button',box).forEach(btn=>btn.setAttribute('aria-pressed',btn===b))});
  if(story&&index)query('.prevQ').onclick=()=>{index--;questions()};
@@ -353,8 +378,8 @@ function showAnswer(){
    renderFinish=makeFinish(query('.finishLab'),tiles,localSeek,()=>rangePlay(3.34,4.34,'finish',.25),launchAll);
    launchAll();draw()
  }
- if(id===76)renderBraille(solution,t.answer);
- if(id===71)renderGrid(solution,t);
+ if(t.n===76)renderBraille(solution,t.answer);
+ if(t.n===71)renderGrid(solution,t);
  $$('.evButton',solution).forEach(b=>b.onclick=()=>{let i=+b.dataset.frame,pic=query('.enlarged');seekFrame(i);
  pic.hidden=false;pic.innerHTML='<button class="circle" aria-label="Collapse frame">'+ico('close',17)+'</button><img src="'+(t.extra?'./v6-':'./media/')+t.n+'-ev'+(i+1)+'.jpg" alt="Evidence at '+t.ev[i]+' seconds">';$('button',pic).onclick=()=>{pic.hidden=true};pic.scrollIntoView({block:'nearest'})});
  if(!story&&seek)draw();if(!story&&box.getBoundingClientRect().top<navHeight()-20)box.scrollIntoView({block:'start',behavior:'instant'})
@@ -370,9 +395,9 @@ function openTask(i,pool=[]){
  const render=(key)=>{
    $('#modalTitle').textContent='Task · '+db[key].id;
    listenAt(host,key);
-   if(db[key].n===66){
+   if(dominoIDs.includes(key)&&dominoIDs.every(j=>db[j]?.files.length)){
     let line=document.createElement('button');line.className='textlink groupStory';line.textContent='Try all three questions with this recording';
-    line.onclick=()=>{clearDesk();listenAt(host,66,true);$('#modalTitle').textContent='Three questions · Dominoes';modal.scrollTop=0};
+    line.onclick=()=>{clearDesk();listenAt(host,dominoIDs[0],true);$('#modalTitle').textContent='Three questions · Dominoes';modal.scrollTop=0};
     $('.taskHead',host).after(line)
    }
    modal.scrollTop=0

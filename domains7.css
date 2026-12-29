@@ -48,7 +48,7 @@ em{font-family:var(--serif);font-weight:400;color:var(--link)}
 #total>div:first-child{display:flex;align-items:baseline;gap:.71vw;white-space:nowrap}
 #totalNumber{color:var(--navy);font:510 min(5.5vw,11.2cqh)/.93 Inter;letter-spacing:-.077em;font-feature-settings:"tnum"}
 #total span{letter-spacing:-.026em;font:italic min(3.23vw,7cqh)/.96 var(--serif);color:var(--navy)}
-#score{display:grid;grid-template-columns:max-content 1fr minmax(1.6em,max-content);gap:clamp(12px,1.6vw,36px);position:relative;height:min(18.4cqh,9.2vw);min-height:81px}
+#score{display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(1.6em,max-content);gap:clamp(12px,1.6vw,36px);position:relative;height:min(18.4cqh,9.2vw);min-height:81px}
 .metricLabels,.metricCounts,.sampleCol{display:grid;grid-template-rows:repeat(3,1fr);align-items:center;gap:0}
 .metricLabels div{font-size:clamp(13px,min(1.24vw,2.95cqh),21px);letter-spacing:-.016em;font-weight:510}
 .metricCounts{text-align:right}
@@ -58,7 +58,7 @@ em{font-family:var(--serif);font-weight:400;color:var(--link)}
 :is(.metricCounts strong,.sampleCol i):nth-child(3){color:var(--d)}
 #matrix{position:relative;display:flex;align-items:stretch;pointer-events:auto;isolation:isolate}
 .sampleCol{height:100%;flex:1;min-width:0;align-content:stretch;justify-content:stretch;grid-template-columns:100%;padding:0;position:relative;border-radius:4px;outline-offset:1px;touch-action:manipulation}
-.sampleCol i{height:min(2.33cqh,1.18vw);width:calc(100% - clamp(2px,.31vw,6px));background:#e7edf6;border-radius:2px;justify-self:center;display:block;position:relative;overflow:hidden}
+.sampleCol i{height:min(2.33cqh,1.18vw);width:max(72%,calc(100% - clamp(2px,.31vw,6px)));background:#e7edf6;border-radius:2px;justify-self:center;display:block;position:relative;overflow:hidden}
 .sampleCol i.on{background-color:currentColor}
 .sampleCol:after{content:"";position:absolute;inset:0;background:#e4edff;opacity:0;z-index:-1;border-radius:4px;transition:opacity .17s}
 .sampleCol:is(:hover,:focus-visible,.pointed):after{opacity:1}
@@ -144,7 +144,7 @@ em{font-family:var(--serif);font-weight:400;color:var(--link)}
  #score{height:18.5cqh;min-height:0;gap:2.7vw;grid-template-columns:auto minmax(0,1fr) auto}
  .metricLabels div{font-size:clamp(11px,min(3.53vw,2.32cqh),17px)}
  .metricCounts strong{font-size:clamp(14px,min(5.17vw,3.66cqh),24px)}.metricCounts{min-width:1.5em}
- .sampleCol i{height:2.26cqh;width:calc(100% - 2px);border-radius:1.5px}
+ .sampleCol i{height:2.26cqh;width:max(72%,calc(100% - 2px));border-radius:1.5px}
  #clue{margin-top:.7cqh;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .bar{gap:6px}.options{gap:10px}.focused #toIndex{padding-left:8px}.options button{min-width:25px;font-size:12px;gap:5px}
  #overview span,#shell:not(.focused) #rail{display:none}
@@ -247,12 +247,11 @@ em{font-family:var(--serif);font-weight:400;color:var(--link)}
 #shell #name h2 { line-height: 1.1 }
 @media(min-width:736px) and (min-aspect-ratio:4/5), (max-height:520px) and (orientation:landscape) {
   #shell #name h2 { font-size: min(5.8vw, 12.1cqh) }
-  #shell #name h2.wide { font-size: min(4.7vw, 11.8cqh) }
-  #shell #name h2.long { font-size: min(3.82vw, 10.6cqh) }
-  #shell #name h2.triple { font-size: min(3.72vw, 8.6cqh) }
+  #shell #name h2.wide { font-size: min(5.2vw, 11.8cqh) }
+  #shell #name h2.long { font-size: min(4.85vw, 11.5cqh) }
   #shell #name h2 em { margin-left: -.02em }
 }
 @media(max-width:735px) and (min-height:521px), (max-aspect-ratio:4/5) {
   #shell #name h2, #shell #name h2.wide { font-size: min(9.2vw, 6.5cqh) }
-  #shell #name h2.long, #shell #name h2.triple { font-size: min(7.8vw, 5.8cqh) }
+  #shell #name h2.long { font-size: min(8.2vw, 5.8cqh) }
 }

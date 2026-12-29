@@ -1,4 +1,37 @@
 'use strict';
+// Keep the original order of the illustrations in plates6.js. Task numbers
+// change when new rows are inserted, but the domain and task IDs are stable.
+const galleryArt={
+ phys:['phys-coin-slide-value-002','phys-ball-range-001'],
+ med:['med-lung-match-001','med-rppg-seated-001'],
+ bio:['bio-bird-mixture-001','bio-food-prep-006'],
+ ind:['ind-banknote-count-001','ind-ignition-time-001'],
+ geo:['geo-soundscape-002','geo-metro-identify-001'],
+ sport:['sport-badminton-contact-001','sport-basket-time-001'],
+ game:['game-domino-branches-001','game-marble-bell-001'],
+ music:['music-tap-dance-001','music-tap-dance-001'],
+ comm:['comm-keyboard-text-003','comm-rotary-dial-001'],
+ forensics:['forensics-note-sequence-001','forensics-winch-cable-001'],
+ daily:['daily-grinder-load-001','daily-loading-crew-003']
+};
+const gallerySlots=Object.keys(galleryArt);
+const examples=gallerySlots.map(key=>{
+ const eligible=t=>t.dom===key&&t.ok&&t.p.length>0&&spectral[t.n];
+ const task=db.find(t=>t.id===galleryArt[key][0]&&eligible(t))||db.find(eligible);
+ return task?.i;
+});
+function gallerySignal(key){
+ return db[examples[gallerySlots.indexOf(key)]]?.p||[0]
+}
+function galleryPreview(key){
+ const input=t=>t.files.find(f=>/\.(?:mp4|webm|jpe?g|png|webp)$/i.test(f));
+ const available=t=>t.dom===key&&t.ok&&t.n>=0;
+ const task=db.find(t=>available(t)&&t.id===galleryArt[key][1]&&(input(t)||t.ev.length))
+  ||db.find(t=>available(t)&&input(t));
+ if(!task)return null;
+ const file=input(task);
+ return {task,file:file||task.n+'-ev1.jpg',video:/\.(?:mp4|webm)$/i.test(file||''),source:!file}
+}
 // The normal document scrollbar drives the overview and the gallery in both directions.
 const mathEase=(p,a,b)=>fade((p-a)/(b-a));
 class DomainFlow {
@@ -52,7 +85,7 @@ class DomainFlow {
  }
  buildWave(canvas,side){
   const {width:w,height:h}=canvas;
-  const pts=db[examples[side?7:0]].p;
+  const pts=gallerySignal(side?'music':'phys');
   const n=clamp(Math.round(w/4.7),19,93);
   const wave=[];
   const bell=(x,mu,sigma)=>Math.exp(-.5*((x-mu)/sigma)**2);
@@ -201,15 +234,20 @@ const root=host.attachShadow({mode:'open'});
 root.append(template.content.cloneNode(true));
 const cuts=new DomainFlow(host,track,root);
 const titles=keys.map(k=>domains[k]),countDomains=keys.length,lastDomain=countDomains-1;
-const inks=prints.filter((_,i)=>i!==5);
+const slots=keys.map(key=>gallerySlots.indexOf(key));
+const palette=prints.filter((_,i)=>i!==5);
+const inks=slots.map(slot=>palette[slot]);
 let amounts=[],catalog=[],info=[],count=0,version=0,printed=-1,near=false,booting=false,painted=false;
 const head=()=>document.querySelector('header .top').offsetHeight;
 
 const $=q=>root.querySelector(q), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), clamp=cl, mix=(a,b,t)=>a+(b-a)*t, curve=t=>(t=cl(t),t*t*(3-2*t)),tau=Math.PI*2;
 const pad=n=>('0'+n).slice(-2),mod=(n,m=countDomains)=>(n%m+m)%m, gap=(i,k)=>mod(i-k+countDomains/2)-countDomains/2;
-const breaks=[
- ['Physical','Science'],['Clinical','Medicine'],['Biology,','Agriculture & Food'],['Industrial','Manufacturing'],['Architecture','& Earth Science'],['Competitive','Sports'],['Games, Magic','& Puzzles'],['Music','& Acoustics'],['Language &','Human–Computer','Interaction'],['Safety, Forensics','& Authentication'],['Everyday Life','& Behavior']
-];
+// Use the same wording as the filters and the leaderboard, including "and" vs "&".
+const breaks=titles.map(title=>{
+ const joint=title.search(/ (?:and|&) /);
+ const split=joint<0?title.indexOf(' '):joint;
+ return split<0?[title]:[title.slice(0,split),title.slice(split+1)];
+});
 const col=s=>[parseInt(s.slice(1,3),16)/255,parseInt(s.slice(3,5),16)/255,parseInt(s.slice(5,7),16)/255];
 const paints=inks.map(p=>col(p[0]));
 const PW=768,PH=524,ratio=PW/PH;
@@ -219,8 +257,8 @@ function cover(i,art){
  const c=p.getContext('2d',{alpha:false,willReadFrequently:true}),[paper,ink]=inks[i];
  c.fillStyle=paper;c.fillRect(0,0,PW,PH);
  // One print for the ring and the close-up. Only task counts get a dark block.
- const long=titles[i].length>24,number=String(amounts[i]);
- paintPlate(art,i);
+ const number=String(amounts[i]);
+ paintPlate(art,slots[i]);
  // A waveform in the empty lead-in is taken from the domain's sample.
  c.font='750 116px Inter';c.letterSpacing='-5px';c.textAlign='left';
  const first=c.measureText(number);
@@ -229,7 +267,7 @@ function cover(i,art){
  const nW=first.width+sp+second.width;
  const bw=nW+57,bh=129,bx=PW-bw-21,by=20,midY=by+bh/2;
  c.fillStyle=ink;c.globalAlpha=.86;
- const points=db[examples[i]].p;
+ const points=gallerySignal(keys[i]);
  const signalX=35,length=bx-71,N=58;
  let peaks=[],high=0;
  for(let k=0;k<N;k++){
@@ -253,8 +291,10 @@ function cover(i,art){
   if(w>709)c.font=(size*704/w)+'px '+displayFace;
   c.fillText(word,30,y);c.strokeText(word,30,y);return y-c.measureText(word).actualBoundingBoxAscent
  };
+ c.font='69px '+displayFace;
+ const long=breaks[i].length>1&&c.measureText(titles[i]).width>704;
  let top;
- if(long){const pair=i===8?['Language & Human–','Computer Interaction']:breaks[i].slice();top=fit(pair[0],412,75);fit(pair[1],484,75)}
+ if(long){const pair=breaks[i];top=fit(pair[0],405,72);fit(pair[1],484,72)}
  else top=fit(titles[i],481,86);
  // Keep the ink inside its own area, reserving space for both the tag and title.
  const ceiling=162,floor=Math.floor(top)-11;
@@ -308,7 +348,7 @@ async function printAll(){
  }
 }
 // Swap only the foreground texture. Reuse the printed sleeve when the ring comes back.
-const filmFor=[0,17,29,35,40,47,70,75,84,92,97];
+const filmFor=keys.map(galleryPreview);
 let sample=null;
 function dropSample(){
  if(!sample)return;
@@ -319,16 +359,16 @@ function dropSample(){
 function updateSample(){
  const i=chosen;
  if(zoom<.84||i<0||!visibleNow||document.hidden||document.documentElement.classList.contains('libraryOpen')||document.querySelector('#modal').open){dropSample();return false}
- if(!previews[i]||typeof file13==='undefined')return false;
+ if(!previews[i]||!filmFor[i]||typeof file13==='undefined')return false;
  if(!sample||sample.i!==i){
    dropSample();
-   const t=db[filmFor[i]],video=!!t.visual,el=document.createElement(video?'video':'img');
+   const {task:t,file,video}=filmFor[i],el=document.createElement(video?'video':'img');
    const sheet=document.createElement('canvas');sheet.width=PW;sheet.height=PH;
    sample={i,t,el,poster:previews[i],video,stamp:-1,sheet};
    if(video){
     el.muted=true;el.playsInline=true;el.loop=true;el.preload='auto';el.onloadeddata=wake;
-    el.src=file13(t.files[1]);if(state.motion)el.play().catch(()=>{});
-   }else{el.onload=wake;el.src=file13(t.files.length>1?t.files[1]:t.n+'-ev1.jpg')}
+    el.src=file13(file);if(state.motion)el.play().catch(()=>{});
+   }else{el.onload=wake;el.src=file13(file)}
  }
  const {sheet,t,el,video}=sample;
  const w=video?el.videoWidth:el.naturalWidth,h=video?el.videoHeight:el.naturalHeight;
@@ -337,15 +377,16 @@ function updateSample(){
  const stamp=video?Math.floor(el.currentTime*23):0;
  if(sample.stamp===stamp)return false;
  sample.stamp=stamp;
- const c=sheet.getContext('2d'),factor=Math.max(PW/w,PH/h)*(t.i===75?3:1);
- c.drawImage(el,(PW-w*factor)*.5,(PH-h*factor)*(t.i===75?.56:.5),w*factor,h*factor);
+ const crop=t.id==='music-tap-dance-001';
+ const c=sheet.getContext('2d'),factor=Math.max(PW/w,PH/h)*(crop?3:1);
+ c.drawImage(el,(PW-w*factor)*.5,(PH-h*factor)*(crop?.56:.5),w*factor,h*factor);
  const shade=c.createLinearGradient(0,PH*.38,0,PH);
  shade.addColorStop(0,'#020e2400');shade.addColorStop(1,'#02122cef');
  c.fillStyle=shade;c.fillRect(0,0,PW,PH);
  c.fillStyle=inks[i][0];c.fillRect(0,PH-11,PW,11);
  c.fillStyle='#06142bea';c.beginPath();c.roundRect(PW-196,20,174,69,10);c.fill();
  c.fillStyle='white';c.textAlign='right';c.font='600 36px Inter';c.fillText(amounts[i]+' tasks',PW-38,67);
- c.textAlign='left';c.font='500 24px Plex, monospace';c.fillStyle='#dbeaff';c.fillText(video?'VIDEO PREVIEW':t.files.length>1?'INPUT IMAGE':'SOURCE DETAIL',30,PH-101);
+ c.textAlign='left';c.font='500 24px Plex, monospace';c.fillStyle='#dbeaff';c.fillText(video?'VIDEO PREVIEW':filmFor[i].source?'SOURCE DETAIL':'INPUT IMAGE',30,PH-101);
  c.fillStyle='white';c.font='500 40px Inter';c.fillText(t.title,30,PH-45,PW-56);
  previews[i]=sheet;return true;
 }
@@ -559,8 +600,12 @@ function showReport(i,first){
  const record=catalog[i],n=record.rows.length;
 
  const heading=document.createElement('h2');
- heading.className=i===8?'triple':[2,9].includes(i)?'long':[3,4,6,10].includes(i)?'wide':'';
- heading.innerHTML=breaks[i].map((word,j)=>j?'<em> '+word+'</em>':word).join('');
+ const lines=breaks[i],widest=Math.max(...lines.map(line=>line.length));
+ heading.className=widest>12?'long':widest>9?'wide':'';
+ heading.textContent=lines[0];
+ if(lines.length>1){
+  const emphasis=document.createElement('em');emphasis.textContent=' '+lines[1];heading.append(emphasis);
+ }
  $('#name').replaceChildren(heading);$('#totalNumber').textContent=n;
  const multi=record.overlap;
  attr(matrix,'aria-label',multi+' of '+n+' tasks test more than one capability. Open a task to explore it.');
@@ -607,13 +652,13 @@ function label(i,force=false){
   rail[k].style.setProperty('--key',inks[k][on&&!state.dark?4:0])
  }
 
- $('#counter').innerHTML=on?'<strong>'+pad(i+1)+'</strong> / 11':'<strong>01–11</strong>';
+ $('#counter').innerHTML=on?'<strong>'+pad(i+1)+'</strong> / '+pad(countDomains):'<strong>01–'+pad(countDomains)+'</strong>';
  if(on){intro.inert=true;attr(intro,'aria-hidden',true)}
  if(on){
   showReport(i,force||first);
 
  }
- $('#readout').textContent=on?titles[i]+', '+amounts[i]+' tasks. '+caps.map((v,c)=>v+' '+catalog[i].counts[c]).join(', ')+'.':'All 11 domains, '+count+' tasks.';
+ $('#readout').textContent=on?titles[i]+', '+amounts[i]+' tasks. '+caps.map((v,c)=>v+' '+catalog[i].counts[c]).join(', ')+'.':'All '+countDomains+' domains, '+count+' tasks.';
  wake()
 }
 let pinnedScene=false,offset=0,step=140,stepNow=-1,passing=false,visibleNow=false;

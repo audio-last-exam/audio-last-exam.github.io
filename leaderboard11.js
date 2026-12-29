@@ -22,12 +22,13 @@
   document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&q('#nav').classList.contains('open'))menu(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&q('#nav').classList.contains('open')){menu(false);q('#menu').focus()}});
   const none=data.agreement[0],all=data.agreement[models.length],some=snapshot.n-none-all;
-  q('#agreeText').textContent=`Every run passed the same ${all} tasks. No run passed ${none} other tasks.`;
+  q('#agreeText').textContent=`All ${models.length} runs passed ${all} of the ${snapshot.n} tested tasks. No run passed ${none} others.`;
   const parts=[['None passed',none],['Some passed',some],['All passed',all]];
   q('#agreement').innerHTML=`<div class="agreeMarks" aria-hidden="true">${parts.map(([,n],i)=>`<span class="slice${i}" style="--total:${snapshot.n};--count:${n}"></span>`).join('')}</div>
      <figcaption>${parts.map(([label,n],i)=>`<span class="slice${i}"><i></i><a class="count14" href="tasks.html?group=all&outcome=${['none','some','all'][i]}">${label} <strong>${n}</strong></a></span>`).join('')}</figcaption>`;
-  q('#methodNotes').innerHTML='<p>Results from '+data.date+' (commit '+data.revision+') were matched by task ID to <a href="tasks.html">the current catalog</a>. The tests were not rerun for this revision.</p>'+
-    '<p>Tasks carry equal weight. Missing answers count as failures. The incomplete max run is excluded.</p>'+
-    '<p>Capability tags can overlap. Choose High only to compare runs at the same reasoning effort.</p>';
+  const pending=snapshot.total-snapshot.n;
+  q('#methodNotes').innerHTML=`<p>We matched results from ${data.date} (commit ${data.revision}) to ${snapshot.n} current tasks by ID. ${pending?`The <a href="tasks.html?group=all&amp;outcome=untested">${pending} untested tasks</a> are excluded from every score.`:''}</p>`+
+    '<p>Each tested task has equal weight. Missing answers count as failures. The incomplete max run is excluded.</p>'+
+    '<p>See <a href="leaderboard13.html?view=type">By task type</a> for separate standard and exploratory results. Choose High only to compare runs at the same reasoning effort.</p>';
 
 })();
