@@ -84,3 +84,13 @@
  #inside.expandedTask .buttons{gap:10px;justify-content:space-between}
  #inside.expandedTask .buttons .btn{padding-inline:15px;font-size:14px}
 }
+
+#inside .localClip{padding:clamp(16px,2vw,26px);overflow-wrap:anywhere;background:var(--paper2);color:var(--ink)}
+#inside .localClip h4{margin:0 0 .35em}
+#inside .localClip p{font-size:.94rem;line-height:1.5;margin:0;color:var(--secondary)}
+#inside .localClip code{display:block;line-height:1.6;font-family:var(--mono);font-size:.82rem;margin:.6rem 0 1.1rem}
+#inside .localClip .checkFile{margin-top:.8rem;font-size:.88rem}
+#inside .localClip.drop32,#inside .localClip .pickWav32:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+#inside .localClip input[hidden]{display:none}
+#library .libThumb[data-read] .libStamp{font-size:clamp(10px,1vw,12px)}
+

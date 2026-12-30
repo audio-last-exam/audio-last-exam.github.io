@@ -74,7 +74,7 @@ function renderGrid(el,t){
 const dominoIDs=['game-domino-branches-001','game-domino-row-count-001','game-domino-finish-003'].map(id=>db.findIndex(t=>t.id===id));
 const recordings=new Map(),attempts=new Map(),drafts=new Map();
 function rangeInfo(t){
- if(newCatalogEntry(t))return t.hint||'';
+ if(t.hint||newCatalogEntry(t))return t.hint||'';
  if(t.n===17)return 'Within 3 bpm per clip and 2 bpm mean absolute error.';
  if(t.strictAxes)return 'Each coordinate must be within 3 cm of the reference, excluding the endpoints.';
  if(t.n===13)return 'Use ±0.15 s per event and give an exact count.';
@@ -86,6 +86,8 @@ function rangeInfo(t){
 function timeLabel(v){return Math.floor(v/60)+':'+digits(Math.floor(v%60))+'.'+digits(Math.floor(v*100)%100)}
 function normalize(s){return String(s).toLowerCase().replace(/[.]/g,' ').replace(/[^a-z0-9\u4e00-\u9fff]+/g,' ').trim()}
 function compare(t,value){
+ const result32=check32(t,value);
+ if(result32!==undefined)return result32===null?'Check the answer format':result32?'Matches the reference':'Compare with the reference';
  if(newCatalogEntry(t)){
   if(typeof checkCatalogAnswer!=='function')return 'Compare with the reference';
   const ok=checkCatalogAnswer(t,value);return ok==null?'Check the answer format':ok?'Matches the reference':'Compare with the reference';
@@ -204,7 +206,7 @@ function mediaUI(t){
  const visual=t.visual&&t.files[1]?'<div class="context"><video playsinline muted '+(poster?'poster="'+poster+'" ':'')+'preload="metadata" aria-label="Visual context" src="'+src(t.files[1])+'"></video>'+
    (!current||t.visual<t.dur-.1?'<small>Visual context ends at '+Number(t.visual.toFixed(3))+' s</small>':'')+'</div>':
    t.files.slice(1).filter(Boolean).map((f,i)=>'<figure class="still"><img alt="Input image '+(i+1)+'" src="'+src(f)+'" loading="lazy"><figcaption>Image '+(i+1)+'</figcaption></figure>').join('');
- if(!hasAudio)return '<div class="visuals">'+visual+'</div><div class="localClip"><h4>Use your task recording</h4><p>Choose the original input.wav to listen here. The recording stays in your browser. You can view the reference answer without it.</p><label class="btn">Choose recording<input type="file" accept="audio/wav,.wav" hidden></label><p class="checkFile" role="status"></p></div>';
+ if(!hasAudio)return '<div class="visuals">'+visual+'</div>'+localPanel32(t);
 
 return '<div class="visuals">'+visual+'</div><div class="monitor"><div class="monitorTop"><span>'+mod(t)+'</span><span>'+esc(t.audioLabel||'48 kHz · 16-bit PCM')+'</span></div><div class="listenPlot"><canvas class="wave" aria-hidden="true"></canvas><canvas hidden class="tiles" role="img" aria-label="Schematic of the recorded rows of falling dominoes"></canvas><input class="seek" aria-label="Seek through recording" type="range" min="0" max="'+t.dur+'" step=".001" value="0"></div><div class="timer"><span class="elapsed">0:00.00</span><span>'+timeLabel(t.dur)+'</span></div></div><div class="transport"><button class="circle listen" aria-label="Play recording">'+ico('play',19)+'</button><button class="back circle" title="Replay" aria-label="Replay recording">'+ico('replay',18)+'</button><div class="vol"><button aria-label="Mute recording" class="mute">'+ico('volume',19)+'</button><input type="range" min="0" max="1" step=".01" aria-label="Volume" value="'+audio.volume+'"></div><select class="speed" aria-label="Playback speed">'+(dominoIDs.includes(t.i)?[.25,.5,.75,1,1.25,1.5,2]:[.5,.75,1,1.25,1.5,2]).map(x=>'<option '+(x===1?'selected':'')+' value="'+x+'">'+x+'×</option>').join('')+'</select></div><small class="modeHint">Practice playback · Original speed is 1×</small>'
 }
@@ -421,26 +423,13 @@ if(seek){
  const obs=new ResizeObserver(()=>{if(!wave.isConnected)obs.disconnect();else draw()});obs.observe(query('.listenPlot'));
  draw()
 }else{
- const fileInput=query('.localClip input');
- if(fileInput)fileInput.onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  const msg=query('.checkFile');msg.textContent='Checking the recording…';
-  const stillCurrent=()=>fileInput.isConnected&&e.target.files[0]===file;
-  try{
-   const bytes=await file.arrayBuffer();
-   if(t.sha){
-    const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-    if(hex!==t.sha){msg.textContent='This file does not match the original recording.';return}
-   }
-   const ctx=new OfflineAudioContext(2,48000,48000),raw=await ctx.decodeAudioData(bytes);
-   if(!stillCurrent())return;
-   if(Math.abs(raw.duration-t.dur)>.05){msg.textContent='The duration does not match this task.';return}
-   const arr=raw.getChannelData(0),n=Math.floor(arr.length/180);
-   recordings.set(id,raw);t.p=Array.from({length:180},(_,i)=>{let v=0;for(let j=i*n;j<(i+1)*n;j++)v=Math.max(v,Math.abs(arr[j]));return Math.round(v**.45*99)});
-   listenAt(el,id,story);
-   if(typeof renderRows==='function')renderRows()
-  }catch(e){msg.textContent='The selected recording could not be decoded.'}
- };
+ const panel=query('.localClip');
+ if(panel)bindLocal32(panel,t,()=>{
+  const opened=reveal;
+  listenAt(el,id,story);
+  if(opened)query('.reveal')?.click();
+  query('.listen')?.focus({preventScroll:true});
+ });
 }
 
 function questions(){
@@ -467,7 +456,7 @@ function questions(){
  $$('.choicePair button',box).forEach(b=>b.onclick=()=>{input.value=b.dataset.choice;input.oninput();$$('.choicePair button',box).forEach(btn=>btn.setAttribute('aria-pressed',btn===b))});
  if(story&&index)query('.prevQ').onclick=()=>{index--;questions()};
  if(story){input.placeholder=['Number of branches','Counts from near to far','From first to last'][index];if(index===0)input.inputMode='numeric'}
- input.oninput=()=>{attempt[index]=input.value.trim();drafts.set(item.i,attempt[index]);query('.feedback').textContent=''};
+ input.oninput=()=>{attempt[index]=item.id==='comm-keyboard-text-002'?input.value:input.value.trim();drafts.set(item.i,attempt[index]);query('.feedback').textContent=''};
  function next(){drafts.delete(item.i);attempts.set(item.i,attempt[index]);if(story){if(index<2)index++;else done=true;questions()}else{query('.feedback').textContent='Answer recorded locally. Reveal the reference when ready.';query('.try .primary').textContent='Update answer'}}
  query('form').onsubmit=e=>{e.preventDefault();if(!attempt[index]){query('.feedback').textContent='Enter your answer first.';input.focus();return}next()};
  if(story)query('.skipQ').onclick=()=>{attempt[index]='';next()};else query('.reveal').onclick=showAnswer
@@ -575,3 +564,133 @@ function checkCatalogAnswer(t, input) {
   if(!same(given,target))return false;
   return !r.period_tolerance_s || number(given[0][1])<number(given[0][2]);
 }
+
+function localWave32(buffer){
+ const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+ const peaks=Array.from({length:180},(_,i)=>{
+  const start=Math.floor(i*buffer.length/180),end=Math.floor((i+1)*buffer.length/180);
+  let v=0;
+  for(const ch of channels)for(let j=start;j<end;j++)v=Math.max(v,Math.abs(ch[j]));
+  return v
+ });
+ const max=Math.max(...peaks)||1;
+ return peaks.map(v=>Math.round((v/max)**.57*99))
+}
+function localPanel32(t){
+ return '<div class="localClip"><h4>Play the original recording</h4>'+
+  '<p>Drop the '+esc(dur(t))+' WAV here or choose it from your task folder. It stays in this tab.</p>'+
+  '<code>tasks/'+esc(t.id)+'/environment/assets/input.wav</code>'+
+  '<button class="btn pickWav32" type="button">Choose recording</button><input type="file" accept=".wav,audio/wav,audio/x-wav" hidden>'+
+  '<p class="checkFile" role="status">You can reveal the answer without a recording.</p></div>';
+}
+function bindLocal32(panel,t,ready){
+ const input=panel.querySelector('input'),message=panel.querySelector('.checkFile');
+ let request=0;
+ async function load(file){
+  if(!file)return;
+  const serial=++request;
+  const valid=()=>input.isConnected&&serial===request;
+  const notify=s=>{if(valid())message.textContent=s};
+  const mismatch='This file does not match this task. Choose the original input.wav from the folder above.';
+  if(!t.sha||file.size!==t.dur*192000+44){notify(mismatch);return}
+  notify('Checking the recording…');
+  if(!globalThis.crypto?.subtle){notify('Use HTTPS to verify this recording.');return}
+  let raw;
+  try{
+   const bytes=await file.arrayBuffer();
+   if(!valid())return;
+   const digest=await crypto.subtle.digest('SHA-256',bytes);
+   if(!valid())return;
+   if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!==t.sha){notify(mismatch);return}
+   const context=new OfflineAudioContext(2,48000,48000);
+   raw=await context.decodeAudioData(bytes);
+   if(!valid())return;
+   if(raw.numberOfChannels!==2||Math.abs(raw.duration-t.dur)>.05){notify(mismatch);return}
+  }catch{notify('Could not open this recording. Choose the original WAV and try again.');return}
+  t.p=localWave32(raw);
+  recordings.set(t.i,raw);
+  ready();
+  document.dispatchEvent(new CustomEvent('ale-recording-ready',{detail:t.i}));
+ }
+ panel.querySelector('.pickWav32').onclick=()=>input.click();
+ input.onchange=()=>{const file=input.files[0];input.value='';load(file)};
+ panel.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';panel.classList.add('drop32')};
+ panel.ondragleave=e=>{if(!panel.contains(e.relatedTarget))panel.classList.remove('drop32')};
+ panel.ondrop=e=>{e.preventDefault();panel.classList.remove('drop32');load(e.dataTransfer.files[0])};
+}
+
+// Practice grading for the nine rules changed in ec53e6e. Other tasks retain their original graders.
+function check32(t, value) {
+  const id = t.id;
+  const kind = {
+    'bio-chopper-pair-001': 'letters',
+    'comm-keyboard-text-002': 'word',
+    'daily-jar-contents-001': 'jars',
+    'daily-jar-contents-002': 'jars',
+    'daily-loading-crew-003': 'sack',
+    'daily-loading-crew-004': 'bricks',
+    'forensics-tree-fall-001': 'tree',
+    'geo-metro-identify-001': 'metro',
+    'sport-skating-motion-002': 'skating'
+  }[id];
+  if (typeof kind !== 'string') return undefined;
+  const rule = t.rule, key = rule.answer;
+  let answer = value;
+  if (typeof value === 'string') {
+    if (!value.trim() || value.length > 16384) return null;
+    const s = value.trim();
+    if (/^[[{"]/.test(s)) {
+      // The website accepts plain fields and the benchmark's single-field submission.
+      if (s.startsWith('{') && (!/^\{\s*"answer"\s*:/.test(s) ||
+          !/^\{\s*_\s*:[^:{}]*\}$/.test(s.replace(/"(?:[^"\\]|\\.)*"/g, '_')))) return null;
+      try {
+        const data = JSON.parse(s);
+        answer = s.startsWith('{') ? data.answer : data;
+      } catch { return null; }
+    } else if (Array.isArray(key)) {
+      if (kind === 'letters' || kind === 'jars') return null;
+      answer = s.split(',').map(field => field.trim());
+    }
+  }
+  function clean(str) {
+    let text = str.toLowerCase().replace(/ſ/g, 's').replace(/ß/g, 'ss')
+      .replace(/[\p{White_Space}\u001c-\u001f]+/gu, ' ').replace(/^ | $/g, '').replace(/’/g, "'");
+    if (rule.normalization === 'phrase') text = text.replace(/[.,!?。！？，]+$/u, '').trim();
+    if (kind === 'sack') return text.replace(/^the /, '');
+    if (kind === 'bricks') return text.replace(/ the bricks/g, ' bricks');
+    return text;
+  }
+  if (kind === 'word') {
+    if (typeof answer !== 'string') return null;
+    return /^[\x00-\x7f]+$/.test(answer) && answer.toLowerCase() === key;
+  }
+  if (kind === 'tree') {
+    if (typeof answer !== 'string') return null;
+    const line = clean(answer);
+    if ([key, ...rule.aliases].some(label => clean(label) === line)) return true;
+    const intro = '(?:(?:next|then|soon|i think|i predict|the sound of) )?';
+    const subject = '(?:(?:a|the|one) )?(?:(?:large|big|tall|old|whole|entire) )?(?:tree(?: trunk)?|trunk)';
+    const future = '(?:(?:will|is about to|is going to|is|has|was|starts to|begins to|may|might|could) )?';
+    const breaking = '(?:(?:snaps?|snapping|breaks?|breaking|splits?|splitting) (?:and |then |and then ))?';
+    const motion = '(?:(?:fall|falls|falling|fallen|fell|topple|topples|toppling|toppled|collapse|collapses|collapsing|crash|crashes|crashing|come crashing|comes crashing)(?: down| over)?|(?:comes?|coming|came) down)';
+    return new RegExp('^' + intro + subject + ' ' + future + '(?:suddenly )?' + breaking + motion + '(?: to (?:the )?ground)?$').test(line);
+  }
+  if (!Array.isArray(answer) || answer.length !== key.length ||
+      !answer.every(field => typeof field === 'string')) return null;
+  if (kind === 'letters') return answer.every((field,i) => /^[a-zA-Z]$/.test(field) && field.toUpperCase() === key[i]);
+  if (kind === 'skating' || kind === 'jars') {
+    if (rule.unordered) return new Set(answer).size === key.length && answer.every(field => key.includes(field));
+    return answer.every((field,i) => field === key[i]);
+  }
+  // Keep each role's aliases tied to its original index, even in unordered answers.
+  const remaining = key.map((field,i) => [field, ...(rule.labels[i] || [])].map(clean));
+  return answer.every((field,i) => {
+    const text = clean(field);
+    if (!rule.unordered) return remaining[i].includes(text);
+    const pos = remaining.findIndex(labels => labels.includes(text));
+    if (pos < 0) return false;
+    remaining.splice(pos, 1);
+    return true;
+  });
+}
+

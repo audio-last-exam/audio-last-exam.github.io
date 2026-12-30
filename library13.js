@@ -37,12 +37,12 @@ const domainIcons=[
  function newCatalogCard(t){
   const ok=t.ok||recordings.has(t.i), image=t.poster||alePosters[t.n]||(!t.visual&&t.files[1]?file13(t.files[1]):'');
   const type=t.visual?'video':t.hasVisual?'image':'audio';
-  const action=ok?'Play ':'Open task · ',label=mod(t)+' · '+dur(t);
+  const action=ok?'Play ':'Open task with local WAV · ',label=(ok?'':'Local WAV · ')+mod(t)+' · '+dur(t);
   const poster=image?'<img src="'+esc(image)+'" loading="lazy" decoding="async" alt="">':
    t.visual&&t.files[1]?'<video muted playsinline aria-hidden="true" preload="metadata" data-preview="'+esc(file13(t.files[1]))+'"></video>':
    t.p?.length?sampleWave(t):'<span class="clipKind">'+ico(type==='audio'?'waves':'layers',40)+label.split(' · ')[0]+'</span>';
   return '<button class="libThumb '+type+' t-'+t.n+'" '+(ok?'data-play':'data-read')+'="'+t.i+'" aria-label="'+esc(action+t.title)+'" title="'+esc(label)+'">'+
-   poster+'<span class="libStamp">'+ico(t.visual?'play':type==='audio'?'waves':'layers',13)+
+   poster+'<span class="libStamp">'+(ok?'':'Local WAV · ')+ico(t.visual?'play':type==='audio'?'waves':'layers',13)+
    (t.dur<1?t.dur.toFixed(2)+'s':filmClock(Math.ceil(t.dur)))+'</span><span class="libPlay">'+ico(ok?'play':'paper',14)+'</span></button>';
  }
 
@@ -117,6 +117,12 @@ const domainIcons=[
    observeThumbs();
    if(top)window.scrollTo({top:Math.min(scrollY,Math.max(0,$('.libTools').getBoundingClientRect().top+scrollY-navHeight()-14)),behavior:'instant'});
  }
+ document.addEventListener('ale-recording-ready',e=>{
+  const t=db[e.detail];
+  if(!t||!recordings.has(t.i))return;
+  const card=cards.querySelector('.libThumb[data-read="'+t.i+'"]');
+  if(card)card.outerHTML=newCatalogCard(t);
+ });
  function saveView(){
    const p=new URLSearchParams();
    if(group!=='domain')p.set('axis',group);
