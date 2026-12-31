@@ -40,6 +40,7 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
 <script>if(location.hash==='#distribution'||location.hash==='#breakdown')location.replace('./tasks/#breakdown')</script><link rel="stylesheet" href="./static/css/home/player.css?v=7746527825"><link rel="stylesheet" href="./static/css/home/story.css?v=2ef68bbd00"><link rel="stylesheet" href="./static/css/home/layout.css?v=b8da853ee2"><link rel="stylesheet" href="./static/showcase/reel.css?v=465d0191d8"><link rel="stylesheet" href="./static/css/menu.css?v=410e88ea40">
 <link rel="stylesheet" href="./static/css/playfair.css?v=81cccf0873">
 <link rel="stylesheet" href="./static/css/task-catalog.css?v=524b58eac8">
+<link rel="stylesheet" href="./static/css/community.css?v=31876d5191">
 </head>
 <body class="home14 focus15 folio17">
 <a class="skip" href="#findings">Skip to examples</a>
@@ -61,7 +62,7 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
  <p class="subtitle">Can AI hear what humans miss?</p>
  <div class="actions">
    <a class="btn primary" href="./leaderboard/">See the leaderboard</a>
-   <button type="button" class="btn" id="github" disabled><span data-icon="git"></span><span>GitHub <span class="soon">(Coming soon)</span></span></button>
+   <a class="btn" id="github" href="https://github.com/audio-last-exam/audio-last-exam" target="_blank" rel="noopener noreferrer"><span data-icon="git" aria-hidden="true"></span>GitHub</a>
  </div>
 </div>
 </div>
@@ -144,8 +145,52 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
 <p class="sectionLead">A task passes only when every required part is correct.</p>
 <div id="methods"></div>
 </section>
+<section id="contribute" class="wrap" aria-labelledby="contributeTitle">
+  <div class="joinHeading">
+    <h2 id="contributeTitle">Help shape the <em>exam</em></h2>
+    <a class="joinRepo" href="https://github.com/audio-last-exam/audio-last-exam" target="_blank" rel="noopener noreferrer">
+      <span data-icon="git" aria-hidden="true"></span>View on GitHub
+      <svg class="joinArrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path id="outArrow" d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+  </div>
+  <div class="joinGrid">
+    <article class="joinWay">
+      <svg class="joinArt" viewBox="0 0 126 50" aria-hidden="true">
+        <path id="joinSignal" d="M2 25v4m5-8v12m5-16v20m5-29v38m5-27v16m5-12v8m5-15v22m5-33v44m5-31v18m5-13v8m5-11v14m5-8v2"/>
+        <path d="M64 27h12c12 0 10 15 23 15h20" opacity=".55"/>
+        <g class="joinBranch">
+          <path d="M76 27c12 0 10-15 23-15h20"/>
+          <circle cx="119" cy="12" r="4"/>
+        </g>
+        <circle cx="76" cy="27" r="4"/><circle cx="119" cy="42" r="4"/>
+      </svg>
+      <h3>Submit a task</h3>
+      <p>Share a recording, a question, and a way to verify the answer.</p>
+      <a class="joinAction" href="https://github.com/audio-last-exam/audio-last-exam/compare" target="_blank" rel="noopener noreferrer">
+        Open a Pull Request
+        <svg class="joinArrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#outArrow"/></svg>
+      </a>
+    </article>
+    <article class="joinWay">
+      <svg class="joinArt" viewBox="0 0 126 50" aria-hidden="true">
+        <use href="#joinSignal"/>
+        <path d="M65 27h43" opacity=".55"/>
+        <g class="joinLens">
+          <circle cx="91" cy="22" r="17"/>
+          <path d="m103 34 12 12M81 20v4m5-8v12m10-10v8m5-6v4"/>
+          <path d="M91 11v22" stroke="var(--gold)" stroke-width="2.8"/>
+        </g>
+      </svg>
+      <h3>Report a problem</h3>
+      <p>Include the task ID and explain what’s wrong with the prompt, recording, or scoring.</p>
+      <a class="joinAction" href="https://github.com/audio-last-exam/audio-last-exam/issues/new?body=**Task%20ID%20or%20link**%0A%0A%0A**What%20went%20wrong%3F**%0A%0A%0A**What%20did%20you%20expect%3F**%0A" target="_blank" rel="noopener noreferrer">
+        Open an Issue
+        <svg class="joinArrow" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#outArrow"/></svg>
+      </a>
+    </article>
+  </div>
+</section>
 </main>
-<div class="fade16 end16" data-flow="3.7" aria-hidden="true"><canvas></canvas></div>
 <footer id="citation">
 <div class="wrap imprint">
 <div class="endMain"><h2>Audio’s <em>Last</em> Exam</h2>
@@ -162,12 +207,12 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
   <a href="mailto:fanbu@link.cuhk.edu.cn">fanbu@link.cuhk.edu.cn</a>
   <a href="mailto:wangbenyou@cuhk.edu.cn">wangbenyou@cuhk.edu.cn</a>
 </address>
-<div class="resources"></div><a class="backLink" href="#home">Back to top ↑</a></div>
+<div class="resources"><a href="https://github.com/audio-last-exam/audio-last-exam" target="_blank" rel="noopener noreferrer"><span data-icon="git" aria-hidden="true"></span>GitHub</a></div><a class="backLink" href="#home">Back to top ↑</a></div>
 </div>
 </footer>
 <dialog id="modal"  aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button class="circle" data-icon="close" aria-label="Close dialog" id="close"></button></div><div id="dialogBody"></div></dialog>
 <div id="notice" role="status"></div>
-<script src="./static/data/tasks.js?v=620f75f2e8"></script><script src="./static/data/questions.js?v=2b7f69b872"></script><script src="./static/data/scores.js?v=47edfdf6ac"></script><script src="./static/data/outcomes.js?v=4389023b04"></script><script src="./static/js/audio.js?v=611ce5d8e3"></script><script src="./static/js/common.js?v=e08c97cd80"></script><script src="./static/js/evidence.js?v=ae4ecd742e"></script><script src="./static/js/home/sound-field.js?v=68c96bbc9e"></script><script src="./static/js/home/domain-art.js?v=85cf0d0095"></script><script src="./static/js/home/domains.js?v=54ffadafa9"></script><script src="./static/js/home/performance.js?v=111f21db58"></script><script src="./static/js/home/site.js?v=c665f83e89"></script><script src="./static/previews/task-posters.js?v=ceaa67068a"></script><script src="./static/js/task-player.js?v=456f846b29"></script>
+<script src="./static/data/tasks.js?v=620f75f2e8"></script><script src="./static/data/questions.js?v=2b7f69b872"></script><script src="./static/data/scores.js?v=47edfdf6ac"></script><script src="./static/data/outcomes.js?v=4389023b04"></script><script src="./static/js/audio.js?v=611ce5d8e3"></script><script src="./static/js/common.js?v=4114e06b80"></script><script src="./static/js/evidence.js?v=ae4ecd742e"></script><script src="./static/js/home/sound-field.js?v=68c96bbc9e"></script><script src="./static/js/home/domain-art.js?v=85cf0d0095"></script><script src="./static/js/home/domains.js?v=54ffadafa9"></script><script src="./static/js/home/performance.js?v=111f21db58"></script><script src="./static/js/home/site.js?v=c665f83e89"></script><script src="./static/previews/task-posters.js?v=ceaa67068a"></script><script src="./static/js/task-player.js?v=456f846b29"></script>
 <script src="./static/js/citation.js?v=8ecb513603"></script>
 <script src="./static/js/home/braille-art.js?v=ff00a21bfb"></script><script src="./static/showcase/stills.js?v=f46b33d180"></script><script src="./static/showcase/reel.js?v=907414221c"></script>
 <script src="./static/js/home/ribbons.js?v=632cad6a90"></script></body></html>

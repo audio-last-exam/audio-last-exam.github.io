@@ -1,8 +1,6 @@
 'use strict';
-// Enable the project links only when the benchmark repository is public.
-const projectRepo={url:'https://github.com/audio-last-exam/audio-last-exam',published:false};
 const keys=Object.keys(domains);
-const coreColors=['#1d6be0','#008d82','#b47a2a'],cat=t=>t.exp?'Exploratory':'Standard',mod=t=>!t.hasVisual?'Audio only':t.mode.includes('video')?'Audio + video':'Audio + image',dur=t=>Number(t.dur.toFixed(3))+' s',link=(s,url)=>'<a class="textlink" target="_blank" rel="noreferrer" href="'+url+'">'+s+'</a>',snapURL=()=>projectRepo.url+'/tree/'+revisions[state.rev],opt=(k,n)=>'<option value="'+k+'">'+esc(n)+'</option>',opts=obj=>Object.entries(obj).map(([k,v])=>opt(k,v)).join(''),listOf=(a,f)=>a.filter(f).length;
+const coreColors=['#1d6be0','#008d82','#b47a2a'],cat=t=>t.exp?'Exploratory':'Standard',mod=t=>!t.hasVisual?'Audio only':t.mode.includes('video')?'Audio + video':'Audio + image',dur=t=>Number(t.dur.toFixed(3))+' s',link=(s,url)=>'<a class="textlink" target="_blank" rel="noreferrer" href="'+url+'">'+s+'</a>',opt=(k,n)=>'<option value="'+k+'">'+esc(n)+'</option>',opts=obj=>Object.entries(obj).map(([k,v])=>opt(k,v)).join(''),listOf=(a,f)=>a.filter(f).length;
 const explain=['Pick out a brief impact, a faint signal or a subtle change in timing.','Follow several sources at once, count rapid events or connect sounds minutes apart.','Infer an action, an object or a layout from the pattern of sound.'];
 const dataset=db;
 let activeSet=new Set(),pageNum=0;
@@ -25,22 +23,6 @@ $('#methods').innerHTML=sections.map(([q,a],i)=>'<details '+(i||!$('.pipeline')?
 const rules=$$('#methods details');
 rules[1].id='verification';
 if($('.pipeline'))$('#spec').onclick=()=>{rules[1].open=rules[3].open=true};
-renderProjectLinks();
-}
-function renderProjectLinks(){
- const {url,published}=projectRepo;
- const github=$('#github');
- if(github&&published){
-  const a=document.createElement('a');
-  a.className='btn';a.href=url;a.target='_blank';a.rel='noreferrer';
-  a.append(github.firstElementChild,'GitHub');
-  github.replaceWith(a);
- }
- const resources=$('.resources');
- if(resources&&published){
-  const actions=[['Paper',''],['GitHub',''],['Contribute a Task','/issues/new?title=Task%20proposal'],['Report an Issue','/issues/new']];
-  resources.innerHTML=actions.map(([label,path])=>link(label,url+path)).join('');
- }
 }
 
 const file13=f=>aleRoot+'media/'+f;

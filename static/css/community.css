@@ -1,0 +1,127 @@
+/* Two ways to contribute. Use the site's paper, type and ink in both themes. */
+#contribute {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(80svh, 760px);
+  padding-block: clamp(66px, 7vw, 116px);
+}
+.joinHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: clamp(40px, 4.8vw, 76px);
+}
+#contribute h2 {
+  font: 400 clamp(40px, 4.95vw, 82px)/1.16 var(--title);
+  letter-spacing: var(--title-spacing);
+}
+.joinRepo, .joinAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--blue);
+  font: 550 clamp(15px, 1.24vw, 19px)/1.4 Inter, sans-serif;
+  letter-spacing: -.016em;
+  min-height: 44px;
+}
+.joinArt, .joinArrow {
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+.joinGrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.joinWay {
+  --pen: var(--blue);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  padding-right: clamp(32px, 6vw, 100px);
+}
+.joinWay + .joinWay {
+  --pen: var(--teal);
+  padding: 0 0 0 clamp(32px, 6vw, 100px);
+  border-left: 1px solid var(--line);
+}
+.joinArt { width: clamp(96px, 9.2vw, 138px); color: var(--pen); overflow: visible; }
+.joinArt circle { fill: var(--paper); }
+#contribute h3 {
+  font: 400 clamp(30px, 2.85vw, 48px)/1.2 var(--title);
+  letter-spacing: var(--title-spacing);
+  margin: clamp(20px, 2vw, 32px) 0 12px;
+}
+#contribute p {
+  color: var(--secondary);
+  font-size: clamp(16px, 1.29vw, 20px);
+  line-height: 1.55;
+  letter-spacing: -.012em;
+  max-width: 42ch;
+  text-wrap: pretty;
+  margin-bottom: 15px;
+}
+.joinAction { color: var(--pen); margin-top: auto; }
+.joinAction:is(:focus-visible,:hover), .joinRepo:is(:focus-visible,:hover) {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.paused) :is(.joinArrow,.joinLens,.joinBranch) { transition: transform .35s var(--ease); }
+  html:not(.paused) .joinWay:is(:hover,:focus-within) .joinLens { transform: translate(-7px,3px); }
+  html:not(.paused) .joinWay:is(:hover,:focus-within) .joinBranch { transform: translateY(-3px); }
+  html:not(.paused) :is(.joinWay,.joinRepo):is(:hover,:focus-within) .joinArrow { transform: translate(2px,-2px); }
+}
+@media (max-width: 720px) {
+  #contribute { min-height: 0; padding-block: 52px; }
+  .joinHeading { margin-bottom: 28px; gap: 5px 20px; }
+  #contribute h2 { font-size: clamp(32px, 8.3vw, 46px); }
+  .joinGrid { grid-template-columns: 1fr; gap: 28px; }
+  .joinWay { padding: 0; }
+  .joinWay + .joinWay { padding: 28px 0 0; border: 0; border-top: 1px solid var(--line); }
+  .joinArt { width: 90px; }
+  #contribute h3 { margin: 13px 0 8px; }
+  #contribute p { margin-bottom: 6px; }
+}
+
+/* Keep the citation on the same paper as the preceding section. */
+body footer#citation, .focus15 footer#citation {
+  --paper: inherit;
+  --ink: inherit;
+  --blue: inherit;
+  --secondary: inherit;
+  --accent: var(--blue);
+  --rule: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+body footer#citation .imprint { border-top: 1px solid var(--rule); }
+body footer#citation .artzone { opacity: .5; }
+body footer#citation .citeBody {
+  background: color-mix(in srgb,var(--paper) 91%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+body footer#citation .citeHead, .focus15 footer#citation .citeHead { color: var(--ink); border-bottom: 1px solid var(--line); }
+body footer#citation #copy, body footer#citation #copy:hover {
+  background: transparent;
+  color: var(--blue);
+  min-width: auto;
+  padding: 0;
+}
+body footer#citation #copy:hover { text-decoration: underline; text-underline-offset: 4px; }
+body footer#citation #bib { color: var(--secondary); }
+body footer#citation #bib::first-line { color: var(--blue); }
+body footer#citation .resources a { display: inline-flex; align-items: center; gap: 6px; }
+body footer#citation .resources a::after { margin: 0; }
+@media (min-width: 881px) and (max-height: 800px) {
+  .focus15 footer#citation .endMain { padding-block: 36px 32px; gap: 26px; }
+}
+@media (max-width: 880px) {
+  body footer#citation .linkFoot { flex-flow: row wrap; gap: 16px; }
+  body footer#citation .linkFoot .resources { display: flex; width: auto; }
+  body footer#citation .contactEmails { flex-basis: 100%; }
+}
