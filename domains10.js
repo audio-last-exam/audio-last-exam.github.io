@@ -763,7 +763,7 @@ function moveTo(i,automatic=false){
 }
 function pick(i){lastWheel=accum=queued=0;moveTo(i)}
 function advance(dir,automatic=false){
- if(chosen===lastDomain&&dir>0){if(automatic)stopTour();else go('protocol');return}
+ if(chosen===lastDomain&&dir>0){if(automatic)stopTour();else go('performance');return}
  moveTo(chosen+dir,automatic)
 }
 function leaveFor(id){
