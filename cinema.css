@@ -1,6 +1,7 @@
 /* Video chapters, scoped to the listening examples. */
 body.folio17 #findings{width:100%;max-width:none;margin:0;min-height:0;padding:0;background:var(--paper)}
 html:not([data-dark]) body.folio17 #findings{--paper:#fff}
+html:not([data-dark]) #examples14{--blue:#0b57d0}
 body.folio17 #findings #examples14{
  --mainW:min(64vw,103svh,1320px);--railH:calc(var(--mainW)*.46);
  --sans:Inter,'Segoe UI',Arial,sans-serif;--ease:cubic-bezier(.22,.72,.19,1);
@@ -146,11 +147,11 @@ html[data-dark] #examples14 .jumps28 button:not(:hover)[aria-pressed=false]::aft
  transition:visibility 0s .36s,opacity .35s ease .36s,transform .48s var(--ease) .36s
 }
 #examples14 .flourish{position:absolute;left:-1%;bottom:-.16em;width:105%;height:.21em;overflow:visible;pointer-events:none}
-#examples14 flourish path{
+#examples14 .flourish path{
  stroke:currentColor;fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;
  stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:opacity .12s ease,stroke-dashoffset .2s
 }
-#examples14 chapter[aria-pressed=true] .flourish path{
+#examples14 .reelChapter[aria-pressed=true] .flourish path{
  opacity:.9;stroke-dashoffset:0;transition:opacity .23s ease .31s,stroke-dashoffset .62s cubic-bezier(.6,.05,.25,1) .31s
 }
 #examples14 .switched::before{
@@ -173,6 +174,11 @@ html[data-dark] #examples14 .jumps28 button:not(:hover)[aria-pressed=false]::aft
  #examples14 .reelChapter[data-part="0"][aria-pressed=true]{top:4px}
  #examples14 .reelChapter[aria-pressed=false] .headline28{top:calc(.62 * var(--quiet))}
  #examples14 .reelChapter .headline28{line-height:1.19}
+}
+@media(min-width:741px) and (max-height:800px){
+ #examples14{padding-block:1.6svh}
+ #examples14 .chapters{margin-bottom:3.8svh}
+ #examples14 .music28{margin-top:2.65svh}
 }
 @media(min-width:741px) and (max-height:640px){#examples14{--headline:min(6vw,9svh);--clear:12px}
 #examples14 .chapters{margin-bottom:20px}}
