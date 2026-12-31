@@ -36,11 +36,10 @@ function renderProjectLinks(){
   a.append(github.firstElementChild,'GitHub');
   github.replaceWith(a);
  }
- const pending=label=>'<span class="soonContact" aria-disabled="true">'+label+' <span class="soon">(Coming soon)</span></span>';
  const resources=$('.resources');
- if(resources){
+ if(resources&&published){
   const actions=[['Paper',''],['GitHub',''],['Contribute a Task','/issues/new?title=Task%20proposal'],['Report an Issue','/issues/new']];
-  resources.innerHTML=published?actions.map(([label,path])=>link(label,url+path)).join(''):'<span class="soonContact">Paper &amp; GitHub <span class="soon">(Coming soon)</span></span>';
+  resources.innerHTML=actions.map(([label,path])=>link(label,url+path)).join('');
  }
 }
 
