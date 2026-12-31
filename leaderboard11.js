@@ -29,6 +29,6 @@
   const pending=snapshot.total-snapshot.n;
   q('#methodNotes').innerHTML=`<p>We matched results from ${data.date} (commit ${data.revision}) to ${snapshot.n} current tasks by ID. ${pending?`The <a href="tasks.html?group=all&amp;outcome=untested">${pending} untested tasks</a> are excluded from every score.`:''}</p>`+
     '<p>Each tested task has equal weight. Missing answers count as failures. The incomplete max run is excluded.</p>'+
-    '<p>See <a href="leaderboard13.html?view=type">By task type</a> for separate standard and exploratory results. Choose High only to compare runs at the same reasoning effort.</p>';
+    '<p>Choose High only to compare runs at the same reasoning effort.</p>';
 
 })();

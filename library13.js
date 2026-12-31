@@ -105,11 +105,10 @@ const domainIcons=[
    score.textContent=intersect.length||kind.value||term.value?'All scores':'View scores';
    if(intersect.length||kind.value||term.value)params=new URLSearchParams(state.dark?'theme=dark':'');
    const modality=modalities.find(g=>g.label.toLowerCase()===kind.value.toLowerCase());
-   const type=aleScores.data.type.find(g=>g.key===kind.value.toLowerCase());
-   if((modality||type)&&!sub&&!intersect.length&&selected===''&&!term.value){
+   if(modality&&!sub&&!intersect.length&&selected===''&&!term.value){
     score.textContent='View scores';
-    params.set('view',modality?'modality':'type');
-    params.set('row',(modality||type).key);
+    params.set('view','modality');
+    params.set('row',modality.key);
    }
    if(run>=0)params.set("model",aleScores.models[run].id);score.href='leaderboard13.html'+(params.size?'?'+params:'');
    $('#libExtra').innerHTML=kind.value||term.value||sub||intersect.length||outcome||run>=0?'<button id="libReset">Clear filters ×</button>':'';
