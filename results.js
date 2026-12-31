@@ -13,7 +13,7 @@
  runs.value=params.get('runs')==='high'?'high':'all';
  measure.value=params.get('format')==='count'?'count':'rate';
  function updateURL(){
-  const url=new URL(location.href),chart=new URL('edition13.html',document.baseURI);
+  const url=new URL(location.href),chart=new URL('./',document.baseURI);
   const dark=document.documentElement.hasAttribute('data-dark');
   url.search='';
   for(const [k,v] of Object.entries({page:detail?'':'overview',view:mode==='overall'?'':mode,row,model:selected,format:measure.value==='count'?'count':'',runs:runs.value==='high'?'high':'',theme:dark?'dark':''})){

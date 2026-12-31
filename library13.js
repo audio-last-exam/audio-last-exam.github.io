@@ -165,6 +165,6 @@ const domainIcons=[
    const target=dataset.find(t=>t.id===p.get('task'));
    if(target)openTask(target.i,found);
  }
- exit.onclick=()=>{location.href='edition13.html#domains'};
+ exit.onclick=()=>{location.href='./#domains'};
  route();
 })();
