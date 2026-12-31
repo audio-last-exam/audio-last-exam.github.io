@@ -21,7 +21,7 @@
 #citation .linkFoot .resources{display:flex;gap:16px clamp(20px,3.2vw,55px);margin:0}
 #citation .linkFoot a{border:0;color:var(--ink);font-size:clamp(15px,1.25vw,19px);font-weight:470;letter-spacing:-.016em;line-height:1.4}
 #citation .linkFoot .resources:empty{display:none}
-#citation .contactEmails{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:100%;font-style:normal}
+#citation .contactEmails{display:flex;flex-flow:row wrap;align-items:center;gap:6px clamp(20px,4vw,40px);min-width:0;max-width:100%;font-style:normal}
 #citation .contactEmails a{font-size:clamp(14px,1.1vw,17px);font-weight:450;color:var(--secondary);overflow-wrap:anywhere;max-width:100%;padding-block:2px}
 #citation .contactEmails a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 #citation .resources a:after{content:" ↗";font-size:.9em;margin-left:3px;color:var(--accent)}
