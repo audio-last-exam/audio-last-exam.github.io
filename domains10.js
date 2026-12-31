@@ -589,7 +589,7 @@ function setHover(i){if(hot!==i){hot=i;wake()}}
 
 function showTask(i){dropSample();stopTour();openTask(i,catalog[current].rows.map(t=>t.i))}
 $('#browse').onclick=()=>{stopTour();jumpSearch('domain',keys[current])};
-$('#toIndex').onclick=()=>{stopTour();go('protocol')};
+$('#toIndex').onclick=()=>{stopTour();go('performance')};
 const matrix=$('#matrix'),clue=$('#clue'),numbers=[...root.querySelectorAll('.metricCounts strong')];
 function describeTask(k=-1){
  const row=catalog[current].rows[k];
