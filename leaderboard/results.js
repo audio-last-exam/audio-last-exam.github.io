@@ -13,7 +13,7 @@
  runs.value=params.get('runs')==='high'?'high':'all';
  measure.value=params.get('format')==='count'?'count':'rate';
  function updateURL(){
-  const url=new URL(location.href),chart=new URL('./',document.baseURI);
+  const url=new URL(location.href),chart=new URL('../',document.baseURI);
   const dark=document.documentElement.hasAttribute('data-dark');
   url.search='';
   for(const [k,v] of Object.entries({page:detail?'':'overview',view:mode==='overall'?'':mode,row,model:selected,format:measure.value==='count'?'count':'',runs:runs.value==='high'?'high':'',theme:dark?'dark':''})){
@@ -66,7 +66,7 @@
      if(mode==='type')query.set('kind',g.key==='standard'?'Standard':'Exploratory');
      if(mode==='modality')query.set('kind',g.label);
     }
-    return 'tasks.html?'+query;
+    return '../tasks/?'+query;
   }
   const metric=(g,m,i)=>{
    const p=g.pass[m.i],value=g.n?p/g.n:0,lead=p>0&&p===Math.max(...arr.map(x=>g.pass[x.i]));

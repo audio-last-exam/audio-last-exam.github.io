@@ -43,8 +43,8 @@ function renderProjectLinks(){
  }
 }
 
-const file13=f=>'media/'+f;
-function openLibrary(params={}){const query=new URLSearchParams(params).toString();location.href='tasks.html'+(query?'?'+query:'')}
+const file13=f=>aleRoot+'media/'+f;
+function openLibrary(params={}){const query=new URLSearchParams(params).toString();location.href=aleRoot+'tasks/'+(query?'?'+query:'')}
 Object.assign(paths,{detail:'M3 12h3l2-5 3 10 3-13 3 12 2-4h2M4 5v2M20 5v2',tracks:'M2 8h5l2-4 3 8 2-4h8M2 17h5l2-3 3 6 3-6 2 3h5',layers:'M2 7l10-5 10 5 10-5-10-5M2 12l10 5 10-5M2 17l10 5 10-5'});
 const filmClock=x=>Math.floor(x/60)+':'+digits(Math.floor(x%60));
 function navHeight(){return $('header').offsetHeight-1}

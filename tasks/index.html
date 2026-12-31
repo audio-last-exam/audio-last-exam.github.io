@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-root="../" data-type="software"><head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQLL926H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">
+<title>Tasks · Audio’s Last Exam</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="../static/icons/favicon.svg"><link rel="preload" href="../static/fonts/PlayfairDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../static/fonts/PlayfairDisplay-Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../static/css/base.css?v=7bf744f595"><link rel="stylesheet" href="../static/css/chapters.css?v=f62518f8ae"><link rel="stylesheet" href="../static/css/studio.css?v=66e31d1e89">
+<link rel="stylesheet" href="../static/css/edition.css?v=f292e102c7"><link rel="stylesheet" href="../static/css/integration.css?v=9a24f11498"><link rel="stylesheet" href="../static/css/performance.css?v=0d1e9ef255"><link rel="stylesheet" href="../static/css/ink.css?v=6ae5156af6"><link rel="stylesheet" href="../static/css/flow.css?v=016b07257a"><link rel="preload" href="../static/css/domains.css?v=a39d154727" as="style">
+<link rel="stylesheet" href="../static/css/editorial.css?v=0800e59b19">
+<link rel="stylesheet" href="../static/css/citation.css?v=55d9d134f7">
+<link rel="stylesheet" href="../static/css/identity.css?v=c7d07d9dde">
+<link rel="stylesheet" href="../static/css/library.css?v=db1bb39c14"><link rel="stylesheet" href="../static/css/navigation.css?v=ff6954b34f"><link rel="stylesheet" href="../static/css/signal.css?v=a88dafda49"><link rel="stylesheet" href="../static/css/titles.css?v=8e8bc8fa04"><script src="../static/js/signature.js?v=e40d3979c2"></script><link rel="stylesheet" href="../static/css/reader.css?v=e10893421e"><link rel="stylesheet" href="../tasks/catalog.css?v=b6dfaf8f4d"><link rel="stylesheet" href="../static/css/menu.css?v=410e88ea40">
+<link rel="stylesheet" href="../static/css/playfair.css?v=81cccf0873">
+<link rel="stylesheet" href="../static/css/task-catalog.css?v=524b58eac8">
+</head>
+<body class="subPage taskPage">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="top">
+<a class="brand" aria-label="Audio’s Last Exam home" href="../"><img src="../static/icons/wordmark.svg" alt=""><span>Audio’s <em>Last</em> Exam</span></a>
+<nav id="nav" aria-label="Main"><a href="../">Benchmark</a><a href="../leaderboard/">Leaderboard</a><a href="../tasks/" aria-current="page" class="active">Tasks</a><a href="../protocol/">Protocol</a></nav>
+<div class="controls"><div class="soundControls"><button id="sound" aria-label="Toggle audio" aria-pressed="false" title="Play a sample through the live visualizer"><span class="waveIcon" aria-hidden="true"></span><span id="soundText">Sound off</span></button></div><i></i>
+<button id="motion" class="circle" aria-label="Pause motion" title="Pause motion" data-icon="pause"></button>
+<button class="circle" id="theme" aria-label="Dark theme" aria-pressed="false" title="Change theme" data-icon="moon"></button>
+<button class="circle" id="menu" aria-expanded="false" aria-label="Open menu" aria-controls="nav" data-icon="menu"></button></div>
+</div><div id="progress"></div></header>
+<main id="content"><section id="library" aria-label="Task library" tabindex="-1">
+<div class="libWrap">
+ <div class="libHero">
+  <div class="title20"><h1>Tasks</h1><div class="libWave" aria-hidden="true"></div></div>
+  <button type="button" id="breakdown20" aria-controls="distribution" aria-expanded="false"><span>Task breakdown</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 5 6 6 6-6"/></svg></button>
+ </div>
+ <section id="distribution" aria-labelledby="breakdown20" hidden>
+  <div class="distGrid">
+   <div><div id="summary"></div><button type="button" class="textlink matchList" id="matchList">Browse tasks</button></div>
+   <div id="plot">
+    <div id="groups">
+     <label class="by20"><span class="picker20" aria-hidden="true">Core capabilities</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 5 6 6 6-6"/></svg><select id="group" aria-label="Group tasks by"><option>Core capabilities</option><option>Domain</option><option>Fine-grained capability</option><option>Task type</option><option>Input modality</option></select></label>
+     <span id="count20">Tasks</span>
+    </div>
+    <div id="particles"></div><div id="tip" role="tooltip" hidden></div>
+   </div>
+  </div>
+ </section>
+ <div id="taskShelf20" hidden>
+ <div class="libTools"><div role="group" aria-label="Browse by" id="libMode"><button data-axis="capability">By capability</button><button data-axis="domain">By domain</button></div>
+ <div class="libFilters"><label id="libFind"><span data-icon="search"></span><input id="search" type="search" placeholder="Search all tasks" aria-label="Search all tasks"></label>
+ <select id="category" aria-label="Filter inputs and task types"><option value="">All inputs &amp; types</option><optgroup label="Input modality"><option>Audio only</option><option>Audio + vision</option><option>Audio + video</option><option>Audio + image</option></optgroup><optgroup label="Task type"><option>Standard</option><option>Exploratory</option></optgroup></select>
+ <button class="exitLibrary" id="closeIndex" aria-label="Back to main page" title="Back to main page" data-icon="close"></button></div></div>
+ <div class="outcomeRow"><label>Model run <select id="runFilter" aria-label="Model run"></select></label><div id="outcomeFilter" role="group" aria-label="Task result"></div></div>
+ <div class="libSplit"><aside id="libSide" aria-label="Task groups"></aside><div class="libResults">
+ <div class="libHeading"><h2></h2><span id="hits" role="status"></span><a id="viewScores">View scores →</a></div>
+ <div id="libExtra"></div><div id="libCards"></div>
+ </div></div>
+</div></div></section>
+</main><dialog id="modal"  aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button class="circle" data-icon="close" aria-label="Close dialog" id="close"></button></div><div id="dialogBody"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="../static/data/tasks.js?v=620f75f2e8"></script><script src="../static/data/questions.js?v=2b7f69b872"></script><script src="../static/data/scores.js?v=47edfdf6ac"></script><script src="../static/data/outcomes.js?v=4389023b04"></script><script src="../static/js/audio.js?v=611ce5d8e3"></script><script src="../static/js/common.js?v=e08c97cd80"></script><script src="../static/js/evidence.js?v=ae4ecd742e"></script><script src="../static/previews/task-posters.js?v=ceaa67068a"></script><script src="../static/js/task-player.js?v=456f846b29"></script><script src="../tasks/catalog.js?v=88b69a6104"></script><script src="../tasks/breakdown.js?v=c6ae049263"></script></body></html>

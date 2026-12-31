@@ -1,4 +1,5 @@
 'use strict';
+const aleRoot = document.documentElement.dataset.root || './';
 const $=(s,root=document)=>root.querySelector(s),$$=(s,root=document)=>Array.from(root.querySelectorAll(s)),clamp=(v,m=0,M=1)=>Math.max(m,Math.min(M,v)),mix=(a,b,v)=>a+(b-a)*v,fade=(v)=>clamp(v)**2*(3-2*clamp(v)),digits=i=>String(i).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const paths={
  moon:'M20.6 14.2A9 9 0 0 1 9.8 3.4a9 9 0 1 0 10.8 10.8Z',sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z',
@@ -23,8 +24,8 @@ motion(state.motion);$('#motion').onclick=()=>motion(!state.motion);
 function menu(show){$('#nav').classList.toggle('open',show);$('#menu').setAttribute('aria-expanded',show);$('#menu').setAttribute('aria-label',show?'Close menu':'Open menu');$('#menu').innerHTML=ico(show?'close':'menu')}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));document.addEventListener('click',e=>{if(!e.composedPath().includes($('#menu'))&&$('#nav').classList.contains('open'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}});
-const playCopies25={"36":"media/ale-listen-36.wav","37":"media/ale-listen-37.wav","76":"media/ale-listen-76.wav"};
-const path25=i=>db[i].n>=108?file13(db[i].files[0]):playCopies25[db[i].n]||((db[i].extra?'./v6-':'./media/')+db[i].n+'.wav');
+const playCopies25={"36":aleRoot+"media/ale-listen-36.wav","37":aleRoot+"media/ale-listen-37.wav","76":aleRoot+"media/ale-listen-76.wav"};
+const path25=i=>db[i].n>=108?file13(db[i].files[0]):playCopies25[db[i].n]||((db[i].extra?aleRoot+'v6-':aleRoot+'media/')+db[i].n+'.wav');
 const primaryAudio=new Audio();let audio=primaryAudio,channels;audio.preload='none';audio.volume=.85;let ac,ana,L,R,buf,tl,tr,sourceID=-1,desk=null;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!audio.paused)audio.pause()});
 const signal={lo:0,mid:0,hi:0,amp:0,pan:0,beat:0,pos:0,bins:new Float32Array(64)};

@@ -55,7 +55,7 @@ function mountPerformance(host){
   });
   function linkToDetails(){
     if(location.protocol==='about:')return;
-    const url=new URL('leaderboard13.html',document.baseURI);
+    const url=new URL('./leaderboard/',document.baseURI);
     if(selection.group!=='overall'){
       url.searchParams.set('view',selection.group);
       url.searchParams.set('row',selection.key);

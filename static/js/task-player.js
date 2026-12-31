@@ -12,7 +12,7 @@ function compareFramesHTML(){
  '<div class="detailWave"><svg viewBox="0 0 960 100" preserveAspectRatio="none" aria-hidden="true">'+bars+'</svg><i></i><input type="range" min="3.34" max="4.34" step="0.001" aria-label="Scrub through the final impacts" value="3.34"></div>'+
  '<div class="zoomLabels"><span>3.34 s</span><span>3.59 s</span><span>3.84 s</span><span>4.09 s</span><span>4.34 s</span></div>'+
  '<div class="allFrameHead"><span>Recorded frames</span><button class="textlink fullReplay">Replay full recording</button></div>'+
- '<div class="photoStrip">'+db[dominoIDs[0]].ev.map((a,i)=>'<button data-still="'+i+'" aria-label="View evidence frame '+(i+1)+'" title="'+frameNotes[i]+'"><img src="media/66-ev'+(i+1)+'.jpg" alt=""><span>'+a.toFixed(2)+' s</span></button>').join('')+'</div></section>';
+ '<div class="photoStrip">'+db[dominoIDs[0]].ev.map((a,i)=>'<button data-still="'+i+'" aria-label="View evidence frame '+(i+1)+'" title="'+frameNotes[i]+'"><img src="'+aleRoot+'media/66-ev'+(i+1)+'.jpg" alt=""><span>'+a.toFixed(2)+' s</span></button>').join('')+'</div></section>';
 }
 function makeFinish(lab,source,seekTo,doSlow,doFull){
  const $f=q=>$(q,lab),frame=$f('figure img'),ticker=$f('.modelTime'),scrub=$f('input'),pointer=$f('.detailWave i'),choices=$$('.photoStrip button',lab);
@@ -24,7 +24,7 @@ function makeFinish(lab,source,seekTo,doSlow,doFull){
  return (pos,running,slow)=>{
   const key=db[dominoIDs[0]].ev.findLastIndex(x=>x<=pos+.00008),idx=Math.max(key,0);
   if(key!==prior){
-   frame.src='media/66-ev'+(idx+1)+'.jpg';frame.alt=frameNotes[idx];
+   frame.src=aleRoot+'media/66-ev'+(idx+1)+'.jpg';frame.alt=frameNotes[idx];
    $f('.originalTime').textContent=db[dominoIDs[0]].ev[idx].toFixed(2)+' s';
    $f('.finishCaption strong').textContent=key<0?'First recorded view at 0.97 s.':frameNotes[idx];
    choices.forEach((b,k)=>b.setAttribute('aria-pressed',k===idx));prior=key
@@ -200,7 +200,7 @@ if(live&&state.motion){for(let k=0;k<64;k++){
 c.fillStyle='#ff7644';c.fillRect(clamp(f,0,1)*w,0,1.5,h)}
 const newCatalogEntry=t=>t.n>=108||t.n<0;
 function mediaUI(t){
- const current=newCatalogEntry(t), src=f=>esc(t.extra?'./v6-'+f:file13(f));
+ const current=newCatalogEntry(t), src=f=>esc(t.extra?aleRoot+'v6-'+f:file13(f));
  const hasAudio=t.ok||recordings.has(t.i);
  const poster=esc(t.poster||alePosters[t.n]||'');
  const visual=t.visual&&t.files[1]?'<div class="context"><video playsinline muted '+(poster?'poster="'+poster+'" ':'')+'preload="metadata" aria-label="Visual context" src="'+src(t.files[1])+'"></video>'+
@@ -234,7 +234,7 @@ const ids=story?dominoIDs:[id],t=db[id],query=s=>$(s,el);
 const current=newCatalogEntry(t);
 el.classList.toggle('expandedTask',current);
 let index=0,reveal=false,begun=false,done=false,attempt=ids.map(k=>drafts.get(k)??attempts.get(k)??''),at=0,step='listen',frame=0;
-el.innerHTML='<div class="taskHead"><span class="micro">'+domains[t.dom]+'</span><span class="typeName '+(t.exp?'exp':'')+'">'+cat(t)+'</span></div><h3>'+(story?'One sound. <em>Three questions.</em>':esc(t.title))+'</h3><div class="taskGrid"><div class="deck">'+mediaUI(t)+'</div><div class="questionPanel"></div></div><div class="solution"></div><details class="taskMeta"><summary>Task details</summary><div>'+ids.map(j=>{let r=db[j];return '<section><strong>'+link(r.id,'tasks.html?task='+encodeURIComponent(r.id))+'</strong><p>'+r.tags.map(k=>tags[k]).join(' · ')+'</p><details class="sourcePrompt"><summary>Full task instructions</summary><div>'+esc(r.full)+'</div></details></section>'}).join('')+'<span>'+dur(t)+' &nbsp; · &nbsp; '+mod(t)+' &nbsp; · &nbsp; '+esc(t.audioLabel||'48 kHz / 16-bit PCM')+' &nbsp; · &nbsp; '+(t.original?'Author recording':'Repository input')+'</span>'+(t.credit?'<p class="credit31">'+esc(t.credit)+'</p>':'')+'</div></details>';
+el.innerHTML='<div class="taskHead"><span class="micro">'+domains[t.dom]+'</span><span class="typeName '+(t.exp?'exp':'')+'">'+cat(t)+'</span></div><h3>'+(story?'One sound. <em>Three questions.</em>':esc(t.title))+'</h3><div class="taskGrid"><div class="deck">'+mediaUI(t)+'</div><div class="questionPanel"></div></div><div class="solution"></div><details class="taskMeta"><summary>Task details</summary><div>'+ids.map(j=>{let r=db[j];return '<section><strong>'+link(r.id,aleRoot+'tasks/?task='+encodeURIComponent(r.id))+'</strong><p>'+r.tags.map(k=>tags[k]).join(' · ')+'</p><details class="sourcePrompt"><summary>Full task instructions</summary><div>'+esc(r.full)+'</div></details></section>'}).join('')+'<span>'+dur(t)+' &nbsp; · &nbsp; '+mod(t)+' &nbsp; · &nbsp; '+esc(t.audioLabel||'48 kHz / 16-bit PCM')+' &nbsp; · &nbsp; '+(t.original?'Author recording':'Repository input')+'</span>'+(t.credit?'<p class="credit31">'+esc(t.credit)+'</p>':'')+'</div></details>';
 const box=query('.questionPanel'),solution=query('.solution'),vid=query('video'),seek=query('.seek'),wave=query('.wave'),tiles=query('.tiles'),ss=query('.speed');
 const film=null;
 const media={el,sync,stop,resume:()=>start()};
@@ -463,9 +463,9 @@ function questions(){
 }
 function showAnswer(){
  reveal=true;questions();if(story){const startEl=(innerWidth>920&&innerHeight>=610)?query('h3'):query('.deck');if(startEl.getBoundingClientRect().top<navHeight()+2||query('.listenPlot').getBoundingClientRect().bottom>innerHeight)startEl.scrollIntoView({block:'start',behavior:'instant'});wave.hidden=true;tiles.hidden=false;query('.modeHint').textContent='Teaching model · Motion between source frames is interpolated.';}
- const timeline=story?'':(t.ev||[]).map((n,j)=>'<button class="evButton" data-frame="'+j+'" aria-label="View evidence frame '+(j+1)+'"><img loading="lazy" src="'+(t.extra?'./v6-':'./media/')+t.n+'-ev'+(j+1)+'.jpg" alt="Source frame '+(j+1)+'"><span>'+n.toFixed(2)+' s</span></button>').join('');
+ const timeline=story?'':(t.ev||[]).map((n,j)=>'<button class="evButton" data-frame="'+j+'" aria-label="View evidence frame '+(j+1)+'"><img loading="lazy" src="'+(t.extra?aleRoot+'v6-':aleRoot+'media/')+t.n+'-ev'+(j+1)+'.jpg" alt="Source frame '+(j+1)+'"><span>'+n.toFixed(2)+' s</span></button>').join('');
  const windows=(t.windows||[]).map(pair=>pair.map(v=>Number(v.toFixed(3))).join('–')+' s').join('  /  ');
- solution.innerHTML='<div class="explanation"><div><div class="kicker">Evidence &amp; explanation</div><h4>'+(story?'The same six seconds of sound can reveal structure, quantity, and motion.':'How to check the answer')+'</h4></div><div>'+ids.map(k=>'<p>'+esc(db[k].detail|| (current?'The reference answer is from the task’s scoring file. See Task details for the full instructions.':'The recorded result is taken from the task’s reference file. Review the original source intervals and verification notes alongside the scoring rule.'))+'</p>').join('')+(t.exp?'<p class="warning">Exploratory task. The outcome can be verified, but the sound alone may allow more than one plausible explanation.</p>':'')+(windows?'<p class="quiet">Source intervals · '+esc(windows)+'</p>':'')+ids.map(k=>link('Check '+db[k].id,'tasks.html?task='+encodeURIComponent(db[k].id))).join(' ')+'</div></div>'+(timeline?'<p class="micro">Original evidence frames · Source time</p><div class="frames">'+timeline+'</div><div class="enlarged" hidden></div>':'');
+ solution.innerHTML='<div class="explanation"><div><div class="kicker">Evidence &amp; explanation</div><h4>'+(story?'The same six seconds of sound can reveal structure, quantity, and motion.':'How to check the answer')+'</h4></div><div>'+ids.map(k=>'<p>'+esc(db[k].detail|| (current?'The reference answer is from the task’s scoring file. See Task details for the full instructions.':'The recorded result is taken from the task’s reference file. Review the original source intervals and verification notes alongside the scoring rule.'))+'</p>').join('')+(t.exp?'<p class="warning">Exploratory task. The outcome can be verified, but the sound alone may allow more than one plausible explanation.</p>':'')+(windows?'<p class="quiet">Source intervals · '+esc(windows)+'</p>':'')+ids.map(k=>link('Check '+db[k].id,aleRoot+'tasks/?task='+encodeURIComponent(db[k].id))).join(' ')+'</div></div>'+(timeline?'<p class="micro">Original evidence frames · Source time</p><div class="frames">'+timeline+'</div><div class="enlarged" hidden></div>':'');
  if(story){
    solution.insertAdjacentHTML('afterbegin',compareFramesHTML());
    renderFinish=makeFinish(query('.finishLab'),tiles,localSeek,()=>rangePlay(3.34,4.34,'finish',.25),launchAll);
@@ -474,7 +474,7 @@ function showAnswer(){
  if(t.n===76)renderBraille(solution,t.answer);
  if(t.n===71)renderGrid(solution,t);
  $$('.evButton',solution).forEach(b=>b.onclick=()=>{let i=+b.dataset.frame,pic=query('.enlarged');seekFrame(i);
- pic.hidden=false;pic.innerHTML='<button class="circle" aria-label="Collapse frame">'+ico('close',17)+'</button><img src="'+(t.extra?'./v6-':'./media/')+t.n+'-ev'+(i+1)+'.jpg" alt="Evidence at '+t.ev[i]+' seconds">';$('button',pic).onclick=()=>{pic.hidden=true};pic.scrollIntoView({block:'nearest'})});
+ pic.hidden=false;pic.innerHTML='<button class="circle" aria-label="Collapse frame">'+ico('close',17)+'</button><img src="'+(t.extra?aleRoot+'v6-':aleRoot+'media/')+t.n+'-ev'+(i+1)+'.jpg" alt="Evidence at '+t.ev[i]+' seconds">';$('button',pic).onclick=()=>{pic.hidden=true};pic.scrollIntoView({block:'nearest'})});
  if(!story&&seek)draw();if(!story&&box.getBoundingClientRect().top<Math.max(navHeight(),modal.getBoundingClientRect().top+80))box.scrollIntoView({block:'start',behavior:'instant'})
 }
 questions();

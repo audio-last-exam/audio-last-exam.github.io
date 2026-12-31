@@ -25,9 +25,9 @@
   q('#agreeText').textContent=`All ${models.length} runs passed ${all} of the ${snapshot.n} tested tasks. No run passed ${none} others.`;
   const parts=[['None passed',none],['Some passed',some],['All passed',all]];
   q('#agreement').innerHTML=`<div class="agreeMarks" aria-hidden="true">${parts.map(([,n],i)=>`<span class="slice${i}" style="--total:${snapshot.n};--count:${n}"></span>`).join('')}</div>
-     <figcaption>${parts.map(([label,n],i)=>`<span class="slice${i}"><i></i><a class="count14" href="tasks.html?group=all&outcome=${['none','some','all'][i]}">${label} <strong>${n}</strong></a></span>`).join('')}</figcaption>`;
+     <figcaption>${parts.map(([label,n],i)=>`<span class="slice${i}"><i></i><a class="count14" href="../tasks/?group=all&outcome=${['none','some','all'][i]}">${label} <strong>${n}</strong></a></span>`).join('')}</figcaption>`;
   const pending=snapshot.total-snapshot.n;
-  q('#methodNotes').innerHTML=`<p>We matched results from ${data.date} (commit ${data.revision}) to ${snapshot.n} current tasks by ID. ${pending?`The <a href="tasks.html?group=all&amp;outcome=untested">${pending} untested tasks</a> are excluded from every score.`:''}</p>`+
+  q('#methodNotes').innerHTML=`<p>We matched results from ${data.date} (commit ${data.revision}) to ${snapshot.n} current tasks by ID. ${pending?`The <a href="../tasks/?group=all&amp;outcome=untested">${pending} untested tasks</a> are excluded from every score.`:''}</p>`+
     '<p>Each tested task has equal weight. Missing answers count as failures. The incomplete max run is excluded.</p>'+
     '<p>Choose High only to compare runs at the same reasoning effort.</p>';
 

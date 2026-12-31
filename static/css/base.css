@@ -1,6 +1,6 @@
-@font-face{font-family:Instrument;src:url(type/InstrumentSerif-Regular.ttf)}@font-face{font-family:Instrument;src:url(type/InstrumentSerif-Italic.ttf);font-style:italic}
-@font-face{font-family:Inter;src:url(type/Inter.ttf);font-weight:100 900;font-display:swap}
-@font-face{font-family:Plex;src:url(type/IBMPlexMono-Regular.ttf);font-display:swap}
+@font-face{font-family:Instrument;src:url(../fonts/InstrumentSerif-Regular.ttf)}@font-face{font-family:Instrument;src:url(../fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/IBMPlexMono-Regular.ttf);font-display:swap}
 :root{--paper:#fff;--paper2:#f8fafd;--ink:#12213a;--dark:#050e20;--blue:#0b57d0;--line:#dce4ef;--tint:#eaf3ff;--secondary:#495d78;--low:#566981;--teal:#008d82;--gold:#aa6f20;--title:Instrument,'Times New Roman',serif;--mono:Plex,monospace;--nav:78px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 html[data-dark],.night{--paper:#071225;--paper2:#0e1e37;--ink:#f1f7ff;--line:#2b405b;--secondary:#bccce2;--low:#9cb4d3;--blue:#79b4ff;--teal:#52dfcf;--gold:#ffc271;--tint:#102e59;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}body{background:var(--paper);color:var(--ink);margin:0;font:400 16px/1.55 Inter,Arial,sans-serif;transition:background .35s,color .35s}

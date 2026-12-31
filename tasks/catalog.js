@@ -110,7 +110,7 @@ const domainIcons=[
     params.set('view','modality');
     params.set('row',modality.key);
    }
-   if(run>=0)params.set("model",aleScores.models[run].id);score.href='leaderboard13.html'+(params.size?'?'+params:'');
+   if(run>=0)params.set("model",aleScores.models[run].id);score.href='../leaderboard/'+(params.size?'?'+params:'');
    $('#libExtra').innerHTML=kind.value||term.value||sub||intersect.length||outcome||run>=0?'<button id="libReset">Clear filters ×</button>':'';
    cards.innerHTML=rows.map(t=>`<article class="libCard" style="--hue:${[211,173,23][t.caps[0]]}">${thumb(t)}<button class="libTitle" data-read="${t.i}"><span>${esc(t.title)}</span><small aria-hidden="true"></small></button><div class="libVerdict">${compactOutcome(t.i,run)}</div><div class="libTags">${t.caps.map(k=>`<button data-cap="${k}" title="Browse ${caps[k]}" class="label${k}">${ico(['detail','tracks','layers'][k],14)}${caps[k]}</button>`).join('')}</div></article>`).join('')||'<p class="libEmpty">No matching tasks. Try a different group or clear the filters.</p>';
    observeThumbs();
@@ -165,6 +165,6 @@ const domainIcons=[
    const target=dataset.find(t=>t.id===p.get('task'));
    if(target)openTask(target.i,found);
  }
- exit.onclick=()=>{location.href='./#domains'};
+ exit.onclick=()=>{location.href='../#domains'};
  route();
 })();

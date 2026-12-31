@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaderboard · Audio’s Last Exam</title>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard · Audio’s Last Exam</title>
+<link rel="canonical" href="https://audio-last-exam.github.io/leaderboard/">
+<link rel="icon" type="image/svg+xml" href="./static/icons/favicon.svg">
 <script>
- const board=new URL('leaderboard13.html',location.href);
- board.search=location.search;
- if(location.hash==='#A'&&!board.search)board.searchParams.set('view','skill');
- location.replace(board.href);
-</script><link rel="icon" type="image/svg+xml" sizes="any" href="./ale-tab.svg"></head><body><a href="leaderboard13.html">Open leaderboard</a></body></html>
+  const board = new URL('./leaderboard/', location.href);
+  board.search = location.search;
+  if (location.hash === '#A' && !board.search) board.searchParams.set('view', 'skill');
+  else board.hash = location.hash;
+  location.replace(board.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=./leaderboard/"></noscript>
+</head><body><a href="./leaderboard/">Leaderboard · Audio’s Last Exam</a></body></html>
