@@ -1,0 +1,45 @@
+#overview {
+  padding-block: clamp(42px, 4.2vw, 70px) clamp(40px, 5vw, 84px);
+  border-top: 1px solid var(--line);
+}
+.overviewIntro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 32px clamp(36px, 6vw, 94px);
+}
+#overview h2, #overview dt {
+  font-family: var(--title);
+  font-weight: 400;
+  letter-spacing: var(--title-spacing);
+  text-wrap: balance;
+}
+#overview h2 {
+  margin-bottom: clamp(16px, 1.45vw, 25px);
+  font-size: clamp(44px, 4.7vw, 76px);
+  line-height: 1.1;
+}
+#overview p, #overview dd {
+  color: var(--secondary);
+  font-size: clamp(16px, 1.23vw, 20px);
+  line-height: 1.57;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+#overview strong { color: var(--ink); font-weight: 600; }
+.overviewQuestions h3 {
+  font: 550 clamp(14px, 1.04vw, 17px)/1.4 Inter, sans-serif;
+  letter-spacing: -.01em;
+}
+.overviewQuestions dl { margin: 0; }
+#overview dt {
+  margin-top: clamp(16px, 1.5vw, 24px);
+  font-size: clamp(27px, 2.32vw, 40px);
+  line-height: 1.2;
+}
+#overview dd { margin: 5px 0 0; }
+@media (max-width: 880px) {
+  .overviewIntro { grid-template-columns: minmax(0, 1fr); }
+  #overview { max-width: 680px; }
+  .overviewQuestions h3 { margin-bottom: 4px; }
+}
