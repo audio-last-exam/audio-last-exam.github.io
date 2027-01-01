@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-root="../" data-type="software"><head>
+<html lang="en" data-root="../" data-type="software" data-reading><head>
+<script>document.documentElement.removeAttribute("data-reading")</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQLL926H"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -21,6 +22,7 @@
 <link rel="stylesheet" href="../static/css/identity.css?v=c7d07d9dde">
 <link rel="stylesheet" href="../static/css/navigation.css?v=ff6954b34f"><link rel="stylesheet" href="../leaderboard/results.css?v=ed08d9e172"><link rel="stylesheet" href="../static/css/titles.css?v=8e8bc8fa04"><script src="../static/js/signature.js?v=e40d3979c2"></script><link rel="stylesheet" href="../static/css/reader.css?v=e10893421e"><link rel="stylesheet" href="../static/css/menu.css?v=410e88ea40">
 <link rel="stylesheet" href="../static/css/playfair.css?v=81cccf0873">
+<link rel="stylesheet" href="../static/css/reading.css?v=723c3624e8">
 </head>
 <body class="leaderPage" data-design="A">
 <a class="skip" href="#rankings">Skip to rankings</a>
@@ -34,26 +36,40 @@
 </div></div></header>
 <main class="bound">
 <section id="rankings" aria-labelledby="rankTitle">
- <div class="mast"><div><h1 id="rankTitle">Model <em>performance</em></h1><p id="intro"></p></div><div id="visual"></div></div>
+ <div class="mast"><div><h1 id="rankTitle">Leaderboard</h1><p id="intro"><!--ale:intro-->All reasoning settings · 163 of 163 tasks tested<!--/ale:intro--></p></div><div id="visual"></div></div>
  <div class="tools">
    <div id="pageSwitch"><button data-page="summary">Overview</button><button data-page="detail">Leaderboard</button></div>
    <label>Runs<select id="runs"><option value="all">All efforts</option><option value="high">High only</option></select></label>
    <label class="pick">Highlight<select id="pick" aria-label="Highlight run"></select></label>
  </div>
  <div class="sheet">
-  <div id="modes"></div>
-  <div class="sub" hidden><span id="explain" role="status"></span><select id="measure" aria-label="Display values"><option value="rate">Pass rate</option><option value="count">Passed / tested</option></select></div>
-  <div id="view" tabindex="0" aria-label="Results table"></div>
-  <div class="foot"><p id="legend"></p><button id="nextPage">View leaderboard →</button></div>
+  <div id="modes"><!--ale:modes--><button data-mode="overall" aria-pressed="true">Overall</button><button data-mode="capability" aria-pressed="false">By capability</button><button data-mode="domain" aria-pressed="false">By domain</button><button data-mode="modality" aria-pressed="false">By modality</button><button data-mode="skill" aria-pressed="false">By subskill</button><!--/ale:modes--></div>
+  <div class="sub"><span id="explain" role="status"><!--ale:explain-->Select a pass or failure count to see those tasks. Missing answers count as failures.<!--/ale:explain--></span><select id="measure" aria-label="Display values"><option value="rate">Pass rate</option><option value="count">Passed / tested</option></select></div>
+  <div id="view" tabindex="0" aria-label="Results table"><!--ale:view--><table class="overall details readTable"><thead>
+<tr><th scope="col" class="identity" aria-sort="none"><span>Model · effort<span aria-hidden="true">↕</span></span></th><th class="harness" scope="col">Harness</th><th scope="col" class="rank" aria-sort="none"><span>Rank<span aria-hidden="true">↕</span></span></th><th class="scale" scope="col">Share of 163 tested tasks</th><th scope="col" class="rateHead" aria-sort="none"><span>Pass rate<span aria-hidden="true">↕</span></span></th><th scope="col" class="" aria-sort="none"><span>Passed<span aria-hidden="true">↕</span></span></th><th scope="col" class="" aria-sort="none"><span>Failed<span aria-hidden="true">↕</span></span></th><th scope="col" class="" aria-sort="none"><span>Missing<span aria-hidden="true">↕</span></span></th></tr></thead><tbody>
+<tr class=" first"><th scope="row" class="identity"><span><b>GPT-6.3 Astra</b><small>ultra</small></span></th><td class="harness">Codex</td><td class="rank">01</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:38.0%"></b></div></td><td class="pct">38.0%</td><td><span>62</span></td><td><span>101</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>GPT-6.3 Astra</b><small>high</small></span></th><td class="harness">Codex</td><td class="rank">02</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:29.4%"></b></div></td><td class="pct">29.4%</td><td><span>48</span></td><td><span>115</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>GPT-6.2 Astra</b><small>high</small></span></th><td class="harness">Codex</td><td class="rank">03</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:22.7%"></b></div></td><td class="pct">22.7%</td><td><span>37</span></td><td><span>126</span></td><td><span>1</span></td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>Gemini 4 Neon</b><small>high</small></span></th><td class="harness">Antigravity CLI</td><td class="rank">03</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:22.7%"></b></div></td><td class="pct">22.7%</td><td><span>37</span></td><td><span>126</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>Kimi K3.2 Flash</b><small>high</small></span></th><td class="harness">Claude</td><td class="rank">05</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:22.1%"></b></div></td><td class="pct">22.1%</td><td><span>36</span></td><td><span>127</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>GPT-6.2 Sol</b><small>high</small></span></th><td class="harness">Codex</td><td class="rank">06</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:20.2%"></b></div></td><td class="pct">20.2%</td><td><span>33</span></td><td><span>130</span></td><td><span>1</span></td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>DeepSeek 1214</b><small>high</small></span></th><td class="harness">Claude</td><td class="rank">07</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:19.6%"></b></div></td><td class="pct">19.6%</td><td><span>32</span></td><td><span>131</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>MiniMax M4</b><small>high</small></span></th><td class="harness">Claude</td><td class="rank">08</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:17.2%"></b></div></td><td class="pct">17.2%</td><td><span>28</span></td><td><span>135</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>GPT-5.6 Luna</b><small>high</small></span></th><td class="harness">Codex</td><td class="rank">09</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:16.6%"></b></div></td><td class="pct">16.6%</td><td><span>27</span></td><td><span>136</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>GPT-6 Astra</b><small>high</small></span></th><td class="harness">Codex</td><td class="rank">10</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:16.0%"></b></div></td><td class="pct">16.0%</td><td><span>26</span></td><td><span>137</span></td><td><span>1</span></td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>DeepSeek 1017</b><small>high</small></span></th><td class="harness">Claude</td><td class="rank">11</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:15.3%"></b></div></td><td class="pct">15.3%</td><td><span>25</span></td><td><span>138</span></td><td>0</td></tr>
+<tr class=" "><th scope="row" class="identity"><span><b>GPT-6.1 Sol</b><small>high</small></span></th><td class="harness">Codex</td><td class="rank">11</td><td class="total"><div class="bar" aria-hidden="true"><b style="width:15.3%"></b></div></td><td class="pct">15.3%</td><td><span>25</span></td><td><span>138</span></td><td><span>1</span></td></tr></tbody></table><!--/ale:view--></div>
+  <div class="foot"><p id="legend"><!--ale:legend-->Tied runs share the same rank. Select a model name to highlight its run.<!--/ale:legend--></p><button id="nextPage">← View overview</button></div>
  </div>
 </section>
 <section class="rankInsight" aria-labelledby="agreementTitle">
-  <div><h2 id="agreementTitle">Where models <em>agree</em></h2><p id="agreeText"></p></div>
-  <figure id="agreement"></figure>
+  <div><h2 id="agreementTitle">Where models <em>agree</em></h2><p id="agreeText"><!--ale:agreeText-->All 12 runs passed 2 of the 163 tested tasks. No run passed 63 others.<!--/ale:agreeText--></p></div>
+  <figure id="agreement"><!--ale:agreement--><div class="agreeMarks" aria-hidden="true"><span class="slice0" style="--total:163;--count:63"></span><span class="slice1" style="--total:163;--count:98"></span><span class="slice2" style="--total:163;--count:2"></span></div>
+     <figcaption><span class="slice0"><i></i><a class="count14" href="../tasks/?group=all&amp;outcome=none">None passed <strong>63</strong></a></span><span class="slice1"><i></i><a class="count14" href="../tasks/?group=all&amp;outcome=some">Some passed <strong>98</strong></a></span><span class="slice2"><i></i><a class="count14" href="../tasks/?group=all&amp;outcome=all">All passed <strong>2</strong></a></span></figcaption><!--/ale:agreement--></figure>
 </section>
 <section class="rankMethod" aria-labelledby="ruleTitle">
   <h2 id="ruleTitle">How to read <em>these scores</em></h2>
-  <div id="methodNotes"></div>
+  <div id="methodNotes"><!--ale:methodNotes--><p>We matched results from 31 Dec 2026 (commit ec53e6e) to 163 current tasks by ID. </p><p>Each tested task has equal weight. Missing answers count as failures. The incomplete max run is excluded.</p><p>Choose High only to compare runs at the same reasoning effort.</p><!--/ale:methodNotes--></div>
 </section>
 <div class="rankReturn"><a href="../#performance" class="textlink">Back to model performance</a><a href="../protocol/" class="textlink">Evaluation protocol →</a></div>
 </main>

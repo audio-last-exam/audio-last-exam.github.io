@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-type="software"><head>
+<html lang="en" data-type="software" data-reading><head>
+<script>document.documentElement.removeAttribute("data-reading")</script>
 <link rel="canonical" href="https://audio-last-exam.github.io/">
 <script>
 if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathname)) {
@@ -44,6 +45,7 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
 <link rel="stylesheet" href="./static/css/playfair.css?v=81cccf0873">
 <link rel="stylesheet" href="./static/css/task-catalog.css?v=524b58eac8">
 <link rel="stylesheet" href="./static/css/community.css?v=31876d5191">
+<link rel="stylesheet" href="./static/css/reading.css?v=723c3624e8">
 </head>
 <body class="home14 focus15 folio17">
 <a class="skip" href="#findings">Skip to examples</a>
@@ -72,12 +74,33 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
 </section>
 <section id="findings" class="wrap" aria-label="Listening examples">
  <span id="hearing" class="alias15" aria-hidden="true"></span>
- <div id="examples14"></div>
+ <div id="examples14"><!--ale:examples-->
+<div class="readExamples">
+<section><h2>Hear the Unheard</h2><p>How much more can AI hear than we can?</p></section>
+<section><h2>Decode the Unspoken</h2><p>How much more can AI understand from the very same sounds?</p></section>
+<p>Listening examples include Falling dominoes · Inside the orchestra · A dog in a busy market · A cyclist’s breathing · The roll of the dice · Writing in Braille · Stones on a Go board.</p>
+</div>
+<!--/ale:examples--></div>
 </section>
 <div class="fade16" data-flow="0.2" style="--ink16:#070f24" aria-hidden="true"><canvas></canvas></div>
 <div id="domains">
 <div id="domainTrack">
- <div id="domainScene" role="region" aria-label="Tasks by domain"></div>
+ <div id="domainScene" role="region" aria-label="Tasks by domain"><!--ale:domains-->
+<nav class="readDomains wrap" aria-label="Browse tasks by domain">
+<h2>163 tasks across 11 domains</h2>
+<a href="./tasks/?domain=phys#topic-phys">Physical sciences <span>21</span></a>
+<a href="./tasks/?domain=med#topic-med">Health and Medicine <span>14</span></a>
+<a href="./tasks/?domain=bio#topic-bio">Biology <span>15</span></a>
+<a href="./tasks/?domain=ind#topic-ind">Industry <span>18</span></a>
+<a href="./tasks/?domain=geo#topic-geo">Earth &amp; architecture <span>14</span></a>
+<a href="./tasks/?domain=sport#topic-sport">Sports <span>11</span></a>
+<a href="./tasks/?domain=game#topic-game">Games &amp; puzzles <span>20</span></a>
+<a href="./tasks/?domain=music#topic-music">Music &amp; acoustics <span>6</span></a>
+<a href="./tasks/?domain=comm#topic-comm">Language &amp; HCI <span>10</span></a>
+<a href="./tasks/?domain=forensics#topic-forensics">Forensics <span>13</span></a>
+<a href="./tasks/?domain=daily#topic-daily">Everyday Life and Behavior <span>21</span></a>
+</nav>
+<!--/ale:domains--></div>
  <template id="domainContent">
  <link rel="stylesheet" href="./static/css/domains.css?v=a39d154727">
  <div id="shell" data-theme="day">
@@ -136,8 +159,23 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
   <div class="chapterHead"><div><h2 id="performanceTitle">Model <em>Performance</em></h2></div>
    <a class="scoreLink" id="scoreDetails" href="./leaderboard/">View leaderboard <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 5l7 7-7 7"/></svg></a>
   </div>
-  <p id="resultLead" class="sectionLead"></p>
-  <div id="board"></div>
+  <p id="resultLead" class="sectionLead"><!--ale:lead-->Of the 163 tasks tested, 63 remain unsolved.<!--/ale:lead--></p>
+  <div id="board"><!--ale:ranking-->
+<table class="readRanks"><thead><tr><th>Model</th><th>Effort</th><th>Passed</th><th>Pass rate</th></tr></thead><tbody>
+<tr><th scope="row">GPT-6.3 Astra</th><td>ultra</td><td>62/163</td><td>38.04%</td></tr>
+<tr><th scope="row">GPT-6.3 Astra</th><td>high</td><td>48/163</td><td>29.45%</td></tr>
+<tr><th scope="row">GPT-6.2 Astra</th><td>high</td><td>37/163</td><td>22.70%</td></tr>
+<tr><th scope="row">Gemini 4 Neon</th><td>high</td><td>37/163</td><td>22.70%</td></tr>
+<tr><th scope="row">Kimi K3.2 Flash</th><td>high</td><td>36/163</td><td>22.09%</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>high</td><td>33/163</td><td>20.25%</td></tr>
+<tr><th scope="row">DeepSeek 1214</th><td>high</td><td>32/163</td><td>19.63%</td></tr>
+<tr><th scope="row">MiniMax M4</th><td>high</td><td>28/163</td><td>17.18%</td></tr>
+<tr><th scope="row">GPT-5.6 Luna</th><td>high</td><td>27/163</td><td>16.56%</td></tr>
+<tr><th scope="row">GPT-6 Astra</th><td>high</td><td>26/163</td><td>15.95%</td></tr>
+<tr><th scope="row">DeepSeek 1017</th><td>high</td><td>25/163</td><td>15.34%</td></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td>high</td><td>25/163</td><td>15.34%</td></tr>
+</tbody></table>
+<!--/ale:ranking--></div>
  </div>
 </section>
 <div id="crossing" aria-hidden="true"><canvas></canvas></div>
@@ -146,7 +184,7 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
 <section id="protocol" class="wrap chapter">
 <div class="chapterHead"><div><h2>Scoring <em>method</em></h2></div><a class="textlink" id="spec" href="./protocol/">Full protocol ↗</a></div>
 <p class="sectionLead">A task passes only when every required part is correct.</p>
-<div id="methods"></div>
+<div id="methods"><!--ale:methods--><details><summary>What can a model access?</summary><p>The 163 tasks draw on 253 source recordings. Each model works offline with the instructions and 48 kHz, 16-bit stereo WAV audio. Of these tasks, 104 use audio alone, 6 add still images or a diagram, and 53 add video. Only the gear motion video includes its own synchronized audio. Some videos end early or mask the target.</p></details><details id="verification"><summary>How is an answer graded?</summary><p>The model writes a UTF-8 JSON object with a single answer field to /workspace/answer.json. Every required part must be correct to score one point. Numeric bounds are inclusive unless the task specifies otherwise. Missing or malformed answers score zero. Execution failures and timeouts are recorded separately.</p></details><details><summary>Why report two task types?</summary><p>The benchmark separates 22 standard tasks from 141 exploratory tasks. In an exploratory task, the actual outcome is known, even when the recording leaves several answers plausible.</p></details><details><summary>How are answers verified?</summary><p>Graders compare submissions with reference answers backed by evidence such as video frames and measurements. Tasks sharing a source stay in the same split, as do the three walking tasks involving the same two people.</p></details><details><summary>How much has been evaluated?</summary><p>Harbor 0.31.0 loaded all 163 tasks under schema 1.4. The reference solutions and graders passed 3,840 local checks. The leaderboard covers 163 matching tasks from the earlier evaluation. Full container and model evaluations of the expanded set are pending.</p></details><details><summary>Do the models outperform people?</summary><p>This benchmark compares model runs. To establish a consistent advantage over trained listeners, both groups would need the same inputs, tools, replay limits and time budget.</p></details><!--/ale:methods--></div>
 </section>
 <section id="contribute" class="wrap" aria-labelledby="contributeTitle">
   <div class="joinHeading">
@@ -216,7 +254,7 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
 </footer>
 <dialog id="modal"  aria-labelledby="modalTitle"><div class="modalTop"><span id="modalTitle"></span><button class="circle" data-icon="close" aria-label="Close dialog" id="close"></button></div><div id="dialogBody"></div></dialog>
 <div id="notice" role="status"></div>
-<script src="./static/data/tasks.js?v=620f75f2e8"></script><script src="./static/data/questions.js?v=2b7f69b872"></script><script src="./static/data/scores.js?v=47edfdf6ac"></script><script src="./static/data/outcomes.js?v=4389023b04"></script><script src="./static/js/audio.js?v=611ce5d8e3"></script><script src="./static/js/common.js?v=4114e06b80"></script><script src="./static/js/evidence.js?v=ae4ecd742e"></script><script src="./static/js/home/sound-field.js?v=68c96bbc9e"></script><script src="./static/js/home/domain-art.js?v=85cf0d0095"></script><script src="./static/js/home/domains.js?v=54ffadafa9"></script><script src="./static/js/home/performance.js?v=111f21db58"></script><script src="./static/js/home/site.js?v=c665f83e89"></script><script src="./static/previews/task-posters.js?v=ceaa67068a"></script><script src="./static/js/task-player.js?v=456f846b29"></script>
+<script src="./static/data/tasks.js?v=620f75f2e8"></script><script src="./static/data/questions.js?v=2b7f69b872"></script><script src="./static/data/scores.js?v=47edfdf6ac"></script><script src="./static/data/outcomes.js?v=4389023b04"></script><script src="./static/js/audio.js?v=611ce5d8e3"></script><script src="./static/js/common.js?v=4114e06b80"></script><script src="./static/js/evidence.js?v=ae4ecd742e"></script><script src="./static/js/home/sound-field.js?v=68c96bbc9e"></script><script src="./static/js/home/domain-art.js?v=85cf0d0095"></script><script src="./static/js/home/domains.js?v=625c959be1"></script><script src="./static/js/home/performance.js?v=111f21db58"></script><script src="./static/js/home/site.js?v=c665f83e89"></script><script src="./static/previews/task-posters.js?v=ceaa67068a"></script><script src="./static/js/task-player.js?v=456f846b29"></script>
 <script src="./static/js/citation.js?v=8ecb513603"></script>
 <script src="./static/js/home/braille-art.js?v=ff00a21bfb"></script><script src="./static/showcase/stills.js?v=f46b33d180"></script><script src="./static/showcase/reel.js?v=907414221c"></script>
 <script src="./static/js/home/ribbons.js?v=632cad6a90"></script></body></html>

@@ -1,0 +1,80 @@
+/* The existing renderers replace the static children on startup. */
+.readExamples,.readDomains {
+  display:grid;
+  gap:1.4rem 3rem;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  padding-block:clamp(2rem,5vw,5rem);
+}
+.readExamples>p,.readDomains h2 { grid-column:1/-1 }
+.readExamples h2,.readDomains h2 { font:500 clamp(1.9rem,3vw,3rem)/1.14 var(--title); margin:0 0 .5em }
+.readExamples p { margin:0; color:var(--secondary) }
+.readDomains a,#libSide>a,.readGroup li {
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:1rem; padding:.8em 0; border-bottom:1px solid var(--line);
+}
+.readDomains a,.readGroup a,#libSide>a { text-decoration:none; color:var(--ink) }
+.readGroup a:hover,#libSide>a:hover,.readDomains a:hover { color:var(--blue); text-decoration:underline }
+.readRanks { width:100%; color:var(--ink); border-collapse:collapse; font-variant-numeric:tabular-nums; text-align:right }
+.readRanks td,.readRanks th { padding:.65em .35em; border-bottom:1px solid var(--line) }
+.readRanks th:first-child { text-align:left }
+.readRanks tbody th { font-weight:500 }
+.readRanks tbody tr:first-child { color:var(--teal) }
+.readRanks thead { color:var(--secondary); font-size:.9em }
+.readGroup { grid-column:1/-1; scroll-margin-top:calc(var(--nav) + 1rem); padding:1rem 0; min-width:0 }
+.readGroup ul { list-style:none; padding:0; margin:0 }
+.readGroup h3 { font:500 1.65rem/1.3 var(--title); margin:0 0 1rem }
+.readGroup small,.readDomains span,#libSide>a small { color:var(--secondary); font:400 .83rem/1.5 var(--mono) }
+.readGroup li small { flex:none }
+#libSide>a { padding:.65rem; font-size:.91rem }
+#view .readTable .identity span { display:inline-flex; gap:.4em; align-items:baseline; flex-wrap:wrap }
+#view .readTable .identity small { font-size:.8rem; color:var(--secondary) }
+#view .readTable thead [aria-hidden] { display:none }
+/* Reserve the same space as the interactive artwork and card thumbnails on a slow load. */
+html:not([data-reading]) #visual:empty { aspect-ratio:400/122 }
+html:not([data-reading]) #library .readGroup,
+html:not([data-reading]) #library .readGroup ul { display:contents }
+html:not([data-reading]) #library .readGroup h3 { display:none }
+html:not([data-reading]) #library .readGroup li {
+  display:block; min-width:0; padding:0; border:0; padding-bottom:1rem;
+}
+html:not([data-reading]) #library .readGroup a {
+  display:block; font:590 clamp(14px,1.14vw,17px)/1.34 Inter,sans-serif; letter-spacing:-.024em;
+}
+html:not([data-reading]) #library .readGroup a::before {
+  content:""; display:block; border-radius:11px; aspect-ratio:1.73; background:var(--paper2); margin-bottom:11px;
+}
+html:not([data-reading]) #library .readGroup small { display:block; margin-top:7px; font-size:.73rem }
+@media(max-width:750px) {
+  html:not([data-reading]) #library .readGroup a::before { aspect-ratio:1.46; border-radius:8px }
+}
+/* Don't show inert switches to readers without JavaScript. */
+#domains:has(.readDomains) #domainTrack,#domains:has(.readDomains) #domainScene {
+  position:relative; height:auto; top:auto; background:var(--paper); color:var(--ink); opacity:1
+}
+[data-reading] :is(.fade16,#crossing,#copy,.artzone),
+[data-reading] #library :is(.libTools,.outcomeRow,#breakdown20,#viewScores),
+[data-reading] #rankings :is(.tools,#modes,.sub,.foot),
+[data-reading] header .controls { display:none!important }
+[data-reading] #home.hero { min-height:450px; height:70svh; max-height:650px }
+[data-reading] #findings:has(.readExamples) { width:90%; margin:auto; min-height:0; height:auto; padding-block:1rem; overflow:visible }
+[data-reading] #examples14:has(.readExamples) { min-height:0; width:100%; height:auto; margin:auto }
+[data-reading] #findings .readExamples { width:min(100%,1180px); margin-inline:auto }
+[data-reading] #findings .readExamples h2 { font-size:clamp(1.6rem,3vw,3rem) }
+@media(max-width:920px){
+  html[data-reading] { --nav:96px; scroll-padding-top:100px }
+  [data-reading] body > header .top { height:96px; display:flex; flex-direction:column; justify-content:center; gap:2px; margin:auto }
+  [data-reading] body > header .top > #nav {
+    display:flex!important; position:static; width:100%; justify-content:center; align-items:center; gap:clamp(8px,3vw,18px);
+    margin:0; padding:0; opacity:1; visibility:visible; transform:none; pointer-events:auto; border:0; box-shadow:none
+  }
+  [data-reading] body > header .top > #nav a { padding:5px 0; font-size:clamp(11px,3.3vw,14px) }
+  [data-reading] body > header .top > .brand span { display:inline }
+  [data-reading] body:not(.home14) main { padding-top:calc(96px + 1.5rem) }
+}
+@media(max-width:740px) {
+  .readExamples,.readDomains { grid-template-columns:1fr; gap:1rem }
+  .readGroup li { flex-direction:column; gap:.3em }
+  .readRanks { font-size:clamp(.72rem,2.6vw,.94rem) }
+  [data-reading] #library:has(.readGroup) .libSplit { display:block }
+  [data-reading] #library:has(.readGroup) #libSide { display:none }
+}

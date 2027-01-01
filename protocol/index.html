@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-root="../" data-type="software"><head>
+<html lang="en" data-root="../" data-type="software" data-reading><head>
+<script>document.documentElement.removeAttribute("data-reading")</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQLL926H"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -24,6 +25,7 @@
 <link rel="stylesheet" href="../static/css/playfair.css?v=81cccf0873">
 <link rel="stylesheet" href="../static/css/task-catalog.css?v=524b58eac8">
 <link rel="stylesheet" href="../static/css/community.css?v=31876d5191">
+<link rel="stylesheet" href="../static/css/reading.css?v=723c3624e8">
 </head>
 <body class="subPage protocolOnly">
 <a class="skip" href="#content">Skip to content</a>
@@ -38,7 +40,7 @@
 <main id="content"><section id="protocol" class="wrap chapter">
 <div class="chapterHead"><div><h2>Evaluation <em>Protocol</em></h2></div><a class="textlink" id="spec" href="#verification">View verification rules</a></div>
 <p class="sectionLead">A model earns one point per task only if every required part of its answer is correct.</p>
-<div class="pipeline"></div><div id="methods"></div>
+<div class="pipeline"><!--ale:pipeline--><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 20v8m5-17v25m5-31v38m5-25v12m5-22v32m5-36v40m5-29v18m5-23v28m5-18v8"></path></svg><strong>Task inputs</strong><span>Audio with optional visuals</span></div><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 14l19-10 19 10-19 10zM5 24l19 10 19-10M5 34l19 10 19-10"></path></svg><strong>Analysis</strong><span>Offline workspace</span></div><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M17 5h-4Q9 5 9 11v7q0 6-6 6 6 0 6 6v7q0 6 6 6h2M31 5h4q4 0 4 6v7q0 6 6 6-6 0-6 6v7q0 6-6 6h-2M19 24h1m4 0h1m4 0h1"></path></svg><strong>Submission</strong><span>JSON answer</span></div><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M38 20a16 16 0 1 1-32 0 16 16 0 1 1 32 0ZM34 32l10 11M14 21l6 6 10-12"></path></svg><strong>Verification</strong><span>Independent rules</span></div><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 4h38v40H5zM5 24h38M13 13l4 4 7-8m-10 21 7 7m0-7-7 7M30 14h7m-7 20h7"></path></svg><strong>Result</strong><span>Pass or fail</span></div><!--/ale:pipeline--></div><div id="methods"><!--ale:methods--><details open=""><summary>What can a model access?</summary><p>The 163 tasks draw on 253 source recordings. Each model works offline with the instructions and 48 kHz, 16-bit stereo WAV audio. Of these tasks, 104 use audio alone, 6 add still images or a diagram, and 53 add video. Only the gear motion video includes its own synchronized audio. Some videos end early or mask the target.</p></details><details id="verification"><summary>How is an answer graded?</summary><p>The model writes a UTF-8 JSON object with a single answer field to /workspace/answer.json. Every required part must be correct to score one point. Numeric bounds are inclusive unless the task specifies otherwise. Missing or malformed answers score zero. Execution failures and timeouts are recorded separately.</p></details><details><summary>Why report two task types?</summary><p>The benchmark separates 22 standard tasks from 141 exploratory tasks. In an exploratory task, the actual outcome is known, even when the recording leaves several answers plausible.</p></details><details><summary>How are answers verified?</summary><p>Graders compare submissions with reference answers backed by evidence such as video frames and measurements. Tasks sharing a source stay in the same split, as do the three walking tasks involving the same two people.</p></details><details><summary>How much has been evaluated?</summary><p>Harbor 0.31.0 loaded all 163 tasks under schema 1.4. The reference solutions and graders passed 3,840 local checks. The leaderboard covers 163 matching tasks from the earlier evaluation. Full container and model evaluations of the expanded set are pending.</p></details><details><summary>Do the models outperform people?</summary><p>This benchmark compares model runs. To establish a consistent advantage over trained listeners, both groups would need the same inputs, tools, replay limits and time budget.</p></details><!--/ale:methods--></div>
 </section>
 <footer id="citation">
 <div class="wrap imprint">

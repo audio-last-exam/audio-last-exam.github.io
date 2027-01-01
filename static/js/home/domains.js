@@ -232,6 +232,7 @@ function mountDomainGallery(host,track,template){
 const displayFace=getComputedStyle(host).getPropertyValue('--title').trim();
 const root=host.attachShadow({mode:'open'});
 root.append(template.content.cloneNode(true));
+host.replaceChildren(); // The interactive gallery now provides the domain links.
 const cuts=new DomainFlow(host,track,root);
 const titles=keys.map(k=>domains[k]),countDomains=keys.length,lastDomain=countDomains-1;
 const slots=keys.map(key=>gallerySlots.indexOf(key));
