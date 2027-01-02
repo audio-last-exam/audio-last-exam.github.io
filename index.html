@@ -16,14 +16,14 @@ if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathna
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Audio’s Last Exam (ALE) is a benchmark for AI hearing and audiovisual reasoning. Try listening tasks and compare model scores on the official leaderboard.">
+<meta name="description" content="Official website of Audio’s Last Exam (ALE), a benchmark for AI hearing and audiovisual reasoning. Explore listening examples, model results and scoring rules.">
 <meta name="color-scheme" content="light dark">
 <title>Audio’s Last Exam</title>
 <meta property="og:site_name" content="Audio’s Last Exam">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://audio-last-exam.github.io/">
 <meta property="og:title" content="Audio’s Last Exam">
-<meta property="og:description" content="Audio’s Last Exam (ALE) is a benchmark for AI hearing and audiovisual reasoning. Try listening tasks and compare model scores on the official leaderboard.">
+<meta property="og:description" content="Official website of Audio’s Last Exam (ALE), a benchmark for AI hearing and audiovisual reasoning. Explore listening examples, model results and scoring rules.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Audio’s Last Exam">
 <script type="application/ld+json">
@@ -45,6 +45,19 @@ if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathna
       }
     },
     {
+      "@type": "WebPage",
+      "@id": "https://audio-last-exam.github.io/#webpage",
+      "url": "https://audio-last-exam.github.io/",
+      "name": "Audio’s Last Exam",
+      "isPartOf": {
+        "@id": "https://audio-last-exam.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://audio-last-exam.github.io/#benchmark"
+      },
+      "description": "Official website of Audio’s Last Exam (ALE), a benchmark for AI hearing and audiovisual reasoning. Explore listening examples, model results and scoring rules."
+    },
+    {
       "@type": "Dataset",
       "@id": "https://audio-last-exam.github.io/#benchmark",
       "name": "Audio’s Last Exam",
@@ -52,7 +65,9 @@ if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathna
       "description": "Audio’s Last Exam (ALE) is a collection of audio-only and audiovisual tasks for evaluating AI models. It tests which details models can hear and what they can infer from sound, with and without visual cues.",
       "url": "https://audio-last-exam.github.io/",
       "sameAs": "https://github.com/audio-last-exam/audio-last-exam",
-      "mainEntityOfPage": "https://audio-last-exam.github.io/",
+      "mainEntityOfPage": {
+        "@id": "https://audio-last-exam.github.io/#webpage"
+      },
       "creator": {
         "@type": "Organization",
         "name": "Audio’s Last Exam (ALE) Contributors",
@@ -94,7 +109,7 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
 <a class="skip" href="#findings">Skip to examples</a>
 <header><div class="top">
 <a class="brand" aria-label="Audio’s Last Exam home" href="#home"><img src="./static/icons/wordmark.svg" alt=""><span>Audio’s <em>Last</em> Exam</span></a>
-<nav id="nav" aria-label="Main"><a href="./" aria-current="page" class="active">Benchmark</a><a href="./leaderboard/">Leaderboard</a><a href="./tasks/">Tasks</a><a href="./protocol/">Protocol</a></nav>
+<nav id="nav" aria-label="Main"><a href="#home" aria-current="page" class="active">Home</a><a href="./leaderboard/">Leaderboard</a><a href="./tasks/">Tasks</a><a href="./protocol/">Protocol</a></nav>
 <div class="controls"><div class="soundControls"><button id="sound" aria-label="Toggle audio" aria-pressed="false" title="Play a sample through the live visualizer"><span class="waveIcon" aria-hidden="true"></span><span id="soundText">Sound off</span></button></div><i></i>
 <button id="motion" class="circle" aria-label="Pause motion" title="Pause motion" data-icon="pause"></button>
 <button class="circle" id="theme" aria-label="Dark theme" aria-pressed="false" title="Change theme" data-icon="moon"></button>
@@ -129,7 +144,7 @@ html[data-dark] .folio17 #examples14 .case15 .drawing17{mix-blend-mode:normal;fi
   <div class="overviewIntro">
     <div>
       <h2 id="overviewTitle">About the <em>exam</em></h2>
-      <p>Audio’s Last Exam (ALE) is a joint audio-visual reasoning benchmark that explores the limits of machine hearing. We used 253 original recordings to build <strong>163&nbsp;tasks</strong> across <strong>11&nbsp;domains</strong>. Models receive audio alone in <strong>104</strong> tasks and both audio and visual input in the other <strong>59</strong>.</p>
+      <p>Audio’s Last Exam (ALE) is a benchmark for audio and audiovisual reasoning. Can AI count the dice in a cup from the sound of a single shake, or identify a car’s gear from video and engine noise? We used 253 original recordings to build <strong>163&nbsp;tasks</strong> across <strong>11&nbsp;domains</strong>. Of these, <strong>104</strong> use sound alone and <strong>59</strong> pair sound with images or video.</p>
     </div>
     <div class="overviewQuestions">
       <h3>We ask two questions</h3>
